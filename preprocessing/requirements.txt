@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+soundfile
+pyyaml
+h5py
+onnxruntime
+matplotlib
+librosa  # only for mp3/m4a input

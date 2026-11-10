@@ -1,0 +1,11 @@
+preprocessing/data/
+preprocessing/models/
+*.onnx
+*.h5
+*.flac
+*.wav
+*.zip
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
