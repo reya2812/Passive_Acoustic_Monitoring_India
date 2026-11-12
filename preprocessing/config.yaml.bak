@@ -1,0 +1,103 @@
+# PAM India preprocessing config. Fixed once for the whole group; change only by agreement.
+# Column names below follow the IEN Type A README as summarised in the group's plan.
+# Run `python run.py inspect` first: it prints the real columns and flags any mismatch here.
+
+paths:
+  raw_root: data/raw            # unzip IEN here: data/raw/ien_a/<state>/..., data/raw/ien_b/..., data/raw/ien_bg/...
+  cache_root: data/audio_flac16 # 32 kHz mono 16-bit FLAC, one file per recording (this folder is shared as audio/)
+  out_root: data/processed      # tables (csv / parquet) and features (h5)
+  perch_onnx: models/perch_v2.onnx   # from huggingface.co/justinchuby/Perch-onnx (Apache-2.0)
+
+audio:
+  sample_rate: 32000
+  window_s: 5.0
+  eval_hop_s: 5.0               # back-to-back windows for evaluation
+  train_hop_s: 2.5              # 50% overlap for training windows (more call-centred crops)
+  empty_window_frac: 0.2        # fraction of call-free training windows kept, relative to call windows
+  f_min: 60.0                   # Perch frontend
+  f_max: 16000.0
+  n_mels: 128
+  n_frames: 500                 # Perch spectrogram frames per 5 s window
+
+perch_grid:
+  # (time_cells, freq_cells) per backbone stride. Stride 32 is the exported spatial_embedding (16 x 4).
+  # Strides 16 / 8 are intermediate EfficientNet stages, used by the multi-scale head (torch port + hooks).
+  scales: {s32: [16, 4], s16: [32, 8], s8: [63, 16]}
+  min_cell_cover: 0.25          # a box claims a cell only if it covers >= 25% of that cell in time and freq
+  mel_formula: htk              # verify with `python run.py verify-grid` once the ONNX model is downloaded
+
+sources:
+  ien_a:
+    metadata_csv: data/raw/ien_a/metadata.csv
+    annotations_csv: data/raw/ien_a/annotations.csv
+    audio_dir: data/raw/ien_a
+    cols:
+      file: media_file_name
+      begin: begin_time
+      end: end_time
+      f_low: low_freq
+      f_high: high_freq
+      validation: validation          # 1 pass, 0 fail, NA not checked
+      species_key: taxa_info.usageKey # GBIF id: class identity
+      species_name: taxa_info.scientificName
+      rank: taxa_info.rank
+      taxon_class: taxa_info.class    # Aves / Amphibia / Insecta / Mammalia ...
+      genus_key: taxa_info.genusKey
+      family_key: taxa_info.familyKey
+      contributor: author_names
+      drop: [author_emails]
+    filename_regex: '^(?P<id>[^_]+)_(?P<state>[^_]+)_(?P<date>[^_]+)_(?P<hash>[^_.]+)'
+  ien_b:
+    metadata_csv: data/raw/ien_b/metadata.csv
+    annotations_csv: data/raw/ien_b/annotations.csv
+    audio_dir: data/raw/ien_b
+    cols:
+      file: media_file_name
+      validation: validation
+      species_key: taxa_info.usageKey
+      species_name: taxa_info.scientificName
+      rank: taxa_info.rank
+      taxon_class: taxa_info.class
+      genus_key: taxa_info.genusKey
+      family_key: taxa_info.familyKey
+      contributor: author_names
+      drop: [author_emails]
+    filename_regex: '^(?P<id>[^_]+)_(?P<state>[^_]+)_(?P<date>[^_]+)_(?P<hash>[^_.]+)'
+  ien_bg:
+    metadata_csv: data/raw/ien_bg/metadata.csv
+    audio_dir: data/raw/ien_bg
+    cols:
+      file: media_file_name
+      noise_type: background_type     # wind / traffic / human_voice / rain? / other  (confirm from README)
+      contributor: author_names
+      drop: [author_emails]
+    filename_regex: '^(?P<id>[^_]+)_(?P<state>[^_]+)_(?P<date>[^_]+)_(?P<hash>[^_.]+)'
+
+splits:
+  seed: 1404
+  group_by: contributor          # strict: whole contributor goes to one split. Alternative: contributor_state
+  # Region transfer test: these states go entirely to `test_region` (never train/val).
+  # Leave empty for the first pass; fill after `run.py index` prints the per-state counts.
+  holdout_states: [jharkhand]   # e.g. [uttarakhand, himachalpradesh]
+  fractions: {train: 0.70, val: 0.15, test: 0.15}   # of strong boxes, over the remaining groups
+  # Two teams hold 97% of all frog boxes (and share no frog species). Split them by recording night, not as a whole.
+  date_grouped_contributors:
+    - "abhinav k n;abhishaek g;vijay karthick"
+    - "cimila sibichen;dr. punnen kurian;nidhichand k.p."
+  require_taxa: [Aves, Amphibia, Mammalia, Insecta]   # each must have >= require_min_boxes in val and in test
+  require_min_boxes: 50
+  species_weight: 15.0                              # penalty for val/test species unseen in train (0 = ignore)
+  search_restarts: 20                               # seeded local search over contributor groups (deterministic)
+  search_iters: 8000
+  # Species seen in test but not in train are kept and flagged -> open-set / novel-species evaluation.
+
+synthetic:
+  n_mixtures: 20000
+  snr_db: [-10, 20]              # reset after measuring real IEN box SNRs (run.py snr-report)
+  calls_per_mix: [1, 5]          # polyphony of a mixture (distinct species); the decoder needs 3+ examples
+  overlap_probs: {none: 0.3, time_only: 0.35, time_freq: 0.35}
+  cross_taxon_prob: 0.5          # share of multi-call mixtures forced to mix taxa (bird + frog + insect ...)
+  distance_prob: 0.3             # share of calls low-passed to mimic a distant caller
+  n_pairs: 5000                  # real-audio pair sums (run.py pairs)
+  fade_ms: 20
+  min_crop_snr_db: 10            # only clean crops are pasted

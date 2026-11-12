@@ -13,18 +13,87 @@ from .common import box_to_cells, cut_window, load_mono_32k, load_table, out, p,
 from .windows import window_stats
 
 
-def noise_bank(cfg):
+def _subtract(spans, cuts):
+    """Remove the intervals in `cuts` from the intervals in `spans`."""
+    for c0, c1 in cuts:
+        nxt = []
+        for a, b in spans:
+            if c1 <= a or c0 >= b:
+                nxt.append((a, b)); continue
+            if c0 > a:
+                nxt.append((a, c0))
+            if c1 < b:
+                nxt.append((c1, b))
+        spans = nxt
+    return spans
+
+
+def noise_bank(cfg, win=5.0):
+    """Noise windows = (1) stretches the IEN contributors labelled as background/wind/rain/vehicle/human in the background
+    annotations (335 of 342 'background' recordings are Type A recordings: they keep their Type A split and any stretch
+    that overlaps a Type A box is removed), plus (2) the few background-only recordings. 5 s windows, no padding."""
+    from .common import norm_name
+    from .index import _noise_kind
+    files = load_table(out(cfg, "files"))
+    boxes = load_table(out(cfg, "boxes_a"))
+    fa = files[files["source"] == "ien_a"].copy()
+    fa["key"] = fa["file"].map(norm_name)
+    fa = fa.set_index("key")
+    s = cfg["sources"]["ien_bg"]; c = s["cols"]
+    ann = pd.read_csv(p(cfg, s["annotations_csv"]), usecols=[c["file"], "begin_time", "end_time", c["noise_type"]])
+    ann["key"] = ann[c["file"]].map(norm_name)
+    ann["kind"] = ann[c["noise_type"]].map(_noise_kind)
+    ann = ann[(ann["kind"] != "unknown") & ann["key"].isin(fa.index)]
+    bx = {f: list(zip(g["t0"], g["t1"])) for f, g in boxes.groupby("file")}
+    rows = []
+    for key, g in ann.groupby("key"):
+        fr = fa.loc[key]
+        dur = float(fr["duration_s"])
+        order = ["rain", "wind", "vehicle", "human", "background"]
+        g = g.sort_values("begin_time")
+        spans, kinds = [], []
+        for b0, b1, k in zip(g["begin_time"], g["end_time"], g["kind"]):      # merge touching labels
+            b0, b1 = max(float(b0), 0.0), min(float(b1), dur)
+            if b1 <= b0:
+                continue
+            if spans and b0 <= spans[-1][1] + 0.5:
+                spans[-1] = (spans[-1][0], max(spans[-1][1], b1)); kinds[-1].add(k)
+            else:
+                spans.append((b0, b1)); kinds.append({k})
+        for (a0, a1), ks in zip(spans, kinds):
+            kind = sorted(ks, key=order.index)[0]
+            for u0, u1 in _subtract([(a0, a1)], bx.get(fr["file"], [])):
+                t = u0
+                while t + win <= u1 + 1e-6:
+                    rows.append({"window_id": f"{fr['file']}_{t:09.3f}", "file": fr["file"], "source": "ien_a",
+                                 "split": fr["split"], "start_s": round(t, 3), "noise_type": kind,
+                                 "cache_path": fr["cache_path"]})
+                    t += win
+    nb = pd.DataFrame(rows)
+    # background-only recordings: take their ordinary windows
     W = load_table(out(cfg, "windows"))
-    nb = W[(W["source"] == "ien_bg") & ~W["padded"]].copy()
-    nb["checked_by_ear"] = False   # N4: listen to a sample, set False->drop rows with audible calls
-    save_table(nb[["window_id", "file", "split", "start_s", "rms_dbfs", "noise_type", "checked_by_ear"]],
+    extra = W[(W["source"] == "ien_bg") & ~W["padded"]][["window_id", "file", "source", "split", "start_s", "noise_type"]].copy()
+    extra = extra.iloc[0:0]   # package is Type A audio only: skip the 7 background-only recordings
+    if len(extra):
+        cp = files.set_index("file")["cache_path"]
+        extra["cache_path"] = extra["file"].map(cp)
+        nb = pd.concat([nb, extra], ignore_index=True)
+    # level of each window, from the cached 32 kHz audio
+    sr = cfg["audio"]["sample_rate"]
+    rms = []
+    for cp, st in zip(nb["cache_path"], nb["start_s"]):
+        x, _ = sf.read(cp, start=int(st * sr), frames=int(win * sr), dtype="float32")
+        rms.append(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9))
+    nb["rms_dbfs"] = np.round(rms, 1)
+    nb["checked_by_ear"] = False   # N4: listen to a sample; drop rows with audible calls
+    save_table(nb[["window_id", "file", "source", "split", "start_s", "rms_dbfs", "noise_type", "checked_by_ear"]],
                out(cfg, "noise_bank"))
-    print("noise bank windows per split x type:\n",
-          nb.pivot_table(index="noise_type", columns="split", values="window_id", aggfunc="count",
-                         fill_value=0).to_string())
+    print(f"noise bank: {len(nb)} windows ({len(nb) * win / 60:.1f} min)")
+    print(nb.pivot_table(index="noise_type", columns="split", values="window_id", aggfunc="count", fill_value=0).to_string())
+    print("\nlevel (dBFS) quantiles:\n", nb["rms_dbfs"].describe().round(1).to_string())
     missing = {"rain", "insect_chorus"} - set(nb["noise_type"].unique())
     if missing:
-        print(f"\n!! no {sorted(missing)} in the IEN background subset. Mine candidates with "
+        print(f"\n!! no {sorted(missing)} in the IEN background labels. Mine candidates with "
               f"`run.py mine-noise` (Perch logits on unboxed IEN windows), or record rain on campus.")
 
 

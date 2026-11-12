@@ -64,11 +64,12 @@ sources:
       drop: [author_emails]
     filename_regex: '^(?P<id>[^_]+)_(?P<state>[^_]+)_(?P<date>[^_]+)_(?P<hash>[^_.]+)'
   ien_bg:
-    metadata_csv: data/raw/ien_bg/metadata.csv
-    audio_dir: data/raw/ien_bg
+    metadata_csv: data/raw/ien_bg/background_metadata.csv
+    annotations_csv: data/raw/ien_bg/background_annotations.csv
+    audio_dir: data/raw/ien_bg/audio
     cols:
       file: media_file_name
-      noise_type: background_type     # wind / traffic / human_voice / rain? / other  (confirm from README)
+      noise_type: scientific_name     # free-text label in the annotations file; mapped to wind/rain/... in index.py
       contributor: author_names
       drop: [author_emails]
     filename_regex: '^(?P<id>[^_]+)_(?P<state>[^_]+)_(?P<date>[^_]+)_(?P<hash>[^_.]+)'

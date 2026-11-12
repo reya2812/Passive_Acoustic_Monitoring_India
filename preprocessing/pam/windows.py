@@ -140,6 +140,8 @@ def _windows_for_file(args):
         rel = []
         for _, b in wb.iterrows():                     # A13: attach to every window it overlaps
             t0, t1 = max(b.t0 - s, 0.0), min(b.t1 - s, win)
+            if t1 - t0 < 0.005:                          # a sliver of a box (a few ms) is not a call in this window
+                continue
             r = {"window_id": wid, "box_id": b.box_id, "t0": round(t0, 4), "t1": round(t1, 4),
                  "f0": b.f0, "f1": b.f1, "species_key": b.species_key, "is_species": b.is_species,
                  "frac_in_window": round((t1 - t0) / (b.t1 - b.t0), 3), "snr_db": round(b.snr_db, 2),

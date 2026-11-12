@@ -70,6 +70,7 @@ def export(cfg, hash_audio: bool = True):
     report = load_table(out(cfg, "cleaning_report"))
     sr = cfg["audio"]["sample_rate"]
 
+    files = files[files["source"] == "ien_a"].reset_index(drop=True)      # Type A only (background-only files excluded)
     if "split" not in files or files["split"].isna().any():
         raise SystemExit("Run `python run.py splits` first: some recordings have no split.")
     if "cache_path" not in files:
@@ -118,6 +119,14 @@ def export(cfg, hash_audio: bool = True):
 
     # ---- splits.csv
     spl = rec[["recording_id", "split", "contributor_group"]]
+    nbp = out(cfg, "noise_bank")
+    if Path(str(nbp)).exists() or Path(str(nbp) + ".csv").exists() or Path(str(nbp) + ".parquet").exists():
+        nb = load_table(nbp)
+        nb = nb[nb["file"].isin(rec["recording_id"])].copy()
+        nb["audio_path"] = [f"audio/ien_a/{f}.flac" for f in nb["file"]]
+        nb["end_s"] = nb["start_s"] + 5.0
+        nb[["window_id", "file", "audio_path", "split", "start_s", "end_s", "rms_dbfs", "noise_type", "checked_by_ear"]] \
+            .rename(columns={"file": "recording_id"}).to_csv(dst / "noise_bank.csv", index=False)
 
     rec.to_csv(dst / "recordings.csv", index=False)
     box.to_csv(dst / "boxes.csv", index=False)
@@ -125,6 +134,7 @@ def export(cfg, hash_audio: bool = True):
 
     # ---- README
     seed = cfg["splits"]["seed"]
+    n_noise = int(len(nb)) if "nb" in locals() else 0
     per_split = (box.merge(rec[["recording_id", "split"]], on="recording_id")
                  .assign(taxon_class=lambda d: d["taxon_class"].fillna("unknown"))
                  .pivot_table(index="split", columns="taxon_class", values="box_id", aggfunc="count", fill_value=0))
@@ -168,13 +178,14 @@ Boxes per split x taxon:
 ```
 
 ## Not included yet
-- `noise_bank.csv` (needs the IEN background subset), Type B weak labels.
+- Type B weak labels. `noise_bank.csv` ({n_noise} windows, {n_noise * 5 / 60:.0f} min; labelled wind/rain/vehicle/human/background stretches cut from the
+  Type A recordings, same split as their recording; NOT listened to yet: `checked_by_ear` is False; no insect chorus).
 - Perch features: extract with the **official Kaggle Perch v2 ONNX** export agreed for the baselines, not another copy.
 """
     (dst / "README.md").write_text(readme)
 
     # ---- checksums
-    lines = [f"{_sha256(dst / n)}  {n}" for n in ("recordings.csv", "boxes.csv", "splits.csv", "README.md")]
+    lines = [f"{_sha256(dst / n)}  {n}" for n in ("recordings.csv", "boxes.csv", "splits.csv", "README.md") + (("noise_bank.csv",) if (dst / "noise_bank.csv").exists() else ())]
     if hash_audio:
         n = len(files)
         for i, (s, f, cp) in enumerate(zip(files["source"], files["file"], files["cache_path"])):

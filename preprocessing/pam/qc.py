@@ -17,7 +17,8 @@ def run_qc(cfg, n_plots=20):
     problems = []
 
     # 1. leakage: file / contributor / hash in one split only
-    for col in ("file", "contributor", "md5"):
+    # `group` = contributor, plus recording night for the date-grouped teams (see splits.date_grouped_contributors)
+    for col in ("file", "group" if "group" in files else "contributor", "md5"):
         k = files.dropna(subset=[col]).groupby(col)["split"].nunique()
         if (k > 1).any():
             problems.append(f"{(k > 1).sum()} {col} values span splits")

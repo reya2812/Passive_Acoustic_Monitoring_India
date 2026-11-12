@@ -185,14 +185,37 @@ def build_ien_b(cfg, report, files_a):
     return files, lab.reset_index(drop=True)
 
 
+def _noise_kind(text) -> str:
+    """Map the contributors' free-text background labels to a few classes."""
+    t = str(text).lower()
+    for kind, keys in (("rain", ("rain", "thunder", "water", "storm")),
+                       ("wind", ("wind", "leaf", "rustl", "breeze")),
+                       ("vehicle", ("vehic", "car ", "bike", "truck", "plane", "traffic", "engine", "horn", "motor")),
+                       ("human", ("human", "voice", "speech", "talk", "music", "people"))):
+        if any(k in t for k in keys):
+            return kind
+    if any(k in t for k in ("backgr", "backgro", "noise", "not an organism")):
+        return "background"
+    return "unknown"          # unlabelled sound: may be a call, so listen before use
+
+
 def build_ien_bg(cfg, report, known_md5):
     s = cfg["sources"]["ien_bg"]; c = s["cols"]
     if not p(cfg, s["metadata_csv"]).exists():
         print("ien_bg: metadata not found, skipping"); return None
-    df = _merge_meta_ann(cfg, s)
-    files = _files_table(cfg, "ien_bg", s, df)
-    nt = df.groupby(c["file"])[c["noise_type"]].first() if c.get("noise_type") in df else None
-    files["noise_type"] = files["file"].map(nt).fillna("other").str.lower().str.strip() if nt is not None else "other"
+    meta = _read(p(cfg, s["metadata_csv"]))
+    meta = meta.drop(columns=[x for x in c.get("drop", []) if x in meta.columns])
+    files = _files_table(cfg, "ien_bg", s, meta)
+    # noise type per recording from its annotation labels (most specific wins)
+    kinds = {}
+    if "annotations_csv" in s and p(cfg, s["annotations_csv"]).exists():
+        ann = pd.read_csv(p(cfg, s["annotations_csv"]), usecols=[c["file"], c["noise_type"]])
+        ann["kind"] = ann[c["noise_type"]].map(_noise_kind)
+        order = ["rain", "wind", "vehicle", "human", "background", "unknown"]
+        for f, g in ann.groupby(c["file"]):
+            kinds[f] = sorted(set(g["kind"]), key=order.index)[0]
+    files["noise_type"] = files["file"].map(kinds).fillna("background")
+    print("ien_bg noise types:", files["noise_type"].value_counts().to_dict())
     files = files[files["path"].notna()].copy()
     files["md5"] = [file_md5(x) for x in files["path"]]
     dup = files["md5"].isin(known_md5) | files["md5"].duplicated()
