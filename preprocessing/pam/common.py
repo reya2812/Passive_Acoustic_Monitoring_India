@@ -55,7 +55,8 @@ def find_audio(audio_dir: Path) -> dict[str, Path]:
     """Map file name (basename) -> path, searching recursively (state zips unpack into subfolders)."""
     found = {}
     for f in audio_dir.rglob("*"):
-        if f.suffix in AUDIO_EXT:
+        # IEN Type A files have no extension (they are WAV); skip hidden files like .DS_Store and the CSVs
+        if f.is_file() and not f.name.startswith(".") and (f.suffix in AUDIO_EXT or f.suffix == ""):
             if f.name in found:
                 raise ValueError(f"Duplicate file name {f.name} in {audio_dir}: names are the join key")
             found[f.name] = f
