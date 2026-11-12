@@ -22,11 +22,9 @@ def _cache_one(args):
     if Path(dst).exists():
         return dst
     x, _ = load_mono_32k(Path(src_path), sr)
-    peak = np.abs(x).max()
-    if peak > 1.0:  # resampling overshoot only; rescale this file rather than clip it
-        x = x / peak
+    x = np.clip(x, -1.0, 1.0)  # resampling can overshoot full scale by a hair: clip, never rescale (no gain change)
     Path(dst).parent.mkdir(parents=True, exist_ok=True)
-    sf.write(dst, x, sr, subtype="PCM_24")
+    sf.write(dst, x, sr, subtype="PCM_16")
     return dst
 
 
@@ -108,7 +106,9 @@ def polyphony_stats(wb: pd.DataFrame) -> dict:
         return {"polyphony": 0, "n_classes": 0, "taxa": "", "cross_taxon": False}
     r = wb[["t0", "t1"]].to_numpy()
     sp = wb["species_key"].to_numpy()
-    tx = wb["taxon_class"].astype(str).to_numpy() if "taxon_class" in wb else np.array(["?"] * len(wb))
+    # newer pandas keeps missing values as NaN after astype(str); label them explicitly instead
+    tx = (np.array([v if isinstance(v, str) else "unknown" for v in wb["taxon_class"]], dtype=object)
+          if "taxon_class" in wb else np.array(["?"] * len(wb), dtype=object))
     poly = max(len({sp[j] for j in range(len(r)) if r[j, 0] <= t < r[j, 1]}) for t in r[:, 0])
     cross = any(tx[i] != tx[j] and min(r[i, 1], r[j, 1]) - max(r[i, 0], r[j, 0]) > 0.05
                 for i in range(len(r)) for j in range(i + 1, len(r)))

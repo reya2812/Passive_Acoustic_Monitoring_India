@@ -23,6 +23,12 @@ def make_splits(cfg):
     else:
         files["group"] = files["contributor"]
 
+    # Teams that hold nearly all of a taxon (e.g. frogs) are split by recording night instead of as a whole,
+    # otherwise one split gets all of that taxon's species. Same site can then appear in two splits: say so in reports.
+    for g in sc.get("date_grouped_contributors") or []:
+        m = files["group"] == g
+        files.loc[m, "group"] = files.loc[m, "group"] + "|" + files.loc[m, "date"].astype(str)
+
     hold = {s.lower() for s in sc.get("holdout_states") or []}
     files["split"] = None
     files.loc[files["state"].isin(hold), "split"] = "test_region"
@@ -36,29 +42,54 @@ def make_splits(cfg):
     g_species = bx[bx["is_species"]].groupby("group")["species_key"].agg(set)
     g_dur = files.groupby("group")["duration_s"].sum()
 
-    free = [g for g in files.loc[files["split"].isna(), "group"].unique()]
-    rng.shuffle(free)
-    # Groups with strong boxes first, largest first; groups with only B/bg files after, by duration.
-    free.sort(key=lambda g: (-g_boxes.get(g, 0), -g_dur.get(g, 0)))
+    free = list(files.loc[files["split"].isna(), "group"].unique())
     tgt = sc["fractions"]
-    tot_boxes = sum(g_boxes.get(g, 0) for g in free) or 1
-    tot_dur = sum(g_dur.get(g, 0) for g in free) or 1
-    load = {k: 0.0 for k in tgt}
-    seen_train = set()
-    assign = {}
-    for g in free:
-        w = g_boxes.get(g, 0) / tot_boxes if g_boxes.get(g, 0) else g_dur.get(g, 0) / tot_dur
-        deficit = {k: (tgt[k] - load[k]) / tgt[k] for k in tgt}
-        # Tie-break toward train when the group brings species train has not seen.
-        new_sp = len(g_species.get(g, set()) - seen_train)
-        if new_sp and deficit["train"] > -0.05:
-            k = "train"
-        else:
-            k = max(deficit, key=deficit.get)
-        assign[g] = k
-        load[k] += w
-        if k == "train":
-            seen_train |= g_species.get(g, set())
+    K = list(tgt)                                        # train, val, test
+    iv, it, itr = K.index("val"), K.index("test"), K.index("train")
+    taxa = sc.get("require_taxa") or ["Aves", "Amphibia", "Mammalia", "Insecta"]
+    min_b = sc.get("require_min_boxes", 50)
+    mu = sc.get("species_weight", 3.0)
+
+    # Assign whole groups to splits so that (a) every taxon gets about its target share of boxes in every split,
+    # (b) each taxon has >= min_b boxes in val and test, (c) few val/test species are unseen in train.
+    # Plain greedy on box counts put almost all birds in train; this local search (seeded, deterministic) fixes that.
+    cnt = (bx[bx["group"].isin(free)].assign(taxon_class=lambda d: d["taxon_class"].fillna("unknown"))
+           .pivot_table(index="group", columns="taxon_class", values="box_id", aggfunc="count", fill_value=0)
+           .reindex(index=free, columns=taxa, fill_value=0))
+    N = cnt.to_numpy(float)                              # groups x taxa
+    T = np.maximum(N.sum(axis=0), 1.0)
+    species = [g_species.get(g, set()) for g in free]
+    tg = np.array([tgt[k] for k in K], float)
+
+    def score(a):
+        L = np.zeros((len(K), len(taxa)))
+        np.add.at(L, a, N)
+        c = (((L / T) / tg[:, None] - 1.0) ** 2).sum()
+        c += 10.0 * sum(L[k, t] < min_b for k in (iv, it) for t in range(len(taxa)))
+        sets = [set().union(*[species[i] for i in np.flatnonzero(a == k)]) for k in range(len(K))]
+        un = sum(len(sets[k] - sets[itr]) for k in (iv, it))
+        tot = sum(len(sets[k]) for k in (iv, it))
+        return c + mu * un / max(tot, 1)
+
+    movable = np.flatnonzero(N.sum(axis=1) > 0)          # groups with no strong boxes stay in train
+    srng = np.random.default_rng(sc["seed"])
+    best = None
+    for _ in range(sc.get("search_restarts", 6)):
+        a = np.full(len(free), itr)
+        a[movable] = srng.choice(len(K), size=len(movable), p=tg / tg.sum())
+        cur = score(a)
+        for _ in range(sc.get("search_iters", 4000)):
+            i = srng.choice(movable)
+            old = a[i]
+            a[i] = srng.choice([k for k in range(len(K)) if k != old])
+            new = score(a)
+            if new <= cur:
+                cur = new
+            else:
+                a[i] = old
+        if best is None or cur < best[0]:
+            best = (cur, a.copy())
+    assign = {g: K[k] for g, k in zip(free, best[1])}
     files.loc[files["split"].isna(), "split"] = files["group"].map(assign)
     save_table(files, out(cfg, "files"))
 
@@ -80,4 +111,16 @@ def make_splits(cfg):
     # leakage assertions
     assert files.groupby("group")["split"].nunique().max() == 1, "a contributor spans two splits"
     assert files.groupby("md5")["split"].nunique().max() == 1, "identical audio in two splits"
-    print("\nleakage checks passed: every contributor and every audio hash sits in exactly one split")
+    split_teams = sc.get("date_grouped_contributors") or []
+    print("\nleakage checks passed: every contributor group and every audio hash sits in exactly one split")
+    if split_teams:
+        print(f"note: {len(split_teams)} contributor team(s) are split by recording night (same recorders and sites can "
+              "appear in train and val/test for these teams only)")
+    # every main taxon must be present in val and test (needed to evaluate each taxon)
+    need, min_b = sc.get("require_taxa") or [], sc.get("require_min_boxes", 50)
+    tx = bx.assign(taxon_class=bx["taxon_class"].fillna("unknown")).pivot_table(
+        index="split", columns="taxon_class", values="box_id", aggfunc="count", fill_value=0)
+    print("\nboxes per split x taxon:\n", tx.to_string())
+    missing = [(k, t) for k in ("val", "test") for t in need if k not in tx.index or t not in tx.columns or tx.loc[k, t] < min_b]
+    if missing:
+        raise SystemExit(f"Taxon requirement failed (need >= {min_b} boxes): {missing}. Adjust splits.date_grouped_contributors or the seed.")

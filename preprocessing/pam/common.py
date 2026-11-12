@@ -51,15 +51,28 @@ def parse_filename(name: str, regex: str) -> dict:
     return m.groupdict() if m else {}
 
 
+def norm_name(name: str) -> str:
+    """Join key for audio files: the name without its leading sequence number.
+
+    IEN Type A metadata/annotations use sequence numbers (00001_...) that differ from the ones on the
+    unzipped files (00011_...), but the state, date and hash part is identical, so we join on that.
+    """
+    return re.sub(r"^\d+_", "", Path(name).name)
+
+
 def find_audio(audio_dir: Path) -> dict[str, Path]:
-    """Map file name (basename) -> path, searching recursively (state zips unpack into subfolders)."""
+    """Map norm_name(file) -> path, searching recursively. Files have no extension in IEN Type A."""
     found = {}
-    for f in audio_dir.rglob("*"):
-        # IEN Type A files have no extension (they are WAV); skip hidden files like .DS_Store and the CSVs
+    for f in sorted(audio_dir.rglob("*")):
+        # IEN Type A files have no extension (they are WAV); skip hidden files and the CSVs
         if f.is_file() and not f.name.startswith(".") and (f.suffix in AUDIO_EXT or f.suffix == ""):
-            if f.name in found:
-                raise ValueError(f"Duplicate file name {f.name} in {audio_dir}: names are the join key")
-            found[f.name] = f
+            k = norm_name(f.name)
+            if k in found:
+                if found[k].stat().st_size != f.stat().st_size:
+                    raise ValueError(f"Two different files share the key {k}: {found[k].name}, {f.name}")
+                print(f"note: {f.name} has the same name key and size as {found[k].name}; treating as the same recording")
+                continue
+            found[k] = f
     return found
 
 

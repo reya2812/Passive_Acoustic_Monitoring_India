@@ -4,7 +4,7 @@
 
 paths:
   raw_root: data/raw            # unzip IEN here: data/raw/ien_a/<state>/..., data/raw/ien_b/..., data/raw/ien_bg/...
-  cache_root: data/cache        # 32 kHz mono FLAC copies of every file
+  cache_root: data/audio_flac16 # 32 kHz mono 16-bit FLAC, one file per recording (this folder is shared as audio/)
   out_root: data/processed      # tables (csv / parquet) and features (h5)
   perch_onnx: models/perch_v2.onnx   # from huggingface.co/justinchuby/Perch-onnx (Apache-2.0)
 
@@ -78,8 +78,17 @@ splits:
   group_by: contributor          # strict: whole contributor goes to one split. Alternative: contributor_state
   # Region transfer test: these states go entirely to `test_region` (never train/val).
   # Leave empty for the first pass; fill after `run.py index` prints the per-state counts.
-  holdout_states: []   # e.g. [uttarakhand, himachalpradesh]
+  holdout_states: [jharkhand]   # e.g. [uttarakhand, himachalpradesh]
   fractions: {train: 0.70, val: 0.15, test: 0.15}   # of strong boxes, over the remaining groups
+  # Two teams hold 97% of all frog boxes (and share no frog species). Split them by recording night, not as a whole.
+  date_grouped_contributors:
+    - "abhinav k n;abhishaek g;vijay karthick"
+    - "cimila sibichen;dr. punnen kurian;nidhichand k.p."
+  require_taxa: [Aves, Amphibia, Mammalia, Insecta]   # each must have >= require_min_boxes in val and in test
+  require_min_boxes: 50
+  species_weight: 15.0                              # penalty for val/test species unseen in train (0 = ignore)
+  search_restarts: 20                               # seeded local search over contributor groups (deterministic)
+  search_iters: 8000
   # Species seen in test but not in train are kept and flagged -> open-set / novel-species evaluation.
 
 synthetic:

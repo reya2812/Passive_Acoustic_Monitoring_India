@@ -8,9 +8,24 @@ import numpy as np
 import pandas as pd
 import soundfile as sf
 
-from .common import find_audio, file_md5, load_config, out, p, parse_filename, save_table
+from .common import find_audio, file_md5, load_config, norm_name, out, p, parse_filename, save_table
 
 SPECIES_RANKS = {"SPECIES", "SUBSPECIES", "VARIETY", "FORM"}
+
+
+def _parse_dict(v):
+    """IEN stores taxa_info / media_info as Python-style dicts (single quotes), so try JSON then literal_eval."""
+    if not isinstance(v, str) or not v.strip():
+        return {}
+    try:
+        return json.loads(v)
+    except ValueError:
+        import ast
+        try:
+            out = ast.literal_eval(v)
+            return out if isinstance(out, dict) else {}
+        except (ValueError, SyntaxError):
+            return {}
 
 
 def _read(path):
@@ -18,7 +33,7 @@ def _read(path):
     # If taxa_info is stored as one JSON column, flatten it to taxa_info.<field>
     for c in list(df.columns):
         if not pd.api.types.is_numeric_dtype(df[c]) and df[c].astype(str).str.strip().str.startswith("{").mean() > 0.9:
-            flat = pd.json_normalize(df[c].apply(lambda v: json.loads(v) if isinstance(v, str) else {}))
+            flat = pd.json_normalize(df[c].apply(_parse_dict))
             flat.columns = [f"{c}.{k}" for k in flat.columns]
             df = pd.concat([df.drop(columns=[c]), flat], axis=1)
     return df
@@ -78,7 +93,7 @@ def _files_table(cfg, src, s, df):
     audio = find_audio(p(cfg, s["audio_dir"]))
     rows = []
     for fname, g in df.groupby(c["file"]):
-        path = audio.get(fname)
+        path = audio.get(norm_name(fname))
         r = {"file": fname, "source": src, "path": str(path) if path else None,
              "contributor": _contributor(g[c["contributor"]].iloc[0]) if c.get("contributor") in g else "unknown"}
         r.update({k: v for k, v in parse_filename(fname, s["filename_regex"]).items() if k in ("state", "date")})
@@ -107,6 +122,11 @@ def build_ien_a(cfg, report):
     for role in ("species_name", "rank", "taxon_class", "genus_key", "family_key"):
         b[role] = df[c[role]].values if c.get(role) in df else np.nan
     b["rank"] = b["rank"].astype(str).str.upper()
+    for role, col in (("canonical_name", "taxa_info.canonicalName"), ("order", "taxa_info.order"),
+                      ("family", "taxa_info.family"), ("genus", "taxa_info.genus")):
+        b[role] = df[col].values if col in df else np.nan
+    # IEN marks time-only labels with a placeholder 1-44,000 Hz box (all frogs from one team): keep them but flag
+    b["freq_annotated"] = ~((b["f0"] <= 1) & (b["f1"] >= 40000))
 
     def drop(mask, reason):
         nonlocal b
@@ -119,11 +139,16 @@ def build_ien_a(cfg, report):
     drop(b["f1"] <= b["f0"], "A6 high<=low freq")
     drop(b["species_key"].isna(), "A8 missing GBIF usageKey")
     drop(b["file"].map(files.set_index("file")["path"]).isna(), "A1 audio file not found")
-    drop(b["f0"] >= fmax, "A7 entirely above 16 kHz")
-    b["f1"] = b["f1"].clip(upper=fmax)                                    # A7 clip
+    sr_of = files.set_index("file")["orig_sr"]
+    drop(b["f0"] >= np.minimum(b["file"].map(sr_of) / 2, fmax), "A7 entirely above 16 kHz / the file's Nyquist")
+    b["f1"] = np.minimum(b["f1"], np.minimum(b["file"].map(sr_of) / 2, fmax))   # A7 clip to 16 kHz and Nyquist
     b["f0"] = b["f0"].clip(lower=0)
     d = b["file"].map(dur)
-    drop(b["t0"] >= d, "boxes starting after file end")
+    bad = set(b.loc[b["t0"] > d + 5, "file"])      # timings misaligned with the audio: distrust the whole recording
+    drop(b["file"].isin(bad), "A10 recording with boxes >5 s past the audio end (all its boxes)")
+    files["time_mismatch"] = files["file"].isin(bad)
+    d = b["file"].map(dur)
+    drop(b["t0"] >= d, "boxes starting after file end (<=5 s)")
     b["t1"] = np.minimum(b["t1"], b["file"].map(dur))
     b["is_species"] = b["rank"].isin(SPECIES_RANKS)                      # A9
     b = b.reset_index(drop=True)
