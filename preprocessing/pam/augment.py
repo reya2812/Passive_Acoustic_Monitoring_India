@@ -139,6 +139,10 @@ class IENWindows:
         if not include_empty:
             W = W[W["n_boxes"] > 0]
         files = load_table(out(cfg, "files")).set_index("file")
+        # rebuild audio paths from this machine's config (files.csv stores the paths of the machine that made it)
+        from .common import p as _p
+        root = _p(cfg, cfg["paths"]["cache_root"])
+        files["cache_path"] = [str(root / sc / (Path(f).stem + ".flac")) for f, sc in zip(files.index, files["source"])]
         W = W.assign(cache_path=W["file"].map(files["cache_path"]),
                      contributor=W["file"].map(files["contributor"])).reset_index(drop=True)
         self.W = W
