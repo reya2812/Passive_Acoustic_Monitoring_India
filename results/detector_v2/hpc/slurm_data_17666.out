@@ -1,0 +1,8 @@
+                 n  with_bird
+folder                       
+det_train    10183      10183
+test          2756       1122
+test_region    773        400
+train_fit    18868      10752
+val_all       7882       1536
+DONE 40462 windows

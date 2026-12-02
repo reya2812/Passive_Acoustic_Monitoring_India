@@ -1,0 +1,32 @@
+PCA on 192000 train cells: 256 dims keep 0.819 of variance
+pool l2=0.1 epoch 0 val cmAP 0.4035 (19s)
+pool l2=0.1 epoch 1 val cmAP 0.4073 (18s)
+pool l2=0.1 epoch 2 val cmAP 0.4054 (18s)
+pool l2=0.1 epoch 3 val cmAP 0.4050 (18s)
+pool l2=0.1 epoch 4 val cmAP 0.4020 (18s)
+pool l2=0.3 epoch 0 val cmAP 0.3921 (19s)
+pool l2=0.3 epoch 1 val cmAP 0.3885 (19s)
+pool l2=0.3 epoch 2 val cmAP 0.3873 (18s)
+pool l2=0.3 epoch 3 val cmAP 0.3868 (17s)
+att l2=0.1 epoch 0 val cmAP 0.3749 (40s)
+att l2=0.1 epoch 1 val cmAP 0.3693 (39s)
+att l2=0.1 epoch 2 val cmAP 0.3974 (39s)
+att l2=0.1 epoch 3 val cmAP 0.3760 (39s)
+att l2=0.1 epoch 4 val cmAP 0.3604 (39s)
+att l2=0.1 epoch 5 val cmAP 0.3595 (38s)
+att l2=0.3 epoch 0 val cmAP 0.3719 (40s)
+att l2=0.3 epoch 1 val cmAP 0.3673 (39s)
+att l2=0.3 epoch 2 val cmAP 0.3949 (38s)
+att l2=0.3 epoch 3 val cmAP 0.3811 (37s)
+att l2=0.3 epoch 4 val cmAP 0.3611 (37s)
+att l2=0.3 epoch 5 val cmAP 0.3582 (37s)
+val: A cmAP 0.456, polyphony=2 0.301, polyphony=3+ 0.131, cross_taxon=True 0.271, overlap_type=time_only 0.245, overlap_type=time_freq 0.304, polyphony=1 0.460 | pooled cmAP 0.407, polyphony=2 0.312, polyphony=3+ 0.174, cross_taxon=True 0.244, overlap_type=time_only 0.260, overlap_type=time_freq 0.298, polyphony=1 0.402 | attention cmAP 0.397, polyphony=2 0.234, polyphony=3+ 0.028, cross_taxon=True 0.152, overlap_type=time_only 0.198, overlap_type=time_freq 0.207, polyphony=1 0.406
+test: A cmAP 0.387, polyphony=2 0.327, polyphony=3+ 0.192, cross_taxon=True 0.307, overlap_type=time_only 0.252, overlap_type=time_freq 0.335, polyphony=1 0.396 | pooled cmAP 0.372, polyphony=2 0.315, polyphony=3+ 0.248, cross_taxon=True 0.327, overlap_type=time_only 0.293, overlap_type=time_freq 0.313, polyphony=1 0.380 | attention cmAP 0.307, polyphony=2 0.200, polyphony=3+ 0.269, cross_taxon=True 0.222, overlap_type=time_only 0.233, overlap_type=time_freq 0.204, polyphony=1 0.338
+test attention_minus_pooled: {"cmAP": [-0.065, [-0.11, -0.013]], "polyphony=2": [-0.115, [-0.168, -0.031]], "polyphony=3+": [0.022, [-0.198, 0.105]], "cross_taxon=True": [-0.105, [-0.208, 0.045]]}
+test attention_minus_A: {"cmAP": [-0.08, [-0.124, -0.035]], "polyphony=2": [-0.127, [-0.176, -0.047]], "polyphony=3+": [0.077, [-0.146, 0.116]], "cross_taxon=True": [-0.085, [-0.206, 0.075]]}
+test pooled_minus_A: {"cmAP": [-0.016, [-0.045, 0.01]], "polyphony=2": [-0.012, [-0.047, 0.028]], "polyphony=3+": [0.055, [-0.081, 0.167]], "cross_taxon=True": [0.02, [-0.049, 0.073]]}
+test_region: A cmAP 0.289, polyphony=2 0.249, polyphony=3+ nan, cross_taxon=True 0.127, overlap_type=time_only 0.135, overlap_type=time_freq 0.244, polyphony=1 0.291 | pooled cmAP 0.283, polyphony=2 0.213, polyphony=3+ nan, cross_taxon=True 0.041, overlap_type=time_only 0.149, overlap_type=time_freq 0.162, polyphony=1 0.285 | attention cmAP 0.249, polyphony=2 0.275, polyphony=3+ nan, cross_taxon=True 0.054, overlap_type=time_only 0.189, overlap_type=time_freq 0.230, polyphony=1 0.243
+test_region attention_minus_pooled: {"cmAP": [-0.034, [-0.086, -0.001]], "polyphony=2": [0.062, [-0.074, 0.171]], "polyphony=3+": [NaN, [NaN, NaN]], "cross_taxon=True": [0.012, [-0.012, 0.042]]}
+test_region attention_minus_A: {"cmAP": [-0.04, [-0.096, -0.002]], "polyphony=2": [0.027, [-0.088, 0.117]], "polyphony=3+": [NaN, [NaN, NaN]], "cross_taxon=True": [-0.073, [-0.235, -0.032]]}
+test_region pooled_minus_A: {"cmAP": [-0.006, [-0.036, 0.031]], "polyphony=2": [-0.035, [-0.147, 0.057]], "polyphony=3+": [NaN, [NaN, NaN]], "cross_taxon=True": [-0.086, [-0.25, -0.05]]}
+DONE

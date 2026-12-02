@@ -1,0 +1,25 @@
+{
+  "global_p": 0.3,
+  "splits": {
+    "test": {
+      "cmAP_system": 0.5816304215466535,
+      "n_species_with_positives": 83,
+      "tp": 1058,
+      "fp": 343,
+      "fn": 1007,
+      "precision": 0.755174875089222,
+      "recall": 0.5123486682808717,
+      "F1": 0.6105020196191575
+    },
+    "test_region": {
+      "cmAP_system": 0.4167081595676789,
+      "n_species_with_positives": 47,
+      "tp": 181,
+      "fp": 126,
+      "fn": 305,
+      "precision": 0.5895765472312704,
+      "recall": 0.3724279835390947,
+      "F1": 0.4564943253467844
+    }
+  }
+}

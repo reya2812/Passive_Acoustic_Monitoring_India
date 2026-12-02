@@ -1,0 +1,10 @@
+{
+  "c": 0.3,
+  "iters": 500,
+  "conv": false,
+  "min": 30.3,
+  "max_abs_diff_vs_pilot": 0.0039005279541015625,
+  "test_cmAP": 0.40833964864546096,
+  "slot_A": "PU head (c=0.3)",
+  "slot_B": "Baseline A naive head"
+}

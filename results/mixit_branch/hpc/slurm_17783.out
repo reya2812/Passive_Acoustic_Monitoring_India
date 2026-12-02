@@ -1,0 +1,32 @@
+MX expected 30279 scored 30279
+MXF expected 30279 scored 30279
+channel classes (active, silent, broadband, tonal): [0.52596684 0.32352043 0.00629149 0.14422124] windows with no active channel: 0.03847551108028667
+MXF: windows with boxes  train-subset 0.969  val 0.946  test 0.947  region 0.999
+MXF lam 0.01: val cmAP 0.5309
+MXF lam 0.1: val cmAP 0.5329
+MXF lam 1.0: val cmAP 0.5309
+MXF lam 10.0: val cmAP 0.5288
+NONE lam 0.01: val cmAP 0.5323
+NONE lam 0.1: val cmAP 0.5330
+NONE lam 1.0: val cmAP 0.5312
+NONE lam 10.0: val cmAP 0.5286
+val cmAP LF-1 0.5243; NONE best lam 0.1 (0.5330); PICK MXF lam 0.1 (0.5329)
+MXF   lam 0.1: test cmAP 0.5891 (vs LF-1 +0.0062 [-0.005, 0.014]) | vs NONE: test +0.0012 [-0.004, 0.007], region -0.0037 [-0.016, 0.014], CSR -0.003 [-0.01, 0.006]
+NONE  lam 0.1: test cmAP 0.5879 (vs LF-1 +0.0050 [-0.003, 0.012])
+DECISION (MXF): STOP
+DONE
+MX: windows with boxes  train-subset 1.000  val 1.000  test 1.000  region 1.000
+MX lam 0.01: val cmAP 0.5396
+MX lam 0.1: val cmAP 0.5394
+MX lam 1.0: val cmAP 0.5323
+MX lam 10.0: val cmAP 0.5286
+NONE lam 0.01: val cmAP 0.5323
+NONE lam 0.1: val cmAP 0.5330
+NONE lam 1.0: val cmAP 0.5312
+NONE lam 10.0: val cmAP 0.5286
+val cmAP LF-1 0.5243; NONE best lam 0.1 (0.5330); PICK MX lam 0.01 (0.5396)
+MX    lam 0.01: test cmAP 0.5801 (vs LF-1 -0.0027 [-0.022, 0.009]) | vs NONE: test -0.0078 [-0.021, 0.001], region -0.0046 [-0.031, 0.021], CSR -0.060 [-0.082, -0.041]
+NONE  lam 0.1: test cmAP 0.5879 (vs LF-1 +0.0050 [-0.003, 0.012])
+DECISION (MX): STOP
+DONE
+ALLDONE Friday 27 November 2026 01:30:26 PM IST

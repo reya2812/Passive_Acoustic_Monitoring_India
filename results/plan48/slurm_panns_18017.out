@@ -1,0 +1,31 @@
+fit 18868 windows merged
+val 7882 windows merged
+test 2756 windows merged
+test_region 773 windows merged
+theta 0.02: val rec-mean 0.362  precision 0.197  F1 0.255
+theta 0.03: val rec-mean 0.331  precision 0.203  F1 0.251
+theta 0.05: val rec-mean 0.344  precision 0.209  F1 0.260
+theta 0.07: val rec-mean 0.316  precision 0.230  F1 0.266
+theta 0.1: val rec-mean 0.269  precision 0.265  F1 0.267
+theta 0.15: val rec-mean 0.224  precision 0.334  F1 0.268
+theta 0.2: val rec-mean 0.185  precision 0.390  F1 0.251
+theta 0.25: val rec-mean 0.149  precision 0.428  F1 0.221
+theta 0.3: val rec-mean 0.124  precision 0.455  F1 0.195
+theta 0.35: val rec-mean 0.105  precision 0.477  F1 0.172
+theta 0.4: val rec-mean 0.080  precision 0.470  F1 0.137
+theta 0.45: val rec-mean 0.060  precision 0.473  F1 0.107
+theta 0.5: val rec-mean 0.043  precision 0.472  F1 0.079
+theta 0.55: val rec-mean 0.029  precision 0.469  F1 0.054
+theta 0.6: val rec-mean 0.018  precision 0.456  F1 0.035
+theta 0.65: val rec-mean 0.010  precision 0.460  F1 0.019
+theta 0.7: val rec-mean 0.005  precision 0.400  F1 0.010
+theta 0.75: val rec-mean 0.002  precision 0.320  F1 0.003
+theta 0.8: val rec-mean 0.001  precision 0.600  F1 0.001
+theta 0.85: val rec-mean 0.000  precision 0.000  F1 0.000
+theta 0.9: val rec-mean 0.000  precision 0.000  F1 0.000
+fit {"rec_mean_time_recall@0.3": 0.419, "pooled_time_recall@0.3": 0.247, "precision@0.3": 0.484, "n_recordings": 607, "n_calls": 34970, "bird_pooled_time_recall@0.3": 0.378, "bird_rec_mean_time_recall@0.3": 0.459, "intervals_per_window_no_call": 0.555, "intervals_per_window_with_call": 0.941, "recall_dur<0.3s": 0.015, "recall_dur0.3-1s": 0.263, "recall_dur>=1s": 0.558, "recall_Aves": 0.378, "recall_Amphibia": 0.05, "recall_Mammalia": 0.313, "recall_Insecta": 0.036}
+val {"rec_mean_time_recall@0.3": 0.224, "pooled_time_recall@0.3": 0.313, "precision@0.3": 0.334, "n_recordings": 203, "n_calls": 5842, "bird_pooled_time_recall@0.3": 0.552, "bird_rec_mean_time_recall@0.3": 0.423, "intervals_per_window_no_call": 0.489, "intervals_per_window_with_call": 0.874, "recall_dur<0.3s": 0.029, "recall_dur0.3-1s": 0.379, "recall_dur>=1s": 0.44, "recall_Aves": 0.552, "recall_Amphibia": 0.133, "recall_Mammalia": 0.208, "recall_Insecta": 0.148}
+test {"rec_mean_time_recall@0.3": 0.178, "pooled_time_recall@0.3": 0.139, "precision@0.3": 0.393, "n_recordings": 133, "n_calls": 6226, "bird_pooled_time_recall@0.3": 0.312, "bird_rec_mean_time_recall@0.3": 0.215, "intervals_per_window_no_call": 0.409, "intervals_per_window_with_call": 0.699, "recall_dur<0.3s": 0.002, "recall_dur0.3-1s": 0.242, "recall_dur>=1s": 0.39, "recall_Aves": 0.312, "recall_Amphibia": 0.007, "recall_Mammalia": 0.377, "recall_Insecta": 0.189}
+test_region {"rec_mean_time_recall@0.3": 0.465, "pooled_time_recall@0.3": 0.374, "precision@0.3": 0.28, "n_recordings": 129, "n_calls": 771, "bird_pooled_time_recall@0.3": 0.367, "bird_rec_mean_time_recall@0.3": 0.465, "intervals_per_window_no_call": 1.098, "intervals_per_window_with_call": 1.23, "recall_dur<0.3s": 0.039, "recall_dur0.3-1s": 0.272, "recall_dur>=1s": 0.709, "recall_Aves": 0.367, "recall_Insecta": 1.0}
+theta 0.15; GATE: STOP (val rec-mean time recall 0.224)
+ALLDONE Saturday 28 November 2026 01:55:44 AM IST

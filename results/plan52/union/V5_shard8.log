@@ -1,0 +1,4 @@
+providers: ['CPUExecutionProvider']
+[V5 8/16] 300/840 windows, 1.6 min, eta 3 min
+[V5 8/16] 600/840 windows, 3.3 min, eta 1 min
+[V5 8/16] DONE 840 windows

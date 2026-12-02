@@ -1,0 +1,27 @@
+{'l2': 0.1, 'c_grid': [0.03, 0.1, 0.3], 'tau': 0.001, 'train_frac_pairs_U': 0.9952706831290019, 'train_frac_pairs_N': 0.0021509537913070587, 'median_q': 0.75}
+real naive {'iters': 233, 'conv': True, 'min': 12.9}
+real mask {'iters': 500, 'conv': False, 'min': 22.6}
+real pu 0.03 {'iters': 480, 'conv': True, 'min': 20.4, 'val_target_cmAP': 0.671875873787329, 'val_cmAP': 0.45517725738455844}
+real pu 0.1 {'iters': 500, 'conv': False, 'min': 25.7, 'val_target_cmAP': 0.6705192304708368, 'val_cmAP': 0.4463125693661103}
+real pu 0.3 {'iters': 500, 'conv': False, 'min': 29.4, 'val_target_cmAP': 0.6738725234925407, 'val_cmAP': 0.4365102755635326}
+real naive {'val': {'cmAP': 0.4555, 'target_cmAP': 0.6688, 'n_target_classes': 60}, 'test': {'cmAP': 0.3874, 'target_cmAP': 0.6865, 'n_target_classes': 75}, 'test_region': {'cmAP': 0.2892, 'target_cmAP': 0.6615, 'n_target_classes': 46}}
+real mask {'val': {'cmAP': 0.3565, 'target_cmAP': 0.6465, 'n_target_classes': 60}, 'test': {'cmAP': 0.2585, 'target_cmAP': 0.6932, 'n_target_classes': 75}, 'test_region': {'cmAP': 0.2267, 'target_cmAP': 0.6166, 'n_target_classes': 46}}
+real pu {'val': {'cmAP': 0.4365, 'target_cmAP': 0.6739, 'n_target_classes': 60}, 'test': {'cmAP': 0.4083, 'target_cmAP': 0.716, 'n_target_classes': 75}, 'test_region': {'cmAP': 0.3044, 'target_cmAP': 0.666, 'n_target_classes': 46}}
+real mask test {'target_cmAP': {'diff': 0.006720392882215265, 'ci95': [-0.0151842187669561, 0.033167104256801146], 'P>0': 0.792}, 'cmAP': {'diff': -0.12887386468819112, 'ci95': [-0.1490795167657464, -0.06422806658605851], 'P>0': 0.0}}
+real mask test_region {'target_cmAP': {'diff': -0.04487079451796572, 'ci95': [-0.0759619304808071, 0.01696392733280494], 'P>0': 0.108}, 'cmAP': {'diff': -0.062425701903416286, 'ci95': [-0.10346636169582585, -0.034082277207291185], 'P>0': 0.0}}
+real pu test {'target_cmAP': {'diff': 0.02952165586342448, 'ci95': [0.011038945053794205, 0.0482916131415869], 'P>0': 1.0}, 'cmAP': {'diff': 0.020918771557246585, 'ci95': [0.0030794946243015093, 0.04143731445888164], 'P>0': 0.988}}
+real pu test_region {'target_cmAP': {'diff': 0.0045730344723932115, 'ci95': [-0.013563380475007757, 0.021655881940677336], 'P>0': 0.652}, 'cmAP': {'diff': 0.015207941722138407, 'ci95': [-0.00535384392872998, 0.03902328925578198], 'P>0': 0.944}}
+sim {'recordings_hit': 373, 'positives_hidden': 6085, 'frac_train_pos_hidden': 0.1755170325074274, 'species_with_>=20%_hidden_and_still_seen': 82}
+sim naive {'iters': 254, 'conv': True, 'min': 7.0}
+sim mask {'iters': 500, 'conv': False, 'min': 16.6}
+sim pu 0.03 {'iters': 500, 'conv': False, 'min': 25.8, 'val_target_cmAP': 0.6756656087224259, 'val_cmAP': 0.44920825787104285}
+sim pu 0.1 {'iters': 500, 'conv': False, 'min': 54.8, 'val_target_cmAP': 0.6753597496587187, 'val_cmAP': 0.4478163033800733}
+sim pu 0.3 {'iters': 500, 'conv': False, 'min': 29.6, 'val_target_cmAP': 0.6622288091329895, 'val_cmAP': 0.44297098732536266}
+sim naive {'test': {'cmAP': 0.3506754316689961, 'hidden_species_cmAP': 0.34383704442091856, 'n_hidden_species_in_split': 30}, 'test_region': {'cmAP': 0.25756521156172296, 'hidden_species_cmAP': 0.2611333860039805, 'n_hidden_species_in_split': 22}}
+sim mask {'test': {'cmAP': 0.24138684049540865, 'hidden_species_cmAP': 0.274038141890849, 'n_hidden_species_in_split': 30}, 'test_region': {'cmAP': 0.24178036212497575, 'hidden_species_cmAP': 0.24135808418351481, 'n_hidden_species_in_split': 22}}
+sim pu {'test': {'cmAP': 0.3571848451110774, 'hidden_species_cmAP': 0.358129875190076, 'n_hidden_species_in_split': 30}, 'test_region': {'cmAP': 0.27569872024541375, 'hidden_species_cmAP': 0.30043225319299255, 'n_hidden_species_in_split': 22}}
+sim mask test {'hidden_species_cmAP': {'diff': -0.06979890253006954, 'ci95': [-0.11507694213743916, -0.0015100468258784864], 'P>0': 0.024}, 'cmAP': {'diff': -0.10928859117358747, 'ci95': [-0.1299332519241329, -0.04969435145896734], 'P>0': 0.0}}
+sim mask test_region {'hidden_species_cmAP': {'diff': -0.01977530182046569, 'ci95': [-0.10036882511810899, 0.04059901988660658], 'P>0': 0.208}, 'cmAP': {'diff': -0.01578484943674721, 'ci95': [-0.06360134020278127, 0.017239584737388423], 'P>0': 0.094}}
+sim pu test {'hidden_species_cmAP': {'diff': 0.014292830769157439, 'ci95': [0.00417554714256554, 0.03153422431413945], 'P>0': 0.984}, 'cmAP': {'diff': 0.00650941344208128, 'ci95': [0.000637330081485614, 0.018765020167639635], 'P>0': 0.98}}
+sim pu test_region {'hidden_species_cmAP': {'diff': 0.03929886718901204, 'ci95': [0.014867450349450292, 0.06277455524532603], 'P>0': 1.0}, 'cmAP': {'diff': 0.01813350868369079, 'ci95': [0.0043074458541197255, 0.031121369793589947], 'P>0': 0.994}}
+DONE

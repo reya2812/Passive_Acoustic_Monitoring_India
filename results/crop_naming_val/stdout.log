@@ -1,0 +1,11 @@
+sanity: cached Perch logits reproduced on 3 windows
+230 boxes, 2.4 min
+403 boxes, 4.3 min
+642 boxes, 7.6 min
+815 boxes, 9.6 min
+1007 boxes, 12.1 min
+1240 boxes, 15.1 min
+1413 boxes, 17.2 min
+1654 boxes, 20.2 min
+{"n_boxes": 1709, "G1": {"n": 1257, "recs": 57, "V3": 0.7645186953062848, "W": 0.8400954653937948, "diff": -0.07557677008750996, "ci95": [-0.12947880747477314, -0.029161980772719046], "P>0": 0.0}, "G2": {"n": 40, "recs": 11, "V3": 0.95, "W": 0.675, "diff": 0.2749999999999999, "ci95": [0.10339285714285715, 0.375], "P>0": 1.0}, "G1_pass": false, "G2_pass": true, "decision": "NO-GO"}
+DONE

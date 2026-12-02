@@ -1,0 +1,107 @@
+NONE: val 0.5330 test 0.5879 region 0.4260
+V5: val 0.5468 test 0.5916 region 0.4310
+BN_orig: val 0.5579 test 0.6067 region 0.4703
+BN_mapped: val 0.5581 test 0.6062 region 0.4722
+V5+BN_orig: val 0.5746 test 0.6078 region 0.4659
+V5+BN_mapped: val 0.5736 test 0.6064 region 0.4803
+V5+BN_mapped_SHUFFLED: val 0.5403 test 0.5900 region 0.4281
+{
+ "lam": 0.1,
+ "n_mapped_species": 269,
+ "combined_minus_best_single_orig": {
+  "best_single": "BN_orig",
+  "diff": 0.0010722857981398937,
+  "ci95": [
+   -0.010951367552330423,
+   0.020166666768184432
+  ]
+ },
+ "combined_minus_best_single_mapped": {
+  "best_single": "BN_mapped",
+  "diff": 0.00026305662505121674,
+  "ci95": [
+   -0.013495855803599573,
+   0.02076189442021244
+  ]
+ },
+ "gain_over_V5": {
+  "combined": 0.014837218594177526,
+  "shuffled": -0.0015917606514818106
+ },
+ "decision": "NOT ESTABLISHED",
+ "per_species": {
+  "superadd_sum_by_taxon": {
+   "Amphibia": 0.0,
+   "Aves": -0.287,
+   "Mammalia": 0.0,
+   "Reptilia": 0.0
+  },
+  "superadd_sum_by_mapped": {
+   "false": 0.004,
+   "true": -0.291
+  },
+  "top10": [
+   {
+    "species": "Hirundo smithii Leach & K.D.Koenig, 1818",
+    "taxon": "Aves",
+    "n_pos": 27,
+    "superadd": 0.187
+   },
+   {
+    "species": "Cinnyris asiaticus (Latham, 1790)",
+    "taxon": "Aves",
+    "n_pos": 6,
+    "superadd": 0.081
+   },
+   {
+    "species": "Prinia hodgsonii Blyth, 1844",
+    "taxon": "Aves",
+    "n_pos": 3,
+    "superadd": 0.074
+   },
+   {
+    "species": "Harpactes fasciatus (Pennant, 1769)",
+    "taxon": "Aves",
+    "n_pos": 6,
+    "superadd": 0.042
+   },
+   {
+    "species": "Pycnonotus luteolus (Lesson, 1841)",
+    "taxon": "Aves",
+    "n_pos": 15,
+    "superadd": 0.028
+   },
+   {
+    "species": "Centropus sinensis (Stephens, 1815)",
+    "taxon": "Aves",
+    "n_pos": 8,
+    "superadd": 0.027
+   },
+   {
+    "species": "Acridotheres tristis (Linnaeus, 1766)",
+    "taxon": "Aves",
+    "n_pos": 59,
+    "superadd": 0.026
+   },
+   {
+    "species": "Dumetia hyperythra (Franklin, 1831)",
+    "taxon": "Aves",
+    "n_pos": 3,
+    "superadd": 0.014
+   },
+   {
+    "species": "Oriolus xanthornus (Linnaeus, 1758)",
+    "taxon": "Aves",
+    "n_pos": 12,
+    "superadd": 0.012
+   },
+   {
+    "species": "Prinia socialis Sykes, 1832",
+    "taxon": "Aves",
+    "n_pos": 20,
+    "superadd": 0.009
+   }
+  ]
+ }
+}
+DECISION: NOT ESTABLISHED

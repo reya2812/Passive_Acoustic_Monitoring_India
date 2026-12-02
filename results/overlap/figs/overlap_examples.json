@@ -1,0 +1,76 @@
+[
+  {
+    "window_id": "00005_bihar_20240427_89a862bc_00005.000",
+    "title": "test: same species overlapping (time+freq), HIT",
+    "labelled": {
+      "Funambulus pennantii Wroughton, 1905": 0.545
+    },
+    "top_other": {
+      "Trochalopteron lineatum": 0.014,
+      "Orthotomus sutorius": 0.014,
+      "Funambulus palmarum": 0.007
+    }
+  },
+  {
+    "window_id": "00005_bihar_20240427_89a862bc_00000.000",
+    "title": "test: same species overlapping (time+freq), MISS",
+    "labelled": {
+      "Funambulus pennantii Wroughton, 1905": 0.292
+    },
+    "top_other": {
+      "Orthotomus sutorius": 0.023,
+      "Funambulus palmarum": 0.01,
+      "Trochalopteron lineatum": 0.008
+    }
+  },
+  {
+    "window_id": "00085_jharkhand_20250723_c6286500_00010.000",
+    "title": "test_region: same species overlapping (time+freq), HIT",
+    "labelled": {
+      "Spilopelia chinensis": 0.642
+    },
+    "top_other": {
+      "Zosterops palpebrosus": 0.864,
+      "Ninox scutulata": 0.014,
+      "Orthotomus sutorius": 0.012
+    }
+  },
+  {
+    "window_id": "00089_jharkhand_20250723_07235b3a_00005.000",
+    "title": "test_region: same species overlapping (time+freq), MISS",
+    "labelled": {
+      "Spilopelia chinensis": 0.04
+    },
+    "top_other": {
+      "Orthotomus sutorius": 0.024,
+      "Trochalopteron lineatum": 0.014,
+      "Spilopelia senegalensis": 0.012
+    }
+  },
+  {
+    "window_id": "00150_karnataka_20240621_da8fed40_00240.000",
+    "title": "test: same species overlapping, freq band unknown",
+    "labelled": {
+      "Raorchestes luteolus": 0.087
+    },
+    "top_other": {
+      "Raorchestes chlorosomma": 0.009,
+      "Raorchestes beddomii": 0.008,
+      "Nyctibatrachus kempholeyensis": 0.008
+    }
+  },
+  {
+    "window_id": "00001_nagaland_20250223_1523c51e_00000.000",
+    "title": "test: different species overlapping in time (team 'time_only')",
+    "labelled": {
+      "Zosterops palpebrosus": 0.001,
+      "Culicicapa ceylonensis": 0.004,
+      "Arborophila torqueola": 0.005
+    },
+    "top_other": {
+      "Ocyceros griseus": 0.011,
+      "Trochalopteron lineatum": 0.008,
+      "Prinia socialis Sykes, 1832": 0.008
+    }
+  }
+]

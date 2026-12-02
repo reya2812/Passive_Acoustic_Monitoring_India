@@ -1,0 +1,2 @@
+V5: windows with boxes  train-subset 0.794  val 0.674  test 0.621  region 0.732
+BN: windows with boxes  train-subset 0.000  val 0.000  test 0.000  region 0.000

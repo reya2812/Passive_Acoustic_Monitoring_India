@@ -1,0 +1,9 @@
+[0;93m2026-11-27 09:39:18.131558699 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 2 Memcpy nodes are added to the graph perch_v2 for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Traceback (most recent call last):
+  File "/scratch/$USER/pam_india/src/b46_box_scores.py", line 171, in <module>
+    main()
+  File "/scratch/$USER/pam_india/src/b46_box_scores.py", line 118, in main
+    assert np.allclose(P[m], ref[m], atol=0.05, rtol=0.02), "pipeline does not reproduce cached logits"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: pipeline does not reproduce cached logits

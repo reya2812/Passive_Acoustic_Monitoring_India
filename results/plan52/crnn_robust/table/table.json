@@ -1,0 +1,911 @@
+{
+  "rows": {
+    "Perch alone (raw logits)": {
+      "note": "Perch's 341 species",
+      "cmAP_val": 0.5148975303329124,
+      "cmAP341_val": 0.5148975303329124,
+      "cmAP_test": 0.5808345127810691,
+      "cmAP341_test": 0.5808345127810691,
+      "cmAP_test_region": 0.4176974340017025,
+      "cmAP341_test_region": 0.4176974340017025,
+      "test_Aves": 0.6101492347162696,
+      "test_Amphibia": 0.3457154108704483,
+      "test_Mammalia": 0.41439265816492943,
+      "vs_LF1_test": {
+        "diff": -0.027767431614054483,
+        "ci95": [
+          -0.04496952150725039,
+          0.0010154789039228862
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": -0.004089947337073407,
+        "ci95": [
+          -0.025803052798573773,
+          0.011723548316606203
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.0,
+        "diff": -0.3535546613011401,
+        "ci95": [
+          -0.40918228815227164,
+          -0.2927784924352968
+        ],
+        "P>0": 0.0
+      },
+      "calibrated": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.2,
+        "test": {
+          "precision": 0.7824967824967825,
+          "recall": 0.3086294416243655,
+          "F1": 0.4426647251547142,
+          "empty_windows_with_detection": 0.06485188150520416,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.49698795180722893,
+          "recall": 0.3395061728395062,
+          "F1": 0.4034229828850856,
+          "empty_windows_with_detection": 0.296,
+          "n_species": 341
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.2,
+        "test": {
+          "precision": 0.7824967824967825,
+          "recall": 0.3086294416243655,
+          "F1": 0.4426647251547142,
+          "empty_windows_with_detection": 0.06485188150520416,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.49698795180722893,
+          "recall": 0.3395061728395062,
+          "F1": 0.4034229828850856,
+          "empty_windows_with_detection": 0.296,
+          "n_species": 341
+        }
+      }
+    },
+    "Head A alone": {
+      "note": "",
+      "cmAP_val": 0.4860987433548054,
+      "cmAP341_val": 0.45963766470980033,
+      "cmAP_test": 0.39684712353469537,
+      "cmAP341_test": 0.39794993415004637,
+      "cmAP_test_region": 0.28913352892594724,
+      "cmAP341_test_region": 0.28913352892594724,
+      "test_Aves": 0.398465232630132,
+      "test_Amphibia": 0.4912305204483741,
+      "test_Mammalia": 0.32200093992405215,
+      "vs_LF1_test": {
+        "diff": -0.21065201024507724,
+        "ci95": [
+          -0.24986525481470293,
+          -0.14642019872654916
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": -0.13265385241282868,
+        "ci95": [
+          -0.17327614061429295,
+          -0.08276782379747331
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.14963112005365523,
+        "diff": -0.20392354124748488,
+        "ci95": [
+          -0.2861550414364641,
+          -0.1303627075276833
+        ],
+        "P>0": 0.0
+      },
+      "calibrated": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.5529336734693877,
+          "recall": 0.4198547215496368,
+          "F1": 0.4772914946325351,
+          "empty_windows_with_detection": 0.2658126501200961,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.46567164179104475,
+          "recall": 0.32098765432098764,
+          "F1": 0.3800243605359318,
+          "empty_windows_with_detection": 0.31733333333333336,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.5901759530791789,
+          "recall": 0.4086294416243655,
+          "F1": 0.4829034193161368,
+          "empty_windows_with_detection": 0.15612489991993594,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.46706586826347307,
+          "recall": 0.32098765432098764,
+          "F1": 0.3804878048780488,
+          "empty_windows_with_detection": 0.31466666666666665,
+          "n_species": 341
+        }
+      }
+    },
+    "LF-1 (current system)": {
+      "note": "",
+      "cmAP_val": 0.5595822474610526,
+      "cmAP341_val": 0.5430131789841962,
+      "cmAP_test": 0.5970965653726085,
+      "cmAP341_test": 0.6086019443951236,
+      "cmAP_test_region": 0.4217873813387759,
+      "cmAP341_test_region": 0.4217873813387759,
+      "test_Aves": 0.6260267639322342,
+      "test_Amphibia": 0.49673922977878543,
+      "test_Mammalia": 0.43856544786757246,
+      "vs_LF1_test": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.3535546613011401,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "P>0": 0.0
+      },
+      "calibrated": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.7897595034910784,
+          "recall": 0.49297820823244554,
+          "F1": 0.607036374478235,
+          "empty_windows_with_detection": 0.16973578863090472,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.6015037593984962,
+          "recall": 0.3292181069958848,
+          "F1": 0.425531914893617,
+          "empty_windows_with_detection": 0.224,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.8772893772893773,
+          "recall": 0.4862944162436548,
+          "F1": 0.6257348138471587,
+          "empty_windows_with_detection": 0.0632506004803843,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.6015037593984962,
+          "recall": 0.3292181069958848,
+          "F1": 0.425531914893617,
+          "empty_windows_with_detection": 0.224,
+          "n_species": 341
+        }
+      }
+    },
+    "Left branch, learnable refit (NONE)": {
+      "note": "lam 0.1",
+      "cmAP_val": 0.5688213203831131,
+      "cmAP341_val": 0.5534959732611495,
+      "cmAP_test": 0.6022572764941276,
+      "cmAP341_test": 0.6140307444060724,
+      "cmAP_test_region": 0.4260470973760913,
+      "cmAP341_test_region": 0.4260470973760913,
+      "test_Aves": 0.6321910704172374,
+      "test_Amphibia": 0.49450783158437656,
+      "test_Mammalia": 0.4414583573123109,
+      "vs_LF1_test": {
+        "diff": 0.005428800010948809,
+        "ci95": [
+          -0.004096800778844487,
+          0.013270774634472056
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": 0.0042597160373153975,
+        "ci95": [
+          -0.0026410958264433512,
+          0.011821456127400971
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.4067069081153588,
+        "diff": 0.05315224681421871,
+        "ci95": [
+          0.03294664149443561,
+          0.07001590853596804
+        ],
+        "P>0": 1.0
+      },
+      "calibrated": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.7712369597615499,
+          "recall": 0.5012106537530266,
+          "F1": 0.6075726445553272,
+          "empty_windows_with_detection": 0.1745396317053643,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.5917602996254682,
+          "recall": 0.32510288065843623,
+          "F1": 0.4196547144754316,
+          "empty_windows_with_detection": 0.216,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.8507853403141361,
+          "recall": 0.4949238578680203,
+          "F1": 0.6258023106546855,
+          "empty_windows_with_detection": 0.06965572457966374,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.5917602996254682,
+          "recall": 0.32510288065843623,
+          "F1": 0.4196547144754316,
+          "empty_windows_with_detection": 0.216,
+          "n_species": 341
+        }
+      }
+    },
+    "Left branch, simple mean of z-logits": {
+      "note": "",
+      "cmAP_val": 0.5596731117467703,
+      "cmAP341_val": 0.5431162750006837,
+      "cmAP_test": 0.599567644855099,
+      "cmAP341_test": 0.6112013916429385,
+      "cmAP_test_region": 0.4173643701531764,
+      "cmAP341_test_region": 0.4173643701531764,
+      "test_Aves": 0.6240580278769269,
+      "test_Amphibia": 0.4996032965062285,
+      "test_Mammalia": 0.5013620524176792,
+      "vs_LF1_test": {
+        "diff": 0.002599447247814912,
+        "ci95": [
+          -0.01324160104645442,
+          0.01284832816175214
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": -0.0044230111855995125,
+        "ci95": [
+          -0.018026752322416083,
+          0.008055109186061978
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.41207243460764587,
+        "diff": 0.05851777330650576,
+        "ci95": [
+          0.039747409738113394,
+          0.08282692059363383
+        ],
+        "P>0": 1.0
+      },
+      "calibrated": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.7651821862348178,
+          "recall": 0.4576271186440678,
+          "F1": 0.5727272727272728,
+          "empty_windows_with_detection": 0.16413130504403523,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.5830388692579506,
+          "recall": 0.3395061728395062,
+          "F1": 0.42912873862158646,
+          "empty_windows_with_detection": 0.24,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.8530762167125804,
+          "recall": 0.4715736040609137,
+          "F1": 0.6073880353056554,
+          "empty_windows_with_detection": 0.06244995996797438,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.5830388692579506,
+          "recall": 0.3395061728395062,
+          "F1": 0.42912873862158646,
+          "empty_windows_with_detection": 0.24,
+          "n_species": 341
+        }
+      }
+    },
+    "Left branch + BirdNET, learnable (fallback)": {
+      "note": "lam 0.01",
+      "cmAP_val": 0.5968468567105445,
+      "cmAP341_val": 0.5852941779403504,
+      "cmAP_test": 0.6092789012062947,
+      "cmAP341_test": 0.6214171288435468,
+      "cmAP_test_region": 0.46748126891677033,
+      "cmAP341_test_region": 0.46748126891677033,
+      "test_Aves": 0.6396546491148755,
+      "test_Amphibia": 0.49594597056001977,
+      "test_Mammalia": 0.4516906127956399,
+      "vs_LF1_test": {
+        "diff": 0.012815184448423222,
+        "ci95": [
+          -0.007782412382653775,
+          0.024247525982651286
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": 0.04569388757799442,
+        "ci95": [
+          0.007208578156336568,
+          0.07115860067857974
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.3493628437290409,
+        "diff": -0.004191817572099188,
+        "ci95": [
+          -0.024917717086834733,
+          0.016212146330680802
+        ],
+        "P>0": 0.332
+      },
+      "calibrated": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.782078853046595,
+          "recall": 0.5283292978208233,
+          "F1": 0.630635838150289,
+          "empty_windows_with_detection": 0.1633306645316253,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.6107142857142858,
+          "recall": 0.35185185185185186,
+          "F1": 0.4464751958224543,
+          "empty_windows_with_detection": 0.208,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.8592964824120602,
+          "recall": 0.5208121827411167,
+          "F1": 0.6485461441213654,
+          "empty_windows_with_detection": 0.05844675740592474,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.6107142857142858,
+          "recall": 0.35185185185185186,
+          "F1": 0.4464751958224543,
+          "empty_windows_with_detection": 0.208,
+          "n_species": 341
+        }
+      }
+    },
+    "[crnn_robust] right branch only (per-call max)": {
+      "note": "Perch's 341 species",
+      "cmAP_val": 0.5249789387679672,
+      "cmAP341_val": 0.5249789387679672,
+      "cmAP_test": 0.584078791587064,
+      "cmAP341_test": 0.584078791587064,
+      "cmAP_test_region": 0.41695335538451694,
+      "cmAP341_test_region": 0.41695335538451694,
+      "test_Aves": 0.614148331014524,
+      "test_Amphibia": 0.348135902333766,
+      "test_Mammalia": 0.43191454724299855,
+      "vs_LF1_test": {
+        "diff": -0.02452315280805961,
+        "ci95": [
+          -0.056345450879905994,
+          0.010916309221223911
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": -0.004834025954258969,
+        "ci95": [
+          -0.04036136213168783,
+          0.015272035648882054
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.0,
+        "diff": -0.3535546613011401,
+        "ci95": [
+          -0.41085564731398067,
+          -0.29653582067804296
+        ],
+        "P>0": 0.0
+      },
+      "calibrated": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.25,
+        "test": {
+          "precision": 0.8221288515406162,
+          "recall": 0.29796954314720814,
+          "F1": 0.4374068554396423,
+          "empty_windows_with_detection": 0.04643714971977582,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.5512367491166078,
+          "recall": 0.32098765432098764,
+          "F1": 0.4057217165149545,
+          "empty_windows_with_detection": 0.23466666666666666,
+          "n_species": 341
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.25,
+        "test": {
+          "precision": 0.8221288515406162,
+          "recall": 0.29796954314720814,
+          "F1": 0.4374068554396423,
+          "empty_windows_with_detection": 0.04643714971977582,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.5512367491166078,
+          "recall": 0.32098765432098764,
+          "F1": 0.4057217165149545,
+          "empty_windows_with_detection": 0.23466666666666666,
+          "n_species": 341
+        }
+      }
+    },
+    "[crnn_robust] two branches, simple mean (S1)": {
+      "note": "",
+      "cmAP_val": 0.5699518689696954,
+      "cmAP341_val": 0.5547787110805409,
+      "cmAP_test": 0.6060081691166344,
+      "cmAP341_test": 0.6179764885933848,
+      "cmAP_test_region": 0.4276294041211587,
+      "cmAP341_test_region": 0.4276294041211587,
+      "test_Aves": 0.6347389306381787,
+      "test_Amphibia": 0.49430770395782736,
+      "test_Mammalia": 0.482325781679816,
+      "vs_LF1_test": {
+        "diff": 0.009374544198261225,
+        "ci95": [
+          -0.014813638219597651,
+          0.031023286322915507
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": 0.005842022782382772,
+        "ci95": [
+          -0.006641281727322341,
+          0.01679599211908449
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.40838363514419845,
+        "diff": 0.05482897384305835,
+        "ci95": [
+          0.03669278409591819,
+          0.0724802565228707
+        ],
+        "P>0": 1.0
+      },
+      "calibrated": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.35,
+        "test": {
+          "precision": 0.776615969581749,
+          "recall": 0.3956416464891041,
+          "F1": 0.5242220083413539,
+          "empty_windows_with_detection": 0.1433146517213771,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.6148148148148148,
+          "recall": 0.34156378600823045,
+          "F1": 0.43915343915343913,
+          "empty_windows_with_detection": 0.21866666666666668,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.35,
+        "test": {
+          "precision": 0.8721174004192872,
+          "recall": 0.42233502538071066,
+          "F1": 0.5690834473324213,
+          "empty_windows_with_detection": 0.053642914331465175,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.6148148148148148,
+          "recall": 0.34156378600823045,
+          "F1": 0.43915343915343913,
+          "empty_windows_with_detection": 0.21866666666666668,
+          "n_species": 341
+        }
+      }
+    },
+    "[crnn_robust] two branches, simple max (S2)": {
+      "note": "",
+      "cmAP_val": 0.5574539178603388,
+      "cmAP341_val": 0.5405983434756941,
+      "cmAP_test": 0.5921574995063501,
+      "cmAP341_test": 0.6034063036786702,
+      "cmAP_test_region": 0.4230906587647832,
+      "cmAP341_test_region": 0.4230906587647832,
+      "test_Aves": 0.6210622046755608,
+      "test_Amphibia": 0.4865375484073833,
+      "test_Mammalia": 0.4499683252602923,
+      "vs_LF1_test": {
+        "diff": -0.005195640716453398,
+        "ci95": [
+          -0.035469734633049414,
+          0.01639069659321661
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": 0.0013032774260072766,
+        "ci95": [
+          -0.025009095613226826,
+          0.01869521304442322
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.4060362173038229,
+        "diff": 0.05248155600268278,
+        "ci95": [
+          0.029210225699252287,
+          0.07261973000062644
+        ],
+        "P>0": 1.0
+      },
+      "calibrated": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.35,
+        "test": {
+          "precision": 0.7876520112254444,
+          "recall": 0.40774818401937046,
+          "F1": 0.5373324824505424,
+          "empty_windows_with_detection": 0.14011208967173738,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.6290322580645161,
+          "recall": 0.32098765432098764,
+          "F1": 0.4250681198910082,
+          "empty_windows_with_detection": 0.17866666666666667,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.35,
+        "test": {
+          "precision": 0.8766233766233766,
+          "recall": 0.41116751269035534,
+          "F1": 0.5597788527988943,
+          "empty_windows_with_detection": 0.05044035228182546,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.6290322580645161,
+          "recall": 0.32098765432098764,
+          "F1": 0.4250681198910082,
+          "empty_windows_with_detection": 0.17866666666666667,
+          "n_species": 341
+        }
+      }
+    },
+    "[crnn_robust] two branches + BirdNET, simple mean (S3)": {
+      "note": "",
+      "cmAP_val": 0.5891782239158476,
+      "cmAP341_val": 0.5765932291925212,
+      "cmAP_test": 0.6241604370476397,
+      "cmAP341_test": 0.6370717314818447,
+      "cmAP_test_region": 0.44479833769591226,
+      "cmAP341_test_region": 0.44479833769591226,
+      "test_Aves": 0.6563614850854054,
+      "test_Amphibia": 0.49430770395782736,
+      "test_Mammalia": 0.482325781679816,
+      "vs_LF1_test": {
+        "diff": 0.0284697870867211,
+        "ci95": [
+          0.004247343094428618,
+          0.04756282559875114
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": 0.023010956357136347,
+        "ci95": [
+          0.008863175866998951,
+          0.03858635404947743
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.4315224681421864,
+        "diff": 0.07796780684104632,
+        "ci95": [
+          0.05914766693216514,
+          0.10000168679883874
+        ],
+        "P>0": 1.0
+      },
+      "calibrated": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.35,
+        "test": {
+          "precision": 0.7774674115456238,
+          "recall": 0.4043583535108959,
+          "F1": 0.5320165657852819,
+          "empty_windows_with_detection": 0.14491593274619696,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.6188811188811189,
+          "recall": 0.36419753086419754,
+          "F1": 0.4585492227979275,
+          "empty_windows_with_detection": 0.22666666666666666,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 10.0,
+        "threshold_p": 0.4,
+        "test": {
+          "precision": 0.8885209713024282,
+          "recall": 0.4086294416243655,
+          "F1": 0.5598052851182197,
+          "empty_windows_with_detection": 0.04243394715772618,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.6282527881040892,
+          "recall": 0.3477366255144033,
+          "F1": 0.447682119205298,
+          "empty_windows_with_detection": 0.21866666666666668,
+          "n_species": 341
+        }
+      }
+    },
+    "[crnn_robust] two branches, learnable (L1)": {
+      "note": "lam 1.0",
+      "cmAP_val": 0.584197968854628,
+      "cmAP341_val": 0.570942555180753,
+      "cmAP_test": 0.609672301856862,
+      "cmAP341_test": 0.6218309658915465,
+      "cmAP_test_region": 0.42960100157469855,
+      "cmAP341_test_region": 0.42960100157469855,
+      "test_Aves": 0.6400950130450014,
+      "test_Amphibia": 0.4920682345998764,
+      "test_Mammalia": 0.4575035842293202,
+      "vs_LF1_test": {
+        "diff": 0.01322902149642291,
+        "ci95": [
+          -0.006242611013803495,
+          0.03414242037150621
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": 0.007813620235922636,
+        "ci95": [
+          -0.005432471030877737,
+          0.020606816326098742
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.41224010731052985,
+        "diff": 0.05868544600938974,
+        "ci95": [
+          0.037093239052658294,
+          0.07723706942896799
+        ],
+        "P>0": 1.0
+      },
+      "calibrated": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.35,
+        "test": {
+          "precision": 0.793469387755102,
+          "recall": 0.47070217917675544,
+          "F1": 0.5908814589665653,
+          "empty_windows_with_detection": 0.1489191353082466,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.6268656716417911,
+          "recall": 0.345679012345679,
+          "F1": 0.44562334217506633,
+          "empty_windows_with_detection": 0.20533333333333334,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.864986498649865,
+          "recall": 0.4878172588832487,
+          "F1": 0.6238234339500163,
+          "empty_windows_with_detection": 0.0632506004803843,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.6027397260273972,
+          "recall": 0.36213991769547327,
+          "F1": 0.4524421593830334,
+          "empty_windows_with_detection": 0.23466666666666666,
+          "n_species": 341
+        }
+      }
+    },
+    "[crnn_robust] two branches + BirdNET, learnable (L3)": {
+      "note": "lam 0.1",
+      "cmAP_val": 0.6132599265549282,
+      "cmAP341_val": 0.603916699494555,
+      "cmAP_test": 0.6226480486951915,
+      "cmAP341_test": 0.6354807775006982,
+      "cmAP_test_region": 0.4659187575519614,
+      "cmAP341_test_region": 0.4659187575519614,
+      "test_Aves": 0.655428145195098,
+      "test_Amphibia": 0.49332577486776075,
+      "test_Mammalia": 0.45741952939390657,
+      "vs_LF1_test": {
+        "diff": 0.026878833105574595,
+        "ci95": [
+          -0.0016073744109217716,
+          0.044962286481062645
+        ]
+      },
+      "vs_LF1_test_region": {
+        "diff": 0.04413137621318547,
+        "ci95": [
+          0.01344393724872766,
+          0.07189590280526155
+        ]
+      },
+      "CSR_vs_LF1": {
+        "n": 497,
+        "recs": 70,
+        "base": 0.3535546613011401,
+        "new": 0.34818913480885316,
+        "diff": -0.005365526492286943,
+        "ci95": [
+          -0.020127756477120482,
+          0.012793655259395768
+        ],
+        "P>0": 0.274
+      },
+      "calibrated": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.7823908375089478,
+          "recall": 0.5292978208232445,
+          "F1": 0.6314269208549971,
+          "empty_windows_with_detection": 0.16813450760608487,
+          "n_species": 356
+        },
+        "test_region": {
+          "precision": 0.6065573770491803,
+          "recall": 0.38065843621399176,
+          "F1": 0.46776232616940583,
+          "empty_windows_with_detection": 0.22133333333333333,
+          "n_species": 356
+        }
+      },
+      "calibrated_341": {
+        "platt_lam": 1.0,
+        "threshold_p": 0.3,
+        "test": {
+          "precision": 0.8609492089925063,
+          "recall": 0.5248730964467005,
+          "F1": 0.652160201829076,
+          "empty_windows_with_detection": 0.06244995996797438,
+          "n_species": 341
+        },
+        "test_region": {
+          "precision": 0.6085526315789473,
+          "recall": 0.38065843621399176,
+          "F1": 0.46835443037974683,
+          "empty_windows_with_detection": 0.21866666666666668,
+          "n_species": 341
+        }
+      }
+    }
+  },
+  "wp2": {
+    "crnn_robust": {
+      "L1_minus_best_simple_test": {
+        "diff": 0.00357584038504144,
+        "ci95": [
+          -0.0028764188498220655,
+          0.016074279907676577
+        ]
+      },
+      "region": {
+        "diff": 0.001971597453539864,
+        "ci95": [
+          -0.0036926813379556398,
+          0.009623589865630777
+        ]
+      },
+      "decision": "SIMPLE IS ENOUGH"
+    }
+  }
+}

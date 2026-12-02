@@ -1,0 +1,61 @@
+{
+  "note": "POST-HOC diagnostic added after P0 failed; does not change the P0 verdict",
+  "per_recording": {
+    "00003_karnataka_20211030_c4ba298b": {
+      "p95_in-out": 0.2,
+      "frac_frames>med+6dB in/out": [
+        0.0,
+        0.019
+      ]
+    },
+    "00004_karnataka_20211031_f0cd0938": {
+      "p95_in-out": 0.8,
+      "frac_frames>med+6dB in/out": [
+        0.017,
+        0.001
+      ]
+    },
+    "00007_karnataka_20211031_705acbdb": {
+      "p95_in-out": 0.3,
+      "frac_frames>med+6dB in/out": [
+        0.001,
+        0.0
+      ]
+    },
+    "00008_karnataka_20211031_ab84dfef": {
+      "p95_in-out": 1.0,
+      "frac_frames>med+6dB in/out": [
+        0.027,
+        0.0
+      ]
+    },
+    "00009_karnataka_20211101_40a24e9f": {
+      "p95_in-out": -0.4,
+      "frac_frames>med+6dB in/out": [
+        0.0,
+        0.0
+      ]
+    },
+    "00012_karnataka_20211103_67cec08b": {
+      "p95_in-out": -0.2,
+      "frac_frames>med+6dB in/out": [
+        0.0,
+        0.0
+      ]
+    },
+    "00014_karnataka_20211123_ec5788d0": {
+      "p95_in-out": 0.7,
+      "frac_frames>med+6dB in/out": [
+        0.036,
+        0.011
+      ]
+    },
+    "00019_karnataka_20211125_6b1aa083": {
+      "p95_in-out": -0.1,
+      "frac_frames>med+6dB in/out": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

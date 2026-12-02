@@ -1,0 +1,37 @@
+{
+  "conf": 0.0,
+  "gate": "WEAK",
+  "chosen": "UNION-RECALL",
+  "thresholds": {
+    "crnn": 0.9,
+    "yolo": 0.15
+  },
+  "fit": {
+    "rec_mean_recall": 0.5886700915204298,
+    "pooled_recall": 0.40314555333142693,
+    "false_per_window": 0.7044731821072716,
+    "intervals_per_window": 1.5267648929404283,
+    "recall_dur<0.3s": 0.12146812437881585
+  },
+  "val": {
+    "rec_mean_recall": 0.4824337727348202,
+    "pooled_recall": 0.37692571037315986,
+    "false_per_window": 0.4503933011925907,
+    "intervals_per_window": 0.7746764780512561,
+    "recall_dur<0.3s": 0.12945205479452054
+  },
+  "test": {
+    "rec_mean_recall": 0.1612437172338266,
+    "pooled_recall": 0.1278509476389335,
+    "false_per_window": 0.38207547169811323,
+    "intervals_per_window": 0.622278664731495,
+    "recall_dur<0.3s": 0.01331883664039141
+  },
+  "test_region": {
+    "rec_mean_recall": 0.33833970742037656,
+    "pooled_recall": 0.32944228274967574,
+    "false_per_window": 0.6274256144890039,
+    "intervals_per_window": 0.9689521345407504,
+    "recall_dur<0.3s": 0.1
+  }
+}

@@ -1,0 +1,34 @@
+crnn theta 0.05: val recall 0.703  false/window 2.40
+crnn theta 0.1: val recall 0.693  false/window 1.77
+crnn theta 0.15: val recall 0.683  false/window 1.37
+crnn theta 0.2: val recall 0.667  false/window 1.12
+crnn theta 0.25: val recall 0.656  false/window 0.95
+crnn theta 0.3: val recall 0.644  false/window 0.83
+crnn theta 0.35: val recall 0.631  false/window 0.76
+crnn theta 0.4: val recall 0.611  false/window 0.69
+crnn theta 0.45: val recall 0.594  false/window 0.64
+crnn theta 0.5: val recall 0.578  false/window 0.60
+crnn theta 0.6: val recall 0.536  false/window 0.54
+crnn theta 0.7: val recall 0.492  false/window 0.47
+crnn theta 0.8: val recall 0.428  false/window 0.40
+crnn theta 0.9: val recall 0.330  false/window 0.25
+yolo theta 0.01: val recall 0.788  false/window 2.78
+yolo theta 0.02: val recall 0.722  false/window 1.74
+yolo theta 0.03: val recall 0.687  false/window 1.26
+yolo theta 0.05: val recall 0.620  false/window 0.81
+yolo theta 0.075: val recall 0.559  false/window 0.55
+yolo theta 0.1: val recall 0.512  false/window 0.40
+yolo theta 0.15: val recall 0.442  false/window 0.23
+yolo theta 0.2: val recall 0.372  false/window 0.15
+yolo theta 0.25: val recall 0.316  false/window 0.10
+yolo theta 0.3: val recall 0.279  false/window 0.07
+yolo theta 0.4: val recall 0.221  false/window 0.04
+yolo theta 0.5: val recall 0.152  false/window 0.03
+yolo theta 0.7: val recall 0.028  false/window 0.01
+CRNN-F1 {'val': {'rec_mean_recall': 0.563, 'pooled_recall': 0.522, 'false_per_window': 0.567, 'intervals_per_window': 0.946, 'recall_dur<0.3s': 0.352}, 'test': {'rec_mean_recall': 0.28, 'pooled_recall': 0.341, 'false_per_window': 0.641, 'intervals_per_window': 1.337, 'recall_dur<0.3s': 0.322}, 'test_region': {'rec_mean_recall': 0.403, 'pooled_recall': 0.38, 'false_per_window': 0.639, 'intervals_per_window': 0.988, 'recall_dur<0.3s': 0.222}}
+YOLO-F1 {'val': {'rec_mean_recall': 0.62, 'pooled_recall': 0.512, 'false_per_window': 0.806, 'intervals_per_window': 1.246, 'recall_dur<0.3s': 0.157}, 'test': {'rec_mean_recall': 0.355, 'pooled_recall': 0.231, 'false_per_window': 0.645, 'intervals_per_window': 1.143, 'recall_dur<0.3s': 0.01}, 'test_region': {'rec_mean_recall': 0.599, 'pooled_recall': 0.547, 'false_per_window': 0.753, 'intervals_per_window': 1.322, 'recall_dur<0.3s': 0.222}}
+UNION-F1 {'val': {'rec_mean_recall': 0.692, 'pooled_recall': 0.635, 'false_per_window': 1.217, 'intervals_per_window': 1.777, 'recall_dur<0.3s': 0.382}, 'test': {'rec_mean_recall': 0.45, 'pooled_recall': 0.426, 'false_per_window': 1.175, 'intervals_per_window': 2.149, 'recall_dur<0.3s': 0.294}, 'test_region': {'rec_mean_recall': 0.666, 'pooled_recall': 0.604, 'false_per_window': 1.208, 'intervals_per_window': 1.898, 'recall_dur<0.3s': 0.311}}
+CRNN-RECALL {'val': {'rec_mean_recall': 0.33, 'pooled_recall': 0.278, 'false_per_window': 0.249, 'intervals_per_window': 0.454, 'recall_dur<0.3s': 0.101}, 'test': {'rec_mean_recall': 0.046, 'pooled_recall': 0.029, 'false_per_window': 0.2, 'intervals_per_window': 0.262, 'recall_dur<0.3s': 0.011}, 'test_region': {'rec_mean_recall': 0.139, 'pooled_recall': 0.135, 'false_per_window': 0.47, 'intervals_per_window': 0.594, 'recall_dur<0.3s': 0.033}}
+YOLO-RECALL {'val': {'rec_mean_recall': 0.442, 'pooled_recall': 0.309, 'false_per_window': 0.234, 'intervals_per_window': 0.471, 'recall_dur<0.3s': 0.06}, 'test': {'rec_mean_recall': 0.138, 'pooled_recall': 0.112, 'false_per_window': 0.187, 'intervals_per_window': 0.383, 'recall_dur<0.3s': 0.003}, 'test_region': {'rec_mean_recall': 0.286, 'pooled_recall': 0.274, 'false_per_window': 0.175, 'intervals_per_window': 0.433, 'recall_dur<0.3s': 0.067}}
+UNION-RECALL {'val': {'rec_mean_recall': 0.482, 'pooled_recall': 0.377, 'false_per_window': 0.45, 'intervals_per_window': 0.775, 'recall_dur<0.3s': 0.129}, 'test': {'rec_mean_recall': 0.161, 'pooled_recall': 0.128, 'false_per_window': 0.382, 'intervals_per_window': 0.622, 'recall_dur<0.3s': 0.013}, 'test_region': {'rec_mean_recall': 0.338, 'pooled_recall': 0.329, 'false_per_window': 0.627, 'intervals_per_window': 0.969, 'recall_dur<0.3s': 0.1}}
+CHOSEN UNION-RECALL: val recall 0.482, test 0.161, Jharkhand 0.338

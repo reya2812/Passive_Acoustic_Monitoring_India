@@ -1,0 +1,10 @@
+stacked features: 1874 = 1536 emb + 338 Perch logits
+eval-only: reusing head.npz
+Stack_A val: cmAP 0.480 (head only 0.455)
+Stack_A test: cmAP 0.478 (head only 0.413)
+Stack_A test_region: cmAP 0.340 (head only 0.299)
+bootstrap test Stack_minus_A: CI [0.045 0.122] P(>0) 1.000
+bootstrap test Stack_minus_FusionA: CI [-0.125 -0.067] P(>0) 0.000
+bootstrap test_region Stack_minus_A: CI [0.025 0.079] P(>0) 1.000
+bootstrap test_region Stack_minus_FusionA: CI [-0.106 -0.033] P(>0) 0.000
+DONE

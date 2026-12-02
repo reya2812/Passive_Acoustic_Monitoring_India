@@ -1,0 +1,1 @@
+{"picked": {"A": "A_raw_taxon"}, "val_search": {"A_raw_taxon": {"val_cmAP": 0.5243452213699547, "per_taxon": {"Aves": {"w": 0.5}, "Amphibia": {"w": 0.5}, "Mammalia": {"w": 0.5}, "other": {"w": 0.5}}}}, "note": "stub: b18's fuse() is replaced by the learned fusion LF-1 from results/learned_fusion"}

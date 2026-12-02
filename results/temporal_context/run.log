@@ -1,0 +1,19 @@
+columns by source: {np.str_('fused'): np.int64(321), np.str_('head_only'): np.int64(15), np.str_('none'): np.int64(6), np.str_('perch_only'): np.int64(20)}
+train windows 37144, on the 5 s grid 18754; train cmAP base (honest) 0.5995
+T1 group Amphibia/fused: 6 spp, theta [0.985, 0.09, 0.615, 0.331, -1.736], conv True
+T1 group Amphibia/head_only: 11 spp, theta [0.294, 0.132, 0.029, -0.18, 0.826], conv True
+T1 group Aves/fused: 304 spp, theta [1.112, 0.254, 0.358, 0.286, -0.63], conv True
+T1 group Aves/head_only: 1 spp, theta [-77.006, -66.425, -91.258, -77.568, -3366.617], conv True
+T1 group Mammalia/fused: 11 spp, theta [1.426, 0.867, 0.62, -0.471, -1.244], conv True
+T1 group Mammalia/head_only: 2 spp, theta [0.1, 0.652, -35.26, 34.708, 3.761], conv True
+T1 group other/head_only: 1 spp, theta [0.916, -3.953, -5.333, 5.863, -26.505], conv True
+val cmAP T1: 0.5393
+val cmAP T2_lam0.01: 0.5381
+val cmAP T2_lam0.1: 0.5422
+val cmAP T2_lam1.0: 0.5404
+val cmAP T2_lam10.0: 0.5400
+val cmAP LF1 0.5243 -> PICK T2_lam0.1 (0.5422)
+val {"LF1": {"cmAP": 0.5243452213699547, "cmAP_Aves": 0.5610512779983475, "cmAP_Amphibia": 0.38481523452844113, "cmAP_Mammalia": 0.7301496539749334, "cmAP_rec>=5win": 0.5226863253910508, "cmAP_rec<5win": 0.9822935683874074}, "T1": {"cmAP": 0.5392803099043844, "cmAP_Aves": 0.5961293303440937, "cmAP_Amphibia": 0.40009824808191186, "cmAP_Mammalia": 0.4477990065085038, "cmAP_rec>=5win": 0.547576463490836, "cmAP_rec<5win": 0.9086688733661721}, "T2_lam0.1": {"cmAP": 0.5422092853788321, "cmAP_Aves": 0.5976040230645202, "cmAP_Amphibia": 0.403286154510691, "cmAP_Mammalia": 0.4706764972854942, "cmAP_rec>=5win": 0.5496798935927635, "cmAP_rec<5win": 0.9089310239985136}}
+test {"LF1": {"cmAP": 0.5828354733922029, "cmAP_Aves": 0.6260267639322342, "cmAP_Amphibia": 0.49673922977878543, "cmAP_Mammalia": 0.3147642479584879, "cmAP_rec>=5win": 0.5651636460748252, "cmAP_rec<5win": 0.8245905898909194}, "T1": {"cmAP": 0.6029641789001675, "cmAP_Aves": 0.6474339044273757, "cmAP_Amphibia": 0.4905297417039925, "cmAP_Mammalia": 0.35168759367491603, "cmAP_rec>=5win": 0.5874095730058245, "cmAP_rec<5win": 0.8201432668767298, "minus_LF1": {"diff": 0.02012870550796464, "ci95": [-0.010486359189963143, 0.03967604982388579], "P>0": 0.854}}, "T2_lam0.1": {"cmAP": 0.6030942541652085, "cmAP_Aves": 0.645581928278778, "cmAP_Amphibia": 0.5087559949264338, "cmAP_Mammalia": 0.3529942868957656, "cmAP_rec>=5win": 0.5872420758035772, "cmAP_rec<5win": 0.8289829738972176, "minus_LF1": {"diff": 0.02025878077300558, "ci95": [-0.010428372926477684, 0.04323192262323822], "P>0": 0.88}}}
+test_region {"LF1": {"cmAP": 0.4217873813387759, "cmAP_Aves": 0.4217873813387759, "cmAP_Amphibia": NaN, "cmAP_Mammalia": NaN, "cmAP_rec>=5win": 0.4217873813387759, "cmAP_rec<5win": NaN}, "T1": {"cmAP": 0.4424105929726054, "cmAP_Aves": 0.4424105929726054, "cmAP_Amphibia": NaN, "cmAP_Mammalia": NaN, "cmAP_rec>=5win": 0.4424105929726054, "cmAP_rec<5win": NaN, "minus_LF1": {"diff": 0.020623211633829464, "ci95": [-0.002145056330146172, 0.03927263761567682], "P>0": 0.964}}, "T2_lam0.1": {"cmAP": 0.43906562445761926, "cmAP_Aves": 0.43906562445761926, "cmAP_Amphibia": NaN, "cmAP_Mammalia": NaN, "cmAP_rec>=5win": 0.43906562445761926, "cmAP_rec<5win": NaN, "minus_LF1": {"diff": 0.01727824311884335, "ci95": [-0.0067979258138878024, 0.03687520450248726], "P>0": 0.896}}}
+DONE

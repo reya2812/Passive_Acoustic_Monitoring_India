@@ -1,0 +1,239 @@
+{
+  "lam": 0.1,
+  "n_mapped_species": 269,
+  "cands": {
+    "NONE": {
+      "val": 0.53299768648744,
+      "test": 0.5878718300288661,
+      "test_region": 0.4260470973760913,
+      "birds_test": 0.6321910704172374
+    },
+    "V5": {
+      "val": 0.5495856656991425,
+      "test": 0.5904965466334707,
+      "test_region": 0.4230777507865537,
+      "birds_test": 0.6355947319687102,
+      "minus_NONE": {
+        "test": {
+          "diff": 0.0026247166046046155,
+          "ci95": [
+            -0.01806037053390511,
+            0.01845543630534879
+          ]
+        },
+        "test_region": {
+          "diff": -0.0029693465895376248,
+          "ci95": [
+            -0.01328645405261884,
+            0.007130424138271362
+          ]
+        }
+      }
+    },
+    "BN_orig": {
+      "val": 0.5579061684472647,
+      "test": 0.6066989725233309,
+      "test_region": 0.47030867716238667,
+      "birds_test": 0.6560012085900508,
+      "minus_NONE": {
+        "test": {
+          "diff": 0.01882714249446482,
+          "ci95": [
+            -8.031096146933737e-05,
+            0.026894049086930966
+          ]
+        },
+        "test_region": {
+          "diff": 0.04426157978629536,
+          "ci95": [
+            0.008085801850729962,
+            0.06785656809197181
+          ]
+        }
+      }
+    },
+    "BN_mapped": {
+      "val": 0.5581152676961297,
+      "test": 0.6061682264981558,
+      "test_region": 0.4722022416518747,
+      "birds_test": 0.6545234366959292,
+      "minus_NONE": {
+        "test": {
+          "diff": 0.01829639646928971,
+          "ci95": [
+            0.0006201593356099381,
+            0.025552841087590903
+          ]
+        },
+        "test_region": {
+          "diff": 0.04615514427578338,
+          "ci95": [
+            0.009341613610012489,
+            0.06819299541919957
+          ]
+        }
+      }
+    },
+    "V5+BN_orig": {
+      "val": 0.5782069357075574,
+      "test": 0.611324631654456,
+      "test_region": 0.4583669595002721,
+      "birds_test": 0.6607282854168184,
+      "minus_NONE": {
+        "test": {
+          "diff": 0.023452801625589936,
+          "ci95": [
+            -0.00439602787199112,
+            0.036811561848897424
+          ]
+        },
+        "test_region": {
+          "diff": 0.03231986212418081,
+          "ci95": [
+            0.006978303744287289,
+            0.06444981215153649
+          ]
+        }
+      }
+    },
+    "V5+BN_mapped": {
+      "val": 0.5781006508786075,
+      "test": 0.6097611483589069,
+      "test_region": 0.4595335415599664,
+      "birds_test": 0.6591088781924044,
+      "minus_NONE": {
+        "test": {
+          "diff": 0.02188931833004082,
+          "ci95": [
+            -0.0072330791632974146,
+            0.036377139727889175
+          ]
+        },
+        "test_region": {
+          "diff": 0.033486444183875086,
+          "ci95": [
+            0.006737896020177581,
+            0.0666424099209912
+          ]
+        }
+      }
+    },
+    "V5+BN_mapped_SHUFFLED": {
+      "val": 0.5487787164772664,
+      "test": 0.5878585596605371,
+      "test_region": 0.4192579629336027,
+      "birds_test": 0.6323748361046885,
+      "minus_NONE": {
+        "test": {
+          "diff": -1.3270368328988091e-05,
+          "ci95": [
+            -0.020171773937057574,
+            0.018917936161722083
+          ]
+        },
+        "test_region": {
+          "diff": -0.006789134442488631,
+          "ci95": [
+            -0.023587129201897424,
+            0.008366592137537808
+          ]
+        }
+      }
+    }
+  },
+  "combined_minus_best_single_orig": {
+    "best_single": "BN_orig",
+    "diff": 0.004625659131125115,
+    "ci95": [
+      -0.014672033071717565,
+      0.01926981988386138
+    ]
+  },
+  "combined_minus_best_single_mapped": {
+    "best_single": "BN_mapped",
+    "diff": 0.003592921860751108,
+    "ci95": [
+      -0.017234384584129982,
+      0.01846950058211865
+    ]
+  },
+  "gain_over_V5": {
+    "combined": 0.019264601725436203,
+    "shuffled": -0.0026379869729336036
+  },
+  "decision": "NOT ESTABLISHED",
+  "per_species": {
+    "superadd_sum_by_taxon": {
+      "Amphibia": 0.0,
+      "Aves": 0.08,
+      "Mammalia": 0.0,
+      "Reptilia": 0.0
+    },
+    "superadd_sum_by_mapped": {
+      "false": 0.004,
+      "true": 0.077
+    },
+    "top10": [
+      {
+        "species": "Phylloscopus inornatus (Blyth, 1842)",
+        "taxon": "Aves",
+        "n_pos": 2,
+        "superadd": 0.167
+      },
+      {
+        "species": "Hirundo smithii Leach & K.D.Koenig, 1818",
+        "taxon": "Aves",
+        "n_pos": 27,
+        "superadd": 0.163
+      },
+      {
+        "species": "Psilopogon virens (Boddaert, 1783)",
+        "taxon": "Aves",
+        "n_pos": 4,
+        "superadd": 0.122
+      },
+      {
+        "species": "Irena puella (Latham, 1790)",
+        "taxon": "Aves",
+        "n_pos": 1,
+        "superadd": 0.107
+      },
+      {
+        "species": "Harpactes fasciatus (Pennant, 1769)",
+        "taxon": "Aves",
+        "n_pos": 6,
+        "superadd": 0.097
+      },
+      {
+        "species": "Cinnyris asiaticus (Latham, 1790)",
+        "taxon": "Aves",
+        "n_pos": 6,
+        "superadd": 0.086
+      },
+      {
+        "species": "Dicrurus macrocercus Vieillot, 1817",
+        "taxon": "Aves",
+        "n_pos": 4,
+        "superadd": 0.045
+      },
+      {
+        "species": "Centropus sinensis (Stephens, 1815)",
+        "taxon": "Aves",
+        "n_pos": 8,
+        "superadd": 0.037
+      },
+      {
+        "species": "Dumetia hyperythra (Franklin, 1831)",
+        "taxon": "Aves",
+        "n_pos": 3,
+        "superadd": 0.031
+      },
+      {
+        "species": "Dinopium benghalense (Linnaeus, 1758)",
+        "taxon": "Aves",
+        "n_pos": 10,
+        "superadd": 0.024
+      }
+    ]
+  }
+}

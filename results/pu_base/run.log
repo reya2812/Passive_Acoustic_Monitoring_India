@@ -1,0 +1,2 @@
+{'c': 0.3, 'iters': 500, 'conv': False, 'min': 30.3, 'max_abs_diff_vs_pilot': 0.0039005279541015625, 'test_cmAP': 0.40833964864546096}
+DONE

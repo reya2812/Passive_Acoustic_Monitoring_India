@@ -1,0 +1,11 @@
+# Text outputs of the experiments: machine-specific paths are replaced by placeholders when committed.
+results/**/*.log  filter=scrubpaths
+results/**/*.out  filter=scrubpaths
+results/**/*.json filter=scrubpaths
+results/**/*.csv  filter=scrubpaths
+results/**/*.md   filter=scrubpaths
+results/**/*.sh   filter=scrubpaths
+results/**/*.txt  filter=scrubpaths
+results/**/*.yaml filter=scrubpaths
+data/**/*.csv     filter=scrubpaths
+data/**/*.json    filter=scrubpaths

@@ -1,0 +1,18 @@
+[0;93m2026-11-27 10:49:47.694029763 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 2 Memcpy nodes are added to the graph perch_v2 for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[1;31m2026-11-27 10:50:09.206857822 [E:onnxruntime:, sequential_executor.cc:572 ExecuteKernel] Non-zero status code returned while running ReduceMax node. Name:'jit(infer_fn)/MultiHeadClassifier/MultiHeadClassifier._call_model/heads_protopnet_logits/reduce_max' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:359 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 363601920
+[m
+Traceback (most recent call last):
+  File "/scratch/$USER/pam_india/src/b46_box_scores.py", line 171, in <module>
+    main()
+  File "/scratch/$USER/pam_india/src/b46_box_scores.py", line 153, in main
+    for b, p in zip(need, perch(X)):
+                          ^^^^^^^^
+  File "/scratch/$USER/pam_india/src/b46_box_scores.py", line 108, in perch
+    Ls = [sess.run(["label"], {"inputs": X[i:i + 16]})[0] for i in range(0, len(X), 16)]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/$USER/pam_india/env/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 287, in run
+    return self._sess.run(output_names, input_feed, run_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+onnxruntime.capi.onnxruntime_pybind11_state.RuntimeException: [ONNXRuntimeError] : 6 : RUNTIME_EXCEPTION : Non-zero status code returned while running ReduceMax node. Name:'jit(infer_fn)/MultiHeadClassifier/MultiHeadClassifier._call_model/heads_protopnet_logits/reduce_max' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:359 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*) Failed to allocate memory for requested buffer of size 363601920
+

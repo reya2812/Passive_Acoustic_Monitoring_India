@@ -1,0 +1,12 @@
+results/plan52/eval_Ta_r.log:theta 0.65; GATE: PROCEED (val rec-mean time recall 0.551)
+results/plan52/eval_Tb_r.log:theta 0.5; GATE: PROCEED (val rec-mean time recall 0.576)
+gate PROCEED
+eval_Ta_r: conf 0.65, 27420 boxes in 14578 windows (train_fit)
+eval_Tb_r: conf 0.5, 12257 boxes in 6388 windows (val_all, test, test_region)
+wrote 39677 boxes
+timing only: 39677
+results/plan52/crnn_robust/scores V5: expected 20966, scored 20966, missing 0 
+results/plan52/crnn_robust/scores V5: expected 20966, scored 20966, missing 0 
+scores done Saturday 28 November 2026 11:40:16 PM IST
+FULLSYS crnn_robust DONE Sunday 29 November 2026 12:15:17 AM IST
+ALLDONE Sunday 29 November 2026 12:15:17 AM IST

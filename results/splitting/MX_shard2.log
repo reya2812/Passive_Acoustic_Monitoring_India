@@ -1,0 +1,6 @@
+2026-11-18 06:23:26.559771: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-18 06:23:32.120060: I tensorflow/compiler/mlir/mlir_graph_optimization_pass.cc:388] MLIR V1 optimization pass is not enabled
+[MX 2/4] 500/1003 windows, 81.1 min, eta 82 min
+[MX 2/4] 1000/1003 windows, 146.6 min, eta 0 min
+[MX 2/4] DONE 1003 windows

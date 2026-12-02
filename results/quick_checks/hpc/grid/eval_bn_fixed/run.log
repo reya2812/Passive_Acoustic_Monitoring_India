@@ -1,0 +1,25 @@
+V5: windows with boxes  train-subset 1.000  val 1.000  test 1.000  region 1.000
+BN: windows with boxes  train-subset 0.000  val 0.000  test 0.000  region 0.000
+V5 lam 0.01: val cmAP 0.5581
+V5 lam 0.1: val cmAP 0.5523
+V5 lam 1.0: val cmAP 0.5471
+V5 lam 10.0: val cmAP 0.5451
+BN lam 0.01: val cmAP 0.5592
+BN lam 0.1: val cmAP 0.5579
+BN lam 1.0: val cmAP 0.5526
+BN lam 10.0: val cmAP 0.5503
+BOTH lam 0.01: val cmAP 0.5728
+BOTH lam 0.1: val cmAP 0.5849
+BOTH lam 1.0: val cmAP 0.5730
+BOTH lam 10.0: val cmAP 0.5699
+NONE lam 0.01: val cmAP 0.5323
+NONE lam 0.1: val cmAP 0.5330
+NONE lam 1.0: val cmAP 0.5312
+NONE lam 10.0: val cmAP 0.5286
+val cmAP LF-1 0.5243; NONE best lam 0.1 (0.5330); PICK BOTH lam 0.1 (0.5849)
+V5    lam 0.01: test cmAP 0.5886 (vs LF-1 +0.0058 [-0.012, 0.026]) | vs NONE: test +0.0008 [-0.016, 0.023], region +0.0127 [-0.021, 0.039], CSR -0.063 [-0.089, -0.035]
+BN    lam 0.01: test cmAP 0.5947 (vs LF-1 +0.0119 [-0.008, 0.023]) | vs NONE: test +0.0069 [-0.011, 0.017], region +0.0414 [0.004, 0.064], CSR -0.057 [-0.086, -0.025]
+BOTH  lam 0.1: test cmAP 0.6183 (vs LF-1 +0.0355 [0.01, 0.052]) | vs NONE: test +0.0305 [0.007, 0.049], region +0.0426 [0.009, 0.079], CSR -0.052 [-0.08, -0.023]
+NONE  lam 0.1: test cmAP 0.5879 (vs LF-1 +0.0050 [-0.004, 0.012])
+DECISION (BOTH): GO
+DONE

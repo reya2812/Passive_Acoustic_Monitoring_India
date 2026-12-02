@@ -1,0 +1,41 @@
+{
+  "conf": 0.05,
+  "val": {
+    "recall@0.3": 0.6136270909832722,
+    "precision@0.3": 0.12301715765619942,
+    "recall@0.5": 0.5230518155854753,
+    "precision@0.5": 0.08779540304305601,
+    "recall_time@0.3": 0.7507139942880457,
+    "n_bird_boxes": 2451,
+    "n_pred": 15445,
+    "pred_per_window_no_bird_box": 1.719193192562244,
+    "pred_per_window_with_bird_box": 2.9524739583333335,
+    "mammal_recall@0.3": 0.3174061433447099,
+    "n_mammal_boxes": 293
+  },
+  "test": {
+    "recall@0.3": 0.32881049298959747,
+    "precision@0.3": 0.20916905444126074,
+    "recall@0.5": 0.19719583898688375,
+    "precision@0.5": 0.10182940268900155,
+    "recall_time@0.3": 0.5599276345545002,
+    "n_bird_boxes": 2211,
+    "n_pred": 4537,
+    "pred_per_window_no_bird_box": 1.2246022031823744,
+    "pred_per_window_with_bird_box": 2.2602495543672014,
+    "mammal_recall@0.3": 0.5615942028985508,
+    "n_mammal_boxes": 276
+  },
+  "test_region": {
+    "recall@0.3": 0.35386631716906947,
+    "precision@0.3": 0.2721791559000861,
+    "recall@0.5": 0.2306684141546527,
+    "precision@0.5": 0.15762273901808785,
+    "recall_time@0.3": 0.49148099606815204,
+    "n_bird_boxes": 763,
+    "n_pred": 1161,
+    "pred_per_window_no_bird_box": 1.3056300268096515,
+    "pred_per_window_with_bird_box": 1.685
+  },
+  "gate": "PROCEED"
+}

@@ -1,0 +1,1356 @@
+{
+  "protocol": {
+    "repo_commit": "e8cab67ee4c74371d2ebf7529a49c557b4202749",
+    "perch_onnx_sha256": "bf0c8467a924cb074663970ca4a0ab1e143602121930209657d0dff5d5cefa1f",
+    "input_normalisation": "pam.common.perch_normalize (mean removed, peak 0.25), after mixing",
+    "head": "one-vs-rest logistic regression (L-BFGS, joint), standardised embeddings, positives up-weighted per class",
+    "threshold_rule": "v2: val max-F1; classes unseen in train never fire; no val positive or fires-on-all -> score 0 (heads) / median tuned threshold (Perch logits)",
+    "l2_grid": [
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "l2_A": 0.1,
+    "l2_B": 0.3,
+    "tune_A": [
+      {
+        "l2": 3.0,
+        "val_cmAP": 0.44947308241706346,
+        "iters": 298,
+        "converged": true,
+        "minutes": 4.4
+      },
+      {
+        "l2": 1.0,
+        "val_cmAP": 0.4513469099836048,
+        "iters": 132,
+        "converged": true,
+        "minutes": 2.2
+      },
+      {
+        "l2": 0.3,
+        "val_cmAP": 0.45434231412581993,
+        "iters": 128,
+        "converged": true,
+        "minutes": 2.0
+      },
+      {
+        "l2": 0.1,
+        "val_cmAP": 0.4555375779826529,
+        "iters": 236,
+        "converged": true,
+        "minutes": 3.7
+      }
+    ],
+    "tune_B": [
+      {
+        "l2": 3.0,
+        "val_cmAP": 0.45257634310719097,
+        "iters": 289,
+        "converged": true,
+        "minutes": 8.4
+      },
+      {
+        "l2": 1.0,
+        "val_cmAP": 0.45498273666831596,
+        "iters": 123,
+        "converged": true,
+        "minutes": 3.8
+      },
+      {
+        "l2": 0.3,
+        "val_cmAP": 0.4572479335254661,
+        "iters": 184,
+        "converged": true,
+        "minutes": 5.2
+      },
+      {
+        "l2": 0.1,
+        "val_cmAP": 0.44730247319451855,
+        "iters": 230,
+        "converged": true,
+        "minutes": 6.8
+      }
+    ],
+    "B_cost_option": "(b): K=2 fixed epochs (epoch 0 and 1) of IENWindows(train, MixConfig(p_mix=0.5)), seed 1404",
+    "mixing": {
+      "items": 74288,
+      "mixed": 37182,
+      "mixed_frac": 0.5005115227223778,
+      "labels_per_clip_A": 0.9333674348481585,
+      "labels_per_clip_B": 1.4683528968339437,
+      "clips_with_2plus_labels_A": 0.11140426448416972,
+      "clips_with_2plus_labels_B": 0.45331682102089166,
+      "mixed_with_partner_call_kept": 1.0
+    },
+    "classes": 362,
+    "perch_logit_classes": 341,
+    "excluded": "113 ien_bg windows (IENWindows uses source ien_a only; their audio was not shared)",
+    "code_sha256": {
+      "b11_extract_team.py": "1e18fa029116f668",
+      "b12_team_baselines.py": "1e92be7dd6277e2a",
+      "b04_baseline1.py": "08f2c7deff952c9b"
+    }
+  },
+  "A": {
+    "val": {
+      "n_windows": 7882,
+      "n_classes": 63,
+      "cmAP": 0.4555375779826529,
+      "AUROC": 0.9041990756243454,
+      "sample_mAP": 0.7985135912895203,
+      "micro_F1": 0.4382927802153969,
+      "precision": 0.31290579792687095,
+      "recall": 0.7313631522896699,
+      "macro_F1": 0.4869838089959006,
+      "cmAP_seen": 0.5212762634046135,
+      "n_seen": 55,
+      "cmAP_unseen": 0.003584115706673433,
+      "n_unseen": 8,
+      "empty_windows_any_detection": 0.620918017812286,
+      "Aves_cmAP": 0.4689662949454452,
+      "Aves_macroF1": 0.5166706004918363,
+      "Aves_n": 44,
+      "Amphibia_cmAP": 0.385629909229101,
+      "Amphibia_macroF1": 0.37936917361375644,
+      "Amphibia_n": 16,
+      "Mammalia_cmAP": 0.6314239625473085,
+      "Mammalia_macroF1": 0.6255222557602792,
+      "Mammalia_n": 3,
+      "other_cmAP": NaN,
+      "other_macroF1": NaN,
+      "other_n": 0,
+      "top1_single": 0.7705269607843137,
+      "top5_single": 0.867953431372549,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 494,
+          "positives": 512,
+          "classes": 41,
+          "cmAP": 0.27736975556383214,
+          "recall": 0.462890625
+        },
+        "snr_bin=6-12": {
+          "windows": 752,
+          "positives": 814,
+          "classes": 38,
+          "cmAP": 0.4329477683133818,
+          "recall": 0.628992628992629
+        },
+        "snr_bin=<0": {
+          "windows": 303,
+          "positives": 273,
+          "classes": 34,
+          "cmAP": 0.19851129857899336,
+          "recall": 0.4175824175824176
+        },
+        "snr_bin=>12": {
+          "windows": 2101,
+          "positives": 2157,
+          "classes": 39,
+          "cmAP": 0.6360238100704111,
+          "recall": 0.8734353268428373
+        },
+        "polyphony=0": {
+          "windows": 4232,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 3376,
+          "positives": 3302,
+          "classes": 61,
+          "cmAP": 0.4599041423134311,
+          "recall": 0.7510599636583889
+        },
+        "polyphony=2": {
+          "windows": 270,
+          "positives": 444,
+          "classes": 34,
+          "cmAP": 0.30148675855565393,
+          "recall": 0.5945945945945946
+        },
+        "polyphony=3+": {
+          "windows": 4,
+          "positives": 10,
+          "classes": 7,
+          "cmAP": 0.13062195489349898,
+          "recall": 0.3
+        },
+        "overlap_type=empty": {
+          "windows": 4232,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 3345,
+          "positives": 3299,
+          "classes": 61,
+          "cmAP": 0.46124595533274926,
+          "recall": 0.7511367080933616
+        },
+        "overlap_type=same_class_only": {
+          "windows": 35,
+          "positives": 10,
+          "classes": 6,
+          "cmAP": 0.06582112689723434,
+          "recall": 0.3
+        },
+        "overlap_type=time_freq": {
+          "windows": 124,
+          "positives": 214,
+          "classes": 27,
+          "cmAP": 0.3035786012397829,
+          "recall": 0.5841121495327103
+        },
+        "overlap_type=time_only": {
+          "windows": 146,
+          "positives": 233,
+          "classes": 27,
+          "cmAP": 0.2452002752471516,
+          "recall": 0.6051502145922747
+        },
+        "cross_taxon=False": {
+          "windows": 7776,
+          "positives": 3631,
+          "classes": 62,
+          "cmAP": 0.4610155849242499,
+          "recall": 0.7408427430459928
+        },
+        "cross_taxon=True": {
+          "windows": 106,
+          "positives": 125,
+          "classes": 10,
+          "cmAP": 0.27105599808187003,
+          "recall": 0.456
+        }
+      }
+    },
+    "test": {
+      "n_windows": 2756,
+      "n_classes": 83,
+      "cmAP": 0.3874656747232464,
+      "AUROC": 0.861630359307528,
+      "sample_mAP": 0.7110568284988403,
+      "micro_F1": 0.33189522342064715,
+      "precision": 0.24499545040946316,
+      "recall": 0.5143266475644699,
+      "macro_F1": 0.271729325211777,
+      "cmAP_seen": 0.44609235487014776,
+      "n_seen": 72,
+      "cmAP_unseen": 0.0037274046708008963,
+      "n_unseen": 11,
+      "empty_windows_any_detection": 0.6453162530024019,
+      "Aves_cmAP": 0.39853352447803264,
+      "Aves_macroF1": 0.2688223207680793,
+      "Aves_n": 68,
+      "Amphibia_cmAP": 0.49120381360729254,
+      "Amphibia_macroF1": 0.4328946722896946,
+      "Amphibia_n": 7,
+      "Mammalia_cmAP": 0.23151168536710037,
+      "Mammalia_macroF1": 0.17762192490289166,
+      "Mammalia_n": 7,
+      "other_cmAP": 0.000362844702467344,
+      "other_macroF1": 0.0,
+      "other_n": 1,
+      "top1_single": 0.7176901924839597,
+      "top5_single": 0.846012832263978,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 452,
+          "positives": 503,
+          "classes": 57,
+          "cmAP": 0.2794157355357873,
+          "recall": 0.4691848906560636
+        },
+        "snr_bin=6-12": {
+          "windows": 375,
+          "positives": 552,
+          "classes": 43,
+          "cmAP": 0.3449506604179139,
+          "recall": 0.4673913043478261
+        },
+        "snr_bin=<0": {
+          "windows": 384,
+          "positives": 510,
+          "classes": 58,
+          "cmAP": 0.29550001387521324,
+          "recall": 0.3568627450980392
+        },
+        "snr_bin=>12": {
+          "windows": 485,
+          "positives": 529,
+          "classes": 41,
+          "cmAP": 0.6059701635224753,
+          "recall": 0.7580340264650284
+        },
+        "polyphony=0": {
+          "windows": 1060,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 1320,
+          "positives": 1209,
+          "classes": 65,
+          "cmAP": 0.3964056831707978,
+          "recall": 0.6708023159636063
+        },
+        "polyphony=2": {
+          "windows": 280,
+          "positives": 564,
+          "classes": 53,
+          "cmAP": 0.32734376257689063,
+          "recall": 0.32978723404255317
+        },
+        "polyphony=3+": {
+          "windows": 96,
+          "positives": 321,
+          "classes": 21,
+          "cmAP": 0.19255429262523038,
+          "recall": 0.24922118380062305
+        },
+        "overlap_type=empty": {
+          "windows": 1060,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 1287,
+          "positives": 1184,
+          "classes": 68,
+          "cmAP": 0.37965016327212714,
+          "recall": 0.6554054054054054
+        },
+        "overlap_type=same_class_only": {
+          "windows": 41,
+          "positives": 41,
+          "classes": 5,
+          "cmAP": 0.9597262588943624,
+          "recall": 0.975609756097561
+        },
+        "overlap_type=time_freq": {
+          "windows": 285,
+          "positives": 688,
+          "classes": 53,
+          "cmAP": 0.33507605550417924,
+          "recall": 0.3081395348837209
+        },
+        "overlap_type=time_only": {
+          "windows": 83,
+          "positives": 181,
+          "classes": 32,
+          "cmAP": 0.25172262698296316,
+          "recall": 0.27071823204419887
+        },
+        "cross_taxon=False": {
+          "windows": 2562,
+          "positives": 1625,
+          "classes": 81,
+          "cmAP": 0.37855052091277935,
+          "recall": 0.5766153846153846
+        },
+        "cross_taxon=True": {
+          "windows": 194,
+          "positives": 469,
+          "classes": 21,
+          "cmAP": 0.3071013354966706,
+          "recall": 0.29850746268656714
+        }
+      }
+    },
+    "test_region": {
+      "n_windows": 773,
+      "n_classes": 47,
+      "cmAP": 0.289166381944562,
+      "AUROC": 0.7912292715901658,
+      "sample_mAP": 0.5652647018432617,
+      "micro_F1": 0.17359187442289936,
+      "precision": 0.11190476190476191,
+      "recall": 0.3868312757201646,
+      "macro_F1": 0.16180920640495958,
+      "cmAP_seen": 0.34675768144186436,
+      "n_seen": 39,
+      "cmAP_unseen": 0.008408796895213453,
+      "n_unseen": 8,
+      "empty_windows_any_detection": 0.9813333333333333,
+      "Aves_cmAP": 0.289166381944562,
+      "Aves_macroF1": 0.16180920640495958,
+      "Aves_n": 47,
+      "Amphibia_cmAP": NaN,
+      "Amphibia_macroF1": NaN,
+      "Amphibia_n": 0,
+      "Mammalia_cmAP": NaN,
+      "Mammalia_macroF1": NaN,
+      "Mammalia_n": 0,
+      "other_cmAP": NaN,
+      "other_macroF1": NaN,
+      "other_n": 0,
+      "top1_single": 0.49842271293375395,
+      "top5_single": 0.6498422712933754,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 123,
+          "positives": 158,
+          "classes": 30,
+          "cmAP": 0.24745094261480266,
+          "recall": 0.3037974683544304
+        },
+        "snr_bin=6-12": {
+          "windows": 125,
+          "positives": 148,
+          "classes": 30,
+          "cmAP": 0.2628973818140217,
+          "recall": 0.31756756756756754
+        },
+        "snr_bin=<0": {
+          "windows": 51,
+          "positives": 67,
+          "classes": 19,
+          "cmAP": 0.21843014714719175,
+          "recall": 0.373134328358209
+        },
+        "snr_bin=>12": {
+          "windows": 106,
+          "positives": 113,
+          "classes": 23,
+          "cmAP": 0.3228037888862826,
+          "recall": 0.6017699115044248
+        },
+        "polyphony=0": {
+          "windows": 368,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 377,
+          "positives": 427,
+          "classes": 47,
+          "cmAP": 0.2910989469063462,
+          "recall": 0.39344262295081966
+        },
+        "polyphony=2": {
+          "windows": 28,
+          "positives": 59,
+          "classes": 17,
+          "cmAP": 0.24859181675595632,
+          "recall": 0.3389830508474576
+        },
+        "overlap_type=empty": {
+          "windows": 368,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 348,
+          "positives": 400,
+          "classes": 44,
+          "cmAP": 0.3060000384407669,
+          "recall": 0.41
+        },
+        "overlap_type=same_class_only": {
+          "windows": 32,
+          "positives": 33,
+          "classes": 12,
+          "cmAP": 0.15195118691911882,
+          "recall": 0.2727272727272727
+        },
+        "overlap_type=time_freq": {
+          "windows": 9,
+          "positives": 19,
+          "classes": 11,
+          "cmAP": 0.2442353212966553,
+          "recall": 0.42105263157894735
+        },
+        "overlap_type=time_only": {
+          "windows": 16,
+          "positives": 34,
+          "classes": 12,
+          "cmAP": 0.13454340515223617,
+          "recall": 0.20588235294117646
+        },
+        "cross_taxon=False": {
+          "windows": 770,
+          "positives": 483,
+          "classes": 47,
+          "cmAP": 0.2904338577918961,
+          "recall": 0.38923395445134573
+        },
+        "cross_taxon=True": {
+          "windows": 3,
+          "positives": 3,
+          "classes": 1,
+          "cmAP": 0.12707749766573295,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "B": {
+    "val": {
+      "n_windows": 7882,
+      "n_classes": 63,
+      "cmAP": 0.4572479335254661,
+      "AUROC": 0.9098328642113687,
+      "sample_mAP": 0.7914992570877075,
+      "micro_F1": 0.2980453305117781,
+      "precision": 0.18843743398352228,
+      "recall": 0.7124600638977636,
+      "macro_F1": 0.49192080914994835,
+      "cmAP_seen": 0.5224221941117816,
+      "n_seen": 55,
+      "cmAP_unseen": 0.009174891994547194,
+      "n_unseen": 8,
+      "empty_windows_any_detection": 0.6643069193879881,
+      "Aves_cmAP": 0.4626886091715097,
+      "Aves_macroF1": 0.5141542955204779,
+      "Aves_n": 44,
+      "Amphibia_cmAP": 0.38173056654174653,
+      "Amphibia_macroF1": 0.37909403639008576,
+      "Amphibia_n": 16,
+      "Mammalia_cmAP": 0.7802106479633317,
+      "Mammalia_macroF1": 0.7675724637681159,
+      "Mammalia_n": 3,
+      "other_cmAP": NaN,
+      "other_macroF1": NaN,
+      "other_n": 0,
+      "top1_single": 0.7576593137254902,
+      "top5_single": 0.8633578431372549,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 494,
+          "positives": 512,
+          "classes": 41,
+          "cmAP": 0.2723903526989284,
+          "recall": 0.4375
+        },
+        "snr_bin=6-12": {
+          "windows": 752,
+          "positives": 814,
+          "classes": 38,
+          "cmAP": 0.4166864274158029,
+          "recall": 0.6302211302211302
+        },
+        "snr_bin=<0": {
+          "windows": 303,
+          "positives": 273,
+          "classes": 34,
+          "cmAP": 0.24777163967126578,
+          "recall": 0.47619047619047616
+        },
+        "snr_bin=>12": {
+          "windows": 2101,
+          "positives": 2157,
+          "classes": 39,
+          "cmAP": 0.6171651079934729,
+          "recall": 0.8386648122392212
+        },
+        "polyphony=0": {
+          "windows": 4232,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 3376,
+          "positives": 3302,
+          "classes": 61,
+          "cmAP": 0.46711441122551706,
+          "recall": 0.7337976983646275
+        },
+        "polyphony=2": {
+          "windows": 270,
+          "positives": 444,
+          "classes": 34,
+          "cmAP": 0.28290813596125464,
+          "recall": 0.5630630630630631
+        },
+        "polyphony=3+": {
+          "windows": 4,
+          "positives": 10,
+          "classes": 7,
+          "cmAP": 0.06936886463378909,
+          "recall": 0.3
+        },
+        "overlap_type=empty": {
+          "windows": 4232,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 3345,
+          "positives": 3299,
+          "classes": 61,
+          "cmAP": 0.4684284427448165,
+          "recall": 0.7335556229160352
+        },
+        "overlap_type=same_class_only": {
+          "windows": 35,
+          "positives": 10,
+          "classes": 6,
+          "cmAP": 0.09637248980138563,
+          "recall": 0.3
+        },
+        "overlap_type=time_freq": {
+          "windows": 124,
+          "positives": 214,
+          "classes": 27,
+          "cmAP": 0.27590556936824656,
+          "recall": 0.5327102803738317
+        },
+        "overlap_type=time_only": {
+          "windows": 146,
+          "positives": 233,
+          "classes": 27,
+          "cmAP": 0.23237802528270046,
+          "recall": 0.5965665236051502
+        },
+        "cross_taxon=False": {
+          "windows": 7776,
+          "positives": 3631,
+          "classes": 62,
+          "cmAP": 0.4625839718646131,
+          "recall": 0.7226659322500688
+        },
+        "cross_taxon=True": {
+          "windows": 106,
+          "positives": 125,
+          "classes": 10,
+          "cmAP": 0.27344641676310494,
+          "recall": 0.416
+        }
+      }
+    },
+    "test": {
+      "n_windows": 2756,
+      "n_classes": 83,
+      "cmAP": 0.3650616966685823,
+      "AUROC": 0.8542024825929313,
+      "sample_mAP": 0.6910490393638611,
+      "micro_F1": 0.25937227550130776,
+      "precision": 0.16803162948319683,
+      "recall": 0.5682903533906399,
+      "macro_F1": 0.2534880255952046,
+      "cmAP_seen": 0.41964392168297504,
+      "n_seen": 72,
+      "cmAP_unseen": 0.007796223847102301,
+      "n_unseen": 11,
+      "empty_windows_any_detection": 0.6693354683746997,
+      "Aves_cmAP": 0.3744438593507079,
+      "Aves_macroF1": 0.2494320289098176,
+      "Aves_n": 68,
+      "Amphibia_cmAP": 0.4811776191998005,
+      "Amphibia_macroF1": 0.44064144197797156,
+      "Amphibia_n": 7,
+      "Mammalia_cmAP": 0.20983464833236765,
+      "Mammalia_macroF1": 0.14194829495551226,
+      "Mammalia_n": 7,
+      "other_cmAP": 0.0008525149190110827,
+      "other_macroF1": 0.0,
+      "other_n": 1,
+      "top1_single": 0.7057745187901008,
+      "top5_single": 0.8295142071494043,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 452,
+          "positives": 503,
+          "classes": 57,
+          "cmAP": 0.2595153734990592,
+          "recall": 0.5407554671968191
+        },
+        "snr_bin=6-12": {
+          "windows": 375,
+          "positives": 552,
+          "classes": 43,
+          "cmAP": 0.3316067927675494,
+          "recall": 0.5090579710144928
+        },
+        "snr_bin=<0": {
+          "windows": 384,
+          "positives": 510,
+          "classes": 58,
+          "cmAP": 0.2980475870671564,
+          "recall": 0.4117647058823529
+        },
+        "snr_bin=>12": {
+          "windows": 485,
+          "positives": 529,
+          "classes": 41,
+          "cmAP": 0.5597327083796829,
+          "recall": 0.8071833648393195
+        },
+        "polyphony=0": {
+          "windows": 1060,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 1320,
+          "positives": 1209,
+          "classes": 65,
+          "cmAP": 0.3831960958635561,
+          "recall": 0.7014061207609594
+        },
+        "polyphony=2": {
+          "windows": 280,
+          "positives": 564,
+          "classes": 53,
+          "cmAP": 0.2899146179357995,
+          "recall": 0.4432624113475177
+        },
+        "polyphony=3+": {
+          "windows": 96,
+          "positives": 321,
+          "classes": 21,
+          "cmAP": 0.2150116491523366,
+          "recall": 0.2866043613707165
+        },
+        "overlap_type=empty": {
+          "windows": 1060,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 1287,
+          "positives": 1184,
+          "classes": 68,
+          "cmAP": 0.36669530094738956,
+          "recall": 0.6866554054054054
+        },
+        "overlap_type=same_class_only": {
+          "windows": 41,
+          "positives": 41,
+          "classes": 5,
+          "cmAP": 0.9434247170708799,
+          "recall": 1.0
+        },
+        "overlap_type=time_freq": {
+          "windows": 285,
+          "positives": 688,
+          "classes": 53,
+          "cmAP": 0.30562601206222934,
+          "recall": 0.38372093023255816
+        },
+        "overlap_type=time_only": {
+          "windows": 83,
+          "positives": 181,
+          "classes": 32,
+          "cmAP": 0.2213397332628055,
+          "recall": 0.39779005524861877
+        },
+        "cross_taxon=False": {
+          "windows": 2562,
+          "positives": 1625,
+          "classes": 81,
+          "cmAP": 0.3567302383938711,
+          "recall": 0.6178461538461538
+        },
+        "cross_taxon=True": {
+          "windows": 194,
+          "positives": 469,
+          "classes": 21,
+          "cmAP": 0.3221243801984943,
+          "recall": 0.39658848614072495
+        }
+      }
+    },
+    "test_region": {
+      "n_windows": 773,
+      "n_classes": 47,
+      "cmAP": 0.27388010431253285,
+      "AUROC": 0.7869715616223439,
+      "sample_mAP": 0.5412452220916748,
+      "micro_F1": 0.14682822523164646,
+      "precision": 0.08879310344827586,
+      "recall": 0.42386831275720166,
+      "macro_F1": 0.1820320670564959,
+      "cmAP_seen": 0.32690758088908733,
+      "n_seen": 39,
+      "cmAP_unseen": 0.015371156001829383,
+      "n_unseen": 8,
+      "empty_windows_any_detection": 0.9226666666666666,
+      "Aves_cmAP": 0.27388010431253285,
+      "Aves_macroF1": 0.1820320670564959,
+      "Aves_n": 47,
+      "Amphibia_cmAP": NaN,
+      "Amphibia_macroF1": NaN,
+      "Amphibia_n": 0,
+      "Mammalia_cmAP": NaN,
+      "Mammalia_macroF1": NaN,
+      "Mammalia_n": 0,
+      "other_cmAP": NaN,
+      "other_macroF1": NaN,
+      "other_n": 0,
+      "top1_single": 0.4794952681388013,
+      "top5_single": 0.6214511041009464,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 123,
+          "positives": 158,
+          "classes": 30,
+          "cmAP": 0.23203301066361098,
+          "recall": 0.35443037974683544
+        },
+        "snr_bin=6-12": {
+          "windows": 125,
+          "positives": 148,
+          "classes": 30,
+          "cmAP": 0.23718378802023196,
+          "recall": 0.3783783783783784
+        },
+        "snr_bin=<0": {
+          "windows": 51,
+          "positives": 67,
+          "classes": 19,
+          "cmAP": 0.1886216350285884,
+          "recall": 0.3880597014925373
+        },
+        "snr_bin=>12": {
+          "windows": 106,
+          "positives": 113,
+          "classes": 23,
+          "cmAP": 0.2930544337142606,
+          "recall": 0.6017699115044248
+        },
+        "polyphony=0": {
+          "windows": 368,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 377,
+          "positives": 427,
+          "classes": 47,
+          "cmAP": 0.2783587246051705,
+          "recall": 0.43559718969555034
+        },
+        "polyphony=2": {
+          "windows": 28,
+          "positives": 59,
+          "classes": 17,
+          "cmAP": 0.19695530268406963,
+          "recall": 0.3389830508474576
+        },
+        "overlap_type=empty": {
+          "windows": 368,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 348,
+          "positives": 400,
+          "classes": 44,
+          "cmAP": 0.29469618793364644,
+          "recall": 0.46
+        },
+        "overlap_type=same_class_only": {
+          "windows": 32,
+          "positives": 33,
+          "classes": 12,
+          "cmAP": 0.09851490499962778,
+          "recall": 0.21212121212121213
+        },
+        "overlap_type=time_freq": {
+          "windows": 9,
+          "positives": 19,
+          "classes": 11,
+          "cmAP": 0.20167111622320147,
+          "recall": 0.47368421052631576
+        },
+        "overlap_type=time_only": {
+          "windows": 16,
+          "positives": 34,
+          "classes": 12,
+          "cmAP": 0.0921307333074644,
+          "recall": 0.17647058823529413
+        },
+        "cross_taxon=False": {
+          "windows": 770,
+          "positives": 483,
+          "classes": 47,
+          "cmAP": 0.27550625239901877,
+          "recall": 0.42650103519668736
+        },
+        "cross_taxon=True": {
+          "windows": 3,
+          "positives": 3,
+          "classes": 1,
+          "cmAP": 0.07960950080515297,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "Perch_logits": {
+    "val": {
+      "n_windows": 7882,
+      "n_classes": 52,
+      "cmAP": 0.5148975303329124,
+      "AUROC": 0.9755061891611081,
+      "sample_mAP": 0.6353312730789185,
+      "micro_F1": 0.40539117616089293,
+      "precision": 0.2719310637095635,
+      "recall": 0.7961124896608768,
+      "macro_F1": 0.5555830416354187,
+      "cmAP_seen": 0.5240832473805331,
+      "n_seen": 48,
+      "cmAP_unseen": 0.404668925761464,
+      "n_unseen": 4,
+      "empty_windows_any_detection": 0.4801196340605208,
+      "Aves_cmAP": 0.5417819293071048,
+      "Aves_macroF1": 0.5776863753402227,
+      "Aves_n": 44,
+      "Amphibia_cmAP": 0.28899449088021045,
+      "Amphibia_macroF1": 0.34337577654360235,
+      "Amphibia_n": 6,
+      "Mammalia_cmAP": 0.6011498712587863,
+      "Mammalia_macroF1": 0.7059314954051796,
+      "Mammalia_n": 2,
+      "other_cmAP": NaN,
+      "other_macroF1": NaN,
+      "other_n": 0,
+      "top1_single": 0.581115017579106,
+      "top5_single": 0.6865896534404822,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 494,
+          "positives": 370,
+          "classes": 32,
+          "cmAP": 0.3676561339624406,
+          "recall": 0.5648648648648649
+        },
+        "snr_bin=6-12": {
+          "windows": 752,
+          "positives": 499,
+          "classes": 29,
+          "cmAP": 0.5611238777745432,
+          "recall": 0.7334669338677354
+        },
+        "snr_bin=<0": {
+          "windows": 303,
+          "positives": 204,
+          "classes": 27,
+          "cmAP": 0.2014073376474977,
+          "recall": 0.6911764705882353
+        },
+        "snr_bin=>12": {
+          "windows": 2101,
+          "positives": 1345,
+          "classes": 32,
+          "cmAP": 0.6314708337535173,
+          "recall": 0.8988847583643123
+        },
+        "polyphony=0": {
+          "windows": 4232,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 3376,
+          "positives": 2010,
+          "classes": 50,
+          "cmAP": 0.5036304690932683,
+          "recall": 0.8139303482587065
+        },
+        "polyphony=2": {
+          "windows": 270,
+          "positives": 398,
+          "classes": 29,
+          "cmAP": 0.44103696499806977,
+          "recall": 0.7160804020100503
+        },
+        "polyphony=3+": {
+          "windows": 4,
+          "positives": 10,
+          "classes": 7,
+          "cmAP": 0.11032254315400611,
+          "recall": 0.4
+        },
+        "overlap_type=empty": {
+          "windows": 4232,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 3345,
+          "positives": 2009,
+          "classes": 50,
+          "cmAP": 0.5037521662870972,
+          "recall": 0.8128422100547537
+        },
+        "overlap_type=same_class_only": {
+          "windows": 35,
+          "positives": 8,
+          "classes": 5,
+          "cmAP": 0.28751155086804586,
+          "recall": 0.75
+        },
+        "overlap_type=time_freq": {
+          "windows": 124,
+          "positives": 206,
+          "classes": 24,
+          "cmAP": 0.3706925300203923,
+          "recall": 0.6456310679611651
+        },
+        "overlap_type=time_only": {
+          "windows": 146,
+          "positives": 195,
+          "classes": 22,
+          "cmAP": 0.38714072146210243,
+          "recall": 0.7846153846153846
+        },
+        "cross_taxon=False": {
+          "windows": 7776,
+          "positives": 2331,
+          "classes": 51,
+          "cmAP": 0.5221856152323682,
+          "recall": 0.7983697983697984
+        },
+        "cross_taxon=True": {
+          "windows": 106,
+          "positives": 87,
+          "classes": 8,
+          "cmAP": 0.35622905438784846,
+          "recall": 0.735632183908046
+        }
+      }
+    },
+    "test": {
+      "n_windows": 2756,
+      "n_classes": 77,
+      "cmAP": 0.5808345127810691,
+      "AUROC": 0.9635003341608829,
+      "sample_mAP": 0.5855094790458679,
+      "micro_F1": 0.5507848568790397,
+      "precision": 0.5050804403048265,
+      "recall": 0.6055837563451777,
+      "macro_F1": 0.39246056045267147,
+      "cmAP_seen": 0.5773018881841125,
+      "n_seen": 68,
+      "cmAP_unseen": 0.6075254541802961,
+      "n_unseen": 9,
+      "empty_windows_any_detection": 0.31318281136198106,
+      "Aves_cmAP": 0.6101492347162696,
+      "Aves_macroF1": 0.408920873055546,
+      "Aves_n": 68,
+      "Amphibia_cmAP": 0.3457154108704483,
+      "Amphibia_macroF1": 0.3671513424709856,
+      "Amphibia_n": 3,
+      "Mammalia_cmAP": 0.41439265816492943,
+      "Mammalia_macroF1": 0.2622779519331243,
+      "Mammalia_n": 5,
+      "other_cmAP": 0.125,
+      "other_macroF1": 0.0,
+      "other_n": 1,
+      "top1_single": 0.47983453981385726,
+      "top5_single": 0.5573940020682523,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 452,
+          "positives": 475,
+          "classes": 53,
+          "cmAP": 0.5127632825766512,
+          "recall": 0.5452631578947369
+        },
+        "snr_bin=6-12": {
+          "windows": 375,
+          "positives": 541,
+          "classes": 41,
+          "cmAP": 0.6728116076112401,
+          "recall": 0.6506469500924215
+        },
+        "snr_bin=<0": {
+          "windows": 384,
+          "positives": 468,
+          "classes": 55,
+          "cmAP": 0.5275529793122251,
+          "recall": 0.4807692307692308
+        },
+        "snr_bin=>12": {
+          "windows": 485,
+          "positives": 486,
+          "classes": 38,
+          "cmAP": 0.650053184503101,
+          "recall": 0.7345679012345679
+        },
+        "polyphony=0": {
+          "windows": 1060,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 1320,
+          "positives": 1085,
+          "classes": 59,
+          "cmAP": 0.5248140303750154,
+          "recall": 0.6433179723502304
+        },
+        "polyphony=2": {
+          "windows": 280,
+          "positives": 564,
+          "classes": 53,
+          "cmAP": 0.5628029641127028,
+          "recall": 0.5602836879432624
+        },
+        "polyphony=3+": {
+          "windows": 96,
+          "positives": 321,
+          "classes": 21,
+          "cmAP": 0.5357656304350543,
+          "recall": 0.557632398753894
+        },
+        "overlap_type=empty": {
+          "windows": 1060,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 1287,
+          "positives": 1060,
+          "classes": 62,
+          "cmAP": 0.5082596706971313,
+          "recall": 0.6358490566037736
+        },
+        "overlap_type=same_class_only": {
+          "windows": 41,
+          "positives": 41,
+          "classes": 5,
+          "cmAP": 0.7912170471679687,
+          "recall": 0.7560975609756098
+        },
+        "overlap_type=time_freq": {
+          "windows": 285,
+          "positives": 688,
+          "classes": 53,
+          "cmAP": 0.5868816120189377,
+          "recall": 0.5697674418604651
+        },
+        "overlap_type=time_only": {
+          "windows": 83,
+          "positives": 181,
+          "classes": 32,
+          "cmAP": 0.5129862920558372,
+          "recall": 0.5303867403314917
+        },
+        "cross_taxon=False": {
+          "windows": 2562,
+          "positives": 1501,
+          "classes": 75,
+          "cmAP": 0.5542720018520927,
+          "recall": 0.6115922718187875
+        },
+        "cross_taxon=True": {
+          "windows": 194,
+          "positives": 469,
+          "classes": 21,
+          "cmAP": 0.4967210902005034,
+          "recall": 0.5863539445628998
+        }
+      }
+    },
+    "test_region": {
+      "n_windows": 773,
+      "n_classes": 47,
+      "cmAP": 0.4176974340017025,
+      "AUROC": 0.8998818923284343,
+      "sample_mAP": 0.705955445766449,
+      "micro_F1": 0.3283582089552239,
+      "precision": 0.23981042654028437,
+      "recall": 0.5205761316872428,
+      "macro_F1": 0.3143237839016202,
+      "cmAP_seen": 0.4520527825772598,
+      "n_seen": 39,
+      "cmAP_unseen": 0.2502151096958613,
+      "n_unseen": 8,
+      "empty_windows_any_detection": 0.7013333333333334,
+      "Aves_cmAP": 0.4176974340017025,
+      "Aves_macroF1": 0.3143237839016202,
+      "Aves_n": 47,
+      "Amphibia_cmAP": NaN,
+      "Amphibia_macroF1": NaN,
+      "Amphibia_n": 0,
+      "Mammalia_cmAP": NaN,
+      "Mammalia_macroF1": NaN,
+      "Mammalia_n": 0,
+      "other_cmAP": NaN,
+      "other_macroF1": NaN,
+      "other_n": 0,
+      "top1_single": 0.6624605678233438,
+      "top5_single": 0.807570977917981,
+      "slices": {
+        "snr_bin=0-6": {
+          "windows": 123,
+          "positives": 158,
+          "classes": 30,
+          "cmAP": 0.3736150640999625,
+          "recall": 0.4240506329113924
+        },
+        "snr_bin=6-12": {
+          "windows": 125,
+          "positives": 148,
+          "classes": 30,
+          "cmAP": 0.3570820930266925,
+          "recall": 0.4391891891891892
+        },
+        "snr_bin=<0": {
+          "windows": 51,
+          "positives": 67,
+          "classes": 19,
+          "cmAP": 0.4060680355218091,
+          "recall": 0.4925373134328358
+        },
+        "snr_bin=>12": {
+          "windows": 106,
+          "positives": 113,
+          "classes": 23,
+          "cmAP": 0.4020280757510483,
+          "recall": 0.7787610619469026
+        },
+        "polyphony=0": {
+          "windows": 368,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "polyphony=1": {
+          "windows": 377,
+          "positives": 427,
+          "classes": 47,
+          "cmAP": 0.417365064823606,
+          "recall": 0.5526932084309133
+        },
+        "polyphony=2": {
+          "windows": 28,
+          "positives": 59,
+          "classes": 17,
+          "cmAP": 0.3334951930260382,
+          "recall": 0.288135593220339
+        },
+        "overlap_type=empty": {
+          "windows": 368,
+          "positives": 0,
+          "classes": 0,
+          "cmAP": NaN,
+          "recall": NaN
+        },
+        "overlap_type=none": {
+          "windows": 348,
+          "positives": 400,
+          "classes": 44,
+          "cmAP": 0.44298643234824414,
+          "recall": 0.5625
+        },
+        "overlap_type=same_class_only": {
+          "windows": 32,
+          "positives": 33,
+          "classes": 12,
+          "cmAP": 0.11790980398195905,
+          "recall": 0.45454545454545453
+        },
+        "overlap_type=time_freq": {
+          "windows": 9,
+          "positives": 19,
+          "classes": 11,
+          "cmAP": 0.20256352922381263,
+          "recall": 0.2631578947368421
+        },
+        "overlap_type=time_only": {
+          "windows": 16,
+          "positives": 34,
+          "classes": 12,
+          "cmAP": 0.2729309133550188,
+          "recall": 0.23529411764705882
+        },
+        "cross_taxon=False": {
+          "windows": 770,
+          "positives": 483,
+          "classes": 47,
+          "cmAP": 0.4202675640342107,
+          "recall": 0.5238095238095238
+        },
+        "cross_taxon=True": {
+          "windows": 3,
+          "positives": 3,
+          "classes": 1,
+          "cmAP": 0.006654867458410641,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "A_on_perch_classes": {
+    "val": 0.4596414780584515,
+    "test": 0.39801089028818126,
+    "test_region": 0.289166381944562
+  },
+  "B_on_perch_classes": {
+    "val": 0.4627056861312748,
+    "test": 0.3740335088341474,
+    "test_region": 0.27388010431253285
+  },
+  "bootstrap_test": {
+    "A_ci95": [
+      0.357922340152116,
+      0.48134207439697074
+    ],
+    "B_ci95": [
+      0.33572638543152955,
+      0.46083694751117943
+    ],
+    "B_minus_A_ci95": [
+      -0.04025893160725454,
+      0.001035361229222746
+    ],
+    "P(B>A)": 0.042,
+    "n_boot": 500
+  },
+  "bootstrap_test_region": {
+    "A_ci95": [
+      0.27227342060450344,
+      0.39672918366828785
+    ],
+    "B_ci95": [
+      0.2548933363539561,
+      0.38041335619876476
+    ],
+    "B_minus_A_ci95": [
+      -0.03821178846253726,
+      0.00587995678665818
+    ],
+    "P(B>A)": 0.068,
+    "n_boot": 500
+  }
+}

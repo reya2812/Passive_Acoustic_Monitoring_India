@@ -1,0 +1,9 @@
+split,group,pairs,windows,species,recall,mean_prob,rank1,simul>=2,max_simul
+test,single,1295.0,958.0,77.0,0.489,0.421,0.514,0.0,1.0
+test,repeated,719.0,675.0,50.0,0.534,0.45,0.669,0.0,1.0
+test,same_time,1.0,1.0,1.0,1.0,0.889,1.0,1.0,2.0
+test,same_time_freq,26.0,26.0,4.0,0.885,0.706,0.846,1.0,6.0
+test,same_time_fq?,24.0,24.0,1.0,0.708,0.31,1.0,1.0,2.0
+test_region,single,303.0,260.0,41.0,0.34,0.279,0.472,0.0,1.0
+test_region,repeated,150.0,142.0,25.0,0.48,0.405,0.567,0.0,1.0
+test_region,same_time_freq,33.0,32.0,12.0,0.182,0.153,0.364,1.0,2.0

@@ -1,0 +1,37 @@
+{
+  "rule": "pos if overlap >= min(1.0 s, 0.5 x box length); smaller overlap = ambiguous (ignored)",
+  "windows": 40303,
+  "windows_by_split": {
+    "train": 28892,
+    "val": 7882,
+    "test": 2756,
+    "test_region": 773
+  },
+  "subset_by_split": {
+    "test": {
+      "empty": 1128,
+      "overlap": 432,
+      "single": 1196
+    },
+    "test_region": {
+      "empty": 404,
+      "overlap": 77,
+      "single": 292
+    },
+    "train": {
+      "empty": 13944,
+      "overlap": 1859,
+      "single": 13089
+    },
+    "val": {
+      "empty": 4442,
+      "overlap": 289,
+      "single": 3151
+    }
+  },
+  "label_pairs": {
+    "pos": 23477,
+    "amb": 1890
+  },
+  "boxes_used": 36381
+}

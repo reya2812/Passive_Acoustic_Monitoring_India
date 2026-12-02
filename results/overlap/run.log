@@ -1,0 +1,87 @@
+                             pairs  windows  species  recall  mean_prob  rank1  simul>=2  max_simul
+split       group                                                                                  
+test        single          1295.0    958.0     77.0   0.489      0.421  0.514       0.0        1.0
+            repeated         719.0    675.0     50.0   0.534      0.450  0.669       0.0        1.0
+            same_time          1.0      1.0      1.0   1.000      0.889  1.000       1.0        2.0
+            same_time_freq    26.0     26.0      4.0   0.885      0.706  0.846       1.0        6.0
+            same_time_fq?     24.0     24.0      1.0   0.708      0.310  1.000       1.0        2.0
+test_region single           303.0    260.0     41.0   0.340      0.279  0.472       0.0        1.0
+            repeated         150.0    142.0     25.0   0.480      0.405  0.567       0.0        1.0
+            same_time_freq    33.0     32.0     12.0   0.182      0.153  0.364       1.0        2.0
+                    pairs  windows  species  recall  mean_prob  rank1  simul>=2  max_simul
+split       simul                                                                         
+test        1      2014.0   1437.0     80.0   0.505      0.431  0.570       0.0        1.0
+            2        48.0     48.0      5.0   0.812      0.520  0.917       1.0        2.0
+            4+        3.0      3.0      1.0   0.667      0.571  1.000       1.0        6.0
+test_region 1       453.0    366.0     44.0   0.386      0.321  0.503       0.0        1.0
+            2        33.0     32.0     12.0   0.182      0.153  0.364       1.0        2.0
+                                     pairs  windows  species  recall  mean_prob  rank1  simul>=2  max_simul
+split       taxon    group                                                                                 
+test        Amphibia repeated        224.0    224.0      4.0   0.362      0.254  0.987       0.0        1.0
+                     same_time_fq?    24.0     24.0      1.0   0.708      0.310  1.000       1.0        2.0
+                     single          131.0    131.0      6.0   0.527      0.398  0.733       0.0        1.0
+            Aves     repeated        488.0    446.0     43.0   0.613      0.539  0.525       0.0        1.0
+                     same_time         1.0      1.0      1.0   1.000      0.889  1.000       1.0        2.0
+                     same_time_freq   20.0     20.0      3.0   0.950      0.760  0.900       1.0        2.0
+                     single          994.0    787.0     66.0   0.414      0.345  0.429       0.0        1.0
+            Mammalia repeated          7.0      7.0      3.0   0.571      0.492  0.571       0.0        1.0
+                     same_time_freq    6.0      6.0      1.0   0.667      0.528  0.667       1.0        6.0
+                     single          169.0    168.0      4.0   0.899      0.885  0.852       0.0        1.0
+test_region Aves     repeated        150.0    142.0     25.0   0.480      0.405  0.567       0.0        1.0
+                     same_time_freq   33.0     32.0     12.0   0.182      0.153  0.364       1.0        2.0
+                     single          303.0    260.0     41.0   0.340      0.279  0.472       0.0        1.0
+         split     overlap_type  windows  precision  recall     F1
+0         test             none     1287      0.875   0.523  0.655
+1         test  same_class_only       41      0.865   0.780  0.821
+2         test        time_only       83      0.881   0.287  0.433
+3         test        time_freq      285      0.932   0.538  0.682
+4  test_region             none      348      0.906   0.410  0.565
+5  test_region  same_class_only       32      0.750   0.182  0.293
+6  test_region        time_only       16      1.000   0.147  0.256
+7  test_region        time_freq        9      0.857   0.316  0.462
+{
+ "global_p": 0.3,
+ "same_species_overlap_nested": {
+  "test": {
+   "overlap_pairs": 51,
+   "nested_only": 50
+  },
+  "test_region": {
+   "overlap_pairs": 33,
+   "nested_only": 33
+  }
+ },
+ "pairs": 2580,
+ "pairs_informative": 2551,
+ "count_signal": {
+  "test": {
+   "n_species": 20,
+   "median_rho": 0.09300865953559342,
+   "iqr": [
+    -0.01694926426679005,
+    0.3044530774403336
+   ]
+  },
+  "test_region": {
+   "n_species": 7,
+   "median_rho": 0.24421173355334957,
+   "iqr": [
+    0.14589597754424596,
+    0.2983392779646392
+   ]
+  }
+ },
+ "share_simul2": {
+  "test": 0.024697336561743343,
+  "test_region": 0.06790123456790123
+ },
+ "windows_with_same_species_overlap": {
+  "test": 51,
+  "test_region": 32
+ },
+ "windows_with_labels": {
+  "test": 1478,
+  "test_region": 398
+ }
+}
+DONE

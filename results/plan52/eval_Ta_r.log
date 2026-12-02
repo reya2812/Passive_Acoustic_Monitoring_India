@@ -1,0 +1,22 @@
+theta 0.1: val rec-mean 0.702  precision 0.178  F1 0.284
+theta 0.15: val rec-mean 0.709  precision 0.206  F1 0.319
+theta 0.2: val rec-mean 0.698  precision 0.230  F1 0.346
+theta 0.25: val rec-mean 0.694  precision 0.255  F1 0.373
+theta 0.3: val rec-mean 0.675  precision 0.277  F1 0.392
+theta 0.35: val rec-mean 0.651  precision 0.295  F1 0.406
+theta 0.4: val rec-mean 0.642  precision 0.310  F1 0.418
+theta 0.45: val rec-mean 0.628  precision 0.325  F1 0.429
+theta 0.5: val rec-mean 0.613  precision 0.339  F1 0.437
+theta 0.55: val rec-mean 0.590  precision 0.351  F1 0.440
+theta 0.6: val rec-mean 0.569  precision 0.364  F1 0.444
+theta 0.65: val rec-mean 0.551  precision 0.374  F1 0.446
+theta 0.7: val rec-mean 0.523  precision 0.386  F1 0.444
+theta 0.75: val rec-mean 0.505  precision 0.398  F1 0.445
+theta 0.8: val rec-mean 0.468  precision 0.410  F1 0.437
+theta 0.85: val rec-mean 0.430  precision 0.421  F1 0.425
+theta 0.9: val rec-mean 0.375  precision 0.422  F1 0.397
+fit {"rec_mean_time_recall@0.3": 0.646, "pooled_time_recall@0.3": 0.432, "precision@0.3": 0.528, "n_recordings": 607, "n_calls": 34970, "bird_pooled_time_recall@0.3": 0.573, "bird_rec_mean_time_recall@0.3": 0.673, "intervals_per_window_no_call": 0.594, "intervals_per_window_with_call": 1.614, "recall_dur<0.3s": 0.179, "recall_dur0.3-1s": 0.544, "recall_dur>=1s": 0.667, "recall_Aves": 0.573, "recall_Amphibia": 0.226, "recall_Mammalia": 0.328, "recall_Insecta": 0.364}
+val {"rec_mean_time_recall@0.3": 0.551, "pooled_time_recall@0.3": 0.539, "precision@0.3": 0.374, "n_recordings": 203, "n_calls": 5842, "bird_pooled_time_recall@0.3": 0.734, "bird_rec_mean_time_recall@0.3": 0.625, "intervals_per_window_no_call": 0.702, "intervals_per_window_with_call": 1.451, "recall_dur<0.3s": 0.39, "recall_dur0.3-1s": 0.655, "recall_dur>=1s": 0.515, "recall_Aves": 0.734, "recall_Amphibia": 0.436, "recall_Mammalia": 0.314, "recall_Insecta": 0.107}
+test {"rec_mean_time_recall@0.3": 0.282, "pooled_time_recall@0.3": 0.162, "precision@0.3": 0.3, "n_recordings": 133, "n_calls": 6226, "bird_pooled_time_recall@0.3": 0.367, "bird_rec_mean_time_recall@0.3": 0.335, "intervals_per_window_no_call": 0.443, "intervals_per_window_with_call": 1.337, "recall_dur<0.3s": 0.02, "recall_dur0.3-1s": 0.321, "recall_dur>=1s": 0.395, "recall_Aves": 0.367, "recall_Amphibia": 0.022, "recall_Mammalia": 0.409, "recall_Insecta": 0.039}
+test_region {"rec_mean_time_recall@0.3": 0.352, "pooled_time_recall@0.3": 0.335, "precision@0.3": 0.348, "n_recordings": 129, "n_calls": 771, "bird_pooled_time_recall@0.3": 0.338, "bird_rec_mean_time_recall@0.3": 0.352, "intervals_per_window_no_call": 0.717, "intervals_per_window_with_call": 1.094, "recall_dur<0.3s": 0.167, "recall_dur0.3-1s": 0.339, "recall_dur>=1s": 0.44, "recall_Aves": 0.338, "recall_Insecta": 0.0}
+theta 0.65; GATE: PROCEED (val rec-mean time recall 0.551)

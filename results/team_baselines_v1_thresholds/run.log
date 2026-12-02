@@ -1,0 +1,16 @@
+windows: {'train': 37144, 'val': 7882, 'test': 2756, 'test_region': 773}
+mixing: {'items': 74288, 'mixed': 37182, 'mixed_frac': 0.5005115227223778, 'labels_per_clip_A': 0.9333674348481585, 'labels_per_clip_B': 1.4683528968339437, 'clips_with_2plus_labels_A': 0.11140426448416972, 'clips_with_2plus_labels_B': 0.45331682102089166, 'mixed_with_partner_call_kept': 1.0}
+A tune {'l2': 3.0, 'val_cmAP': 0.44947308241706346, 'iters': 298, 'converged': True, 'minutes': 4.4}
+A tune {'l2': 1.0, 'val_cmAP': 0.4513469099836048, 'iters': 132, 'converged': True, 'minutes': 2.2}
+A tune {'l2': 0.3, 'val_cmAP': 0.45434231412581993, 'iters': 128, 'converged': True, 'minutes': 2.0}
+A tune {'l2': 0.1, 'val_cmAP': 0.4555375779826529, 'iters': 236, 'converged': True, 'minutes': 3.7}
+B tune {'l2': 3.0, 'val_cmAP': 0.45257634310719097, 'iters': 289, 'converged': True, 'minutes': 8.4}
+B tune {'l2': 1.0, 'val_cmAP': 0.45498273666831596, 'iters': 123, 'converged': True, 'minutes': 3.8}
+B tune {'l2': 0.3, 'val_cmAP': 0.4572479335254661, 'iters': 184, 'converged': True, 'minutes': 5.2}
+B tune {'l2': 0.1, 'val_cmAP': 0.44730247319451855, 'iters': 230, 'converged': True, 'minutes': 6.8}
+A: val cmAP 0.456, test cmAP 0.387, test_region cmAP 0.289
+B: val cmAP 0.457, test cmAP 0.365, test_region cmAP 0.274
+Perch_logits: val cmAP 0.515, test cmAP 0.581, test_region cmAP 0.418
+bootstrap test: {'A_ci95': [0.357922340152116, 0.48134207439697074], 'B_ci95': [0.33572638543152955, 0.46083694751117943], 'B_minus_A_ci95': [-0.04025893160725454, 0.001035361229222746], 'P(B>A)': 0.042, 'n_boot': 500}
+bootstrap test_region: {'A_ci95': [0.27227342060450344, 0.39672918366828785], 'B_ci95': [0.2548933363539561, 0.38041335619876476], 'B_minus_A_ci95': [-0.03821178846253726, 0.00587995678665818], 'P(B>A)': 0.068, 'n_boot': 500}
+DONE

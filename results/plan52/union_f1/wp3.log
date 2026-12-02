@@ -1,0 +1,107 @@
+NONE: val 0.5330 test 0.5879 region 0.4260
+V5: val 0.5590 test 0.5926 region 0.4338
+BN_orig: val 0.5579 test 0.6067 region 0.4703
+BN_mapped: val 0.5581 test 0.6062 region 0.4722
+V5+BN_orig: val 0.5840 test 0.6093 region 0.4812
+V5+BN_mapped: val 0.5836 test 0.6101 region 0.4870
+V5+BN_mapped_SHUFFLED: val 0.5590 test 0.5911 region 0.4334
+{
+ "lam": 0.1,
+ "n_mapped_species": 269,
+ "combined_minus_best_single_orig": {
+  "best_single": "BN_orig",
+  "diff": 0.0025605390638712144,
+  "ci95": [
+   -0.0129496606628291,
+   0.01873769413931844
+  ]
+ },
+ "combined_minus_best_single_mapped": {
+  "best_single": "BN_mapped",
+  "diff": 0.003931080382980512,
+  "ci95": [
+   -0.014606016562911439,
+   0.020733025232017876
+  ]
+ },
+ "gain_over_V5": {
+  "combined": 0.017545771630267826,
+  "shuffled": -0.0014990379948179866
+ },
+ "decision": "NOT ESTABLISHED",
+ "per_species": {
+  "superadd_sum_by_taxon": {
+   "Amphibia": 0.0,
+   "Aves": -0.062,
+   "Mammalia": 0.0,
+   "Reptilia": 0.0
+  },
+  "superadd_sum_by_mapped": {
+   "false": -0.003,
+   "true": -0.06
+  },
+  "top10": [
+   {
+    "species": "Phylloscopus inornatus (Blyth, 1842)",
+    "taxon": "Aves",
+    "n_pos": 2,
+    "superadd": 0.292
+   },
+   {
+    "species": "Hirundo smithii Leach & K.D.Koenig, 1818",
+    "taxon": "Aves",
+    "n_pos": 27,
+    "superadd": 0.17
+   },
+   {
+    "species": "Cinnyris asiaticus (Latham, 1790)",
+    "taxon": "Aves",
+    "n_pos": 6,
+    "superadd": 0.093
+   },
+   {
+    "species": "Athene brama (Temminck, 1821)",
+    "taxon": "Aves",
+    "n_pos": 3,
+    "superadd": 0.083
+   },
+   {
+    "species": "Oriolus xanthornus (Linnaeus, 1758)",
+    "taxon": "Aves",
+    "n_pos": 12,
+    "superadd": 0.062
+   },
+   {
+    "species": "Irena puella (Latham, 1790)",
+    "taxon": "Aves",
+    "n_pos": 1,
+    "superadd": 0.05
+   },
+   {
+    "species": "Dinopium benghalense (Linnaeus, 1758)",
+    "taxon": "Aves",
+    "n_pos": 10,
+    "superadd": 0.049
+   },
+   {
+    "species": "Centropus sinensis (Stephens, 1815)",
+    "taxon": "Aves",
+    "n_pos": 8,
+    "superadd": 0.047
+   },
+   {
+    "species": "Harpactes fasciatus (Pennant, 1769)",
+    "taxon": "Aves",
+    "n_pos": 6,
+    "superadd": 0.042
+   },
+   {
+    "species": "Dumetia hyperythra (Franklin, 1831)",
+    "taxon": "Aves",
+    "n_pos": 3,
+    "superadd": 0.037
+   }
+  ]
+ }
+}
+DECISION: NOT ESTABLISHED

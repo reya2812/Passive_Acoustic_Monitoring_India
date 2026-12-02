@@ -1,0 +1,20 @@
+split,species,taxon,n_pos,genus,family,genus_head,genus_AP,genus_chance,genus_n_sibling_windows_dropped,perch_genus_AP,perch_genus_labels,family_head,family_AP,family_chance,family_n_sibling_windows_dropped,perch_species_AP
+test,Oriolus xanthornus,Aves,12,Oriolus,Oriolidae,True,0.582,0.004,11.0,0.508,28.0,True,0.582,0.004,11.0,0.424
+test,"Taphozous melanopogon Temminck, 1841",Mammalia,15,Taphozous,Emballonuridae,False,,,,,,False,,,,
+test,"Hirundo rustica Linnaeus, 1758",Aves,20,Hirundo,Hirundinidae,True,0.446,0.007,27.0,0.903,16.0,True,0.598,0.007,27.0,0.748
+test,Tadarida aegyptiaca,Mammalia,14,Tadarida,Molossidae,False,,,,,,False,,,,
+test,Arborophila torqueola,Aves,19,Arborophila,Phasianidae,False,,,,,,True,0.009,0.007,106.0,0.964
+test,Otus lettia,Aves,10,Otus,Strigidae,True,0.007,0.004,0.0,0.753,52.0,True,0.053,0.004,21.0,0.912
+test,"Homo sapiens Linnaeus, 1758",Mammalia,9,Homo,Hominidae,False,,,,,,False,,,,0.036
+test,Tragopan blythii,Aves,6,Tragopan,Phasianidae,False,,,,,,True,1.0,0.002,119.0,1.0
+test,"Tringa ochropus Linnaeus, 1758",Aves,5,Tringa,Scolopacidae,True,0.048,0.002,0.0,0.703,13.0,True,0.011,0.002,0.0,0.808
+test,Phylloscopus inornatus,Aves,2,Phylloscopus,Phylloscopidae,True,0.005,0.001,0.0,0.102,80.0,True,0.005,0.001,0.0,0.45
+test,"Hemidactylus frenatus Duméril & Bibron, 1836",Reptilia,1,Hemidactylus,Gekkonidae,False,,,,,,False,,,,0.125
+test_region,Oriolus xanthornus,Aves,30,Oriolus,Oriolidae,True,0.341,0.039,6.0,0.665,28.0,True,0.341,0.039,6.0,0.747
+test_region,Phylloscopus borealis,Aves,13,Phylloscopus,Phylloscopidae,True,0.177,0.017,7.0,0.105,80.0,True,0.177,0.017,7.0,0.15
+test_region,Ficedula albicilla,Aves,1,Ficedula,Muscicapidae,True,0.002,0.001,0.0,0.006,35.0,True,0.008,0.001,3.0,0.017
+test_region,Dicaeum cruentatum,Aves,2,Dicaeum,Dicaeidae,True,0.004,0.003,0.0,0.003,37.0,True,0.004,0.003,0.0,0.007
+test_region,Amandava amandava,Aves,1,Amandava,Estrildidae,False,,,,,,True,0.008,0.001,0.0,0.011
+test_region,Coracina macei,Aves,2,Coracina,Campephagidae,True,0.003,0.003,2.0,1.0,22.0,True,0.015,0.003,2.0,1.0
+test_region,"Gracula religiosa Linnaeus, 1758",Aves,2,Gracula,Sturnidae,True,0.004,0.003,0.0,0.002,3.0,True,0.004,0.003,11.0,0.002
+test_region,Acridotheres fuscus,Aves,1,Acridotheres,Sturnidae,True,0.014,0.001,4.0,0.091,10.0,True,0.143,0.001,12.0,0.067

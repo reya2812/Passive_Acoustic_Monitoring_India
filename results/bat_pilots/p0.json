@@ -1,0 +1,101 @@
+{
+  "band_hz": [
+    11000.0,
+    16000.0
+  ],
+  "per_recording": {
+    "00003_karnataka_20211030_c4ba298b": {
+      "species": [
+        "Tadarida aegyptiaca"
+      ],
+      "n_boxes": 2,
+      "frames_in": 31,
+      "frames_out": 3405,
+      "median_in_db": -51.166194915771484,
+      "median_out_db": -49.567623138427734,
+      "diff_db": -1.59857177734375
+    },
+    "00004_karnataka_20211031_f0cd0938": {
+      "species": [
+        "Tadarida aegyptiaca"
+      ],
+      "n_boxes": 2,
+      "frames_in": 876,
+      "frames_out": 2560,
+      "median_in_db": -57.336788177490234,
+      "median_out_db": -57.446128845214844,
+      "diff_db": 0.10934066772460938
+    },
+    "00007_karnataka_20211031_705acbdb": {
+      "species": [
+        "Taphozous melanopogon"
+      ],
+      "n_boxes": 10,
+      "frames_in": 1373,
+      "frames_out": 2063,
+      "median_in_db": -56.593467712402344,
+      "median_out_db": -56.67202377319336,
+      "diff_db": 0.07855606079101562
+    },
+    "00008_karnataka_20211031_ab84dfef": {
+      "species": [
+        "Tadarida aegyptiaca"
+      ],
+      "n_boxes": 3,
+      "frames_in": 1210,
+      "frames_out": 2226,
+      "median_in_db": -56.765724182128906,
+      "median_out_db": -56.91655349731445,
+      "diff_db": 0.15082931518554688
+    },
+    "00009_karnataka_20211101_40a24e9f": {
+      "species": [
+        "Taphozous melanopogon"
+      ],
+      "n_boxes": 1,
+      "frames_in": 43,
+      "frames_out": 3393,
+      "median_in_db": -57.91564178466797,
+      "median_out_db": -57.840614318847656,
+      "diff_db": -0.0750274658203125
+    },
+    "00012_karnataka_20211103_67cec08b": {
+      "species": [
+        "Tadarida aegyptiaca"
+      ],
+      "n_boxes": 9,
+      "frames_in": 53,
+      "frames_out": 3383,
+      "median_in_db": -57.93772888183594,
+      "median_out_db": -58.06631088256836,
+      "diff_db": 0.12858200073242188
+    },
+    "00014_karnataka_20211123_ec5788d0": {
+      "species": [
+        "Taphozous melanopogon"
+      ],
+      "n_boxes": 11,
+      "frames_in": 554,
+      "frames_out": 2882,
+      "median_in_db": -58.08478546142578,
+      "median_out_db": -57.9211311340332,
+      "diff_db": -0.16365432739257812
+    },
+    "00019_karnataka_20211125_6b1aa083": {
+      "species": [
+        "Chiroptera",
+        "Taphozous melanopogon"
+      ],
+      "n_boxes": 7,
+      "frames_in": 64,
+      "frames_out": 3372,
+      "median_in_db": -54.11594009399414,
+      "median_out_db": -54.21043014526367,
+      "diff_db": 0.09449005126953125
+    }
+  },
+  "n_recordings": 8,
+  "n_diff_ge_3db": 0,
+  "pass_rule": ">= 3 dB in >= 6 of 8",
+  "PASS": false
+}

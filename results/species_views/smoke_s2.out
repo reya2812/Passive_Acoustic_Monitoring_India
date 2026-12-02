@@ -1,0 +1,9 @@
+s2: val view coverage (for CSR reference): 0.0051
+s2: view coverage on ['test', 'test_region']: 0.0000
+S2 SC: test +0.0000 [0.0, 0.0], region +0.0000 [0.0, 0.0], CSR -0.001 [-0.004, 0.0] -> FAIL; adds to refit False; time localisation matters False
+  LF1         test cmAP 0.5828 F1 0.642 P 0.780 R 0.546 emptyFA 0.179
+  SC          test cmAP 0.5828 F1 0.642 P 0.780 R 0.546 emptyFA 0.179 CSR -0.001
+  SB          test cmAP 0.5828 F1 0.642 P 0.780 R 0.546 emptyFA 0.179 CSR -0.001
+  SE_NONE     test cmAP 0.5879 (no detection metrics: own scale) CSR +0.053
+  SE_NONE+SC  test cmAP 0.5879 (no detection metrics: own scale) CSR +0.053
+  gain diag SC {'present_mean_gain': None, 'absent_mean_gain': nan, 'present_raised_share': None, 'absent_raised_share': nan}; localisation {'n': 0, 'hit': None}

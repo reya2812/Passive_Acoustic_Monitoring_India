@@ -1,0 +1,10 @@
+[0;93m2026-11-27 09:39:18.253260328 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 2 Memcpy nodes are added to the graph perch_v2 for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[V5 2/16] 300/2321 windows, 2.8 min, eta 19 min
+[V5 2/16] 600/2321 windows, 5.7 min, eta 16 min
+[V5 2/16] 900/2321 windows, 8.5 min, eta 13 min
+[V5 2/16] 1200/2321 windows, 11.4 min, eta 11 min
+[V5 2/16] 1500/2321 windows, 14.2 min, eta 8 min
+[V5 2/16] 1800/2321 windows, 16.7 min, eta 5 min
+[V5 2/16] 2100/2321 windows, 19.0 min, eta 2 min
+[V5 2/16] DONE 2321 windows

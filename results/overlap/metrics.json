@@ -1,0 +1,45 @@
+{
+  "global_p": 0.3,
+  "same_species_overlap_nested": {
+    "test": {
+      "overlap_pairs": 51,
+      "nested_only": 50
+    },
+    "test_region": {
+      "overlap_pairs": 33,
+      "nested_only": 33
+    }
+  },
+  "pairs": 2580,
+  "pairs_informative": 2551,
+  "count_signal": {
+    "test": {
+      "n_species": 20,
+      "median_rho": 0.09300865953559342,
+      "iqr": [
+        -0.01694926426679005,
+        0.3044530774403336
+      ]
+    },
+    "test_region": {
+      "n_species": 7,
+      "median_rho": 0.24421173355334957,
+      "iqr": [
+        0.14589597754424596,
+        0.2983392779646392
+      ]
+    }
+  },
+  "share_simul2": {
+    "test": 0.024697336561743343,
+    "test_region": 0.06790123456790123
+  },
+  "windows_with_same_species_overlap": {
+    "test": 51,
+    "test_region": 32
+  },
+  "windows_with_labels": {
+    "test": 1478,
+    "test_region": 398
+  }
+}

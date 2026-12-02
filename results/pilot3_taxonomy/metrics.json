@@ -1,0 +1,16 @@
+{
+  "genus_heads": 211,
+  "family_heads": 93,
+  "test_family": {
+    "n": 7,
+    "median_AP": 0.05274596493392797,
+    "n_beat_chance": 7,
+    "n_beat_2x_chance": 6
+  },
+  "test_genus": {
+    "n": 5,
+    "median_AP": 0.04823134946260439,
+    "n_beat_chance": 5,
+    "median_perch_genus_AP": 0.7033333333333334
+  }
+}

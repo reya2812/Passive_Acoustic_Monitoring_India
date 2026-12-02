@@ -1,0 +1,107 @@
+NONE: val 0.5330 test 0.5879 region 0.4260
+V5: val 0.5478 test 0.5828 region 0.4153
+BN_orig: val 0.5579 test 0.6067 region 0.4703
+BN_mapped: val 0.5581 test 0.6062 region 0.4722
+V5+BN_orig: val 0.5647 test 0.6072 region 0.4514
+V5+BN_mapped: val 0.5644 test 0.6081 region 0.4547
+V5+BN_mapped_SHUFFLED: val 0.5467 test 0.5808 region 0.4149
+{
+ "lam": 0.1,
+ "n_mapped_species": 269,
+ "combined_minus_best_single_orig": {
+  "best_single": "BN_orig",
+  "diff": 0.0005268764064462195,
+  "ci95": [
+   -0.010578110779460546,
+   0.00928971641694914
+  ]
+ },
+ "combined_minus_best_single_mapped": {
+  "best_single": "BN_mapped",
+  "diff": 0.0019055196510084915,
+  "ci95": [
+   -0.0086414299484687,
+   0.010239053523885383
+  ]
+ },
+ "gain_over_V5": {
+  "combined": 0.025313612312356515,
+  "shuffled": -0.001935334511339204
+ },
+ "decision": "NOT ESTABLISHED",
+ "per_species": {
+  "superadd_sum_by_taxon": {
+   "Amphibia": 0.0,
+   "Aves": 0.582,
+   "Mammalia": 0.0,
+   "Reptilia": 0.0
+  },
+  "superadd_sum_by_mapped": {
+   "false": 0.01,
+   "true": 0.572
+  },
+  "top10": [
+   {
+    "species": "Phylloscopus inornatus (Blyth, 1842)",
+    "taxon": "Aves",
+    "n_pos": 2,
+    "superadd": 0.2
+   },
+   {
+    "species": "Harpactes fasciatus (Pennant, 1769)",
+    "taxon": "Aves",
+    "n_pos": 6,
+    "superadd": 0.181
+   },
+   {
+    "species": "Psilopogon virens (Boddaert, 1783)",
+    "taxon": "Aves",
+    "n_pos": 4,
+    "superadd": 0.179
+   },
+   {
+    "species": "Hirundo smithii Leach & K.D.Koenig, 1818",
+    "taxon": "Aves",
+    "n_pos": 27,
+    "superadd": 0.141
+   },
+   {
+    "species": "Oriolus xanthornus (Linnaeus, 1758)",
+    "taxon": "Aves",
+    "n_pos": 12,
+    "superadd": 0.062
+   },
+   {
+    "species": "Aegithalos concinnus (Gould, 1855)",
+    "taxon": "Aves",
+    "n_pos": 16,
+    "superadd": 0.054
+   },
+   {
+    "species": "Cinnyris asiaticus (Latham, 1790)",
+    "taxon": "Aves",
+    "n_pos": 6,
+    "superadd": 0.053
+   },
+   {
+    "species": "Irena puella (Latham, 1790)",
+    "taxon": "Aves",
+    "n_pos": 1,
+    "superadd": 0.05
+   },
+   {
+    "species": "Gracupica contra (Linnaeus, 1758)",
+    "taxon": "Aves",
+    "n_pos": 13,
+    "superadd": 0.041
+   },
+   {
+    "species": "Otus lettia (Hodgson, 1836)",
+    "taxon": "Aves",
+    "n_pos": 10,
+    "superadd": 0.022
+   }
+  ]
+ }
+}
+DECISION: NOT ESTABLISHED

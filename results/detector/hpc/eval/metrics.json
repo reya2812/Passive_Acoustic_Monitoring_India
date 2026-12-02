@@ -1,0 +1,46 @@
+{
+  "conf": 0.125,
+  "conf_pick": {
+    "F1@0.3": 0.5311393459695897,
+    "R": 0.5201958384332925,
+    "P": 0.5425531914893617
+  },
+  "val": {
+    "recall@0.3": 0.5201958384332925,
+    "precision@0.3": 0.2025531914893617,
+    "recall@0.5": 0.4545083639330885,
+    "precision@0.5": 0.1621276595744681,
+    "recall_time@0.3": 0.6405548755609956,
+    "n_bird_boxes": 2451,
+    "n_pred": 7050,
+    "pred_per_window_no_bird_box": 0.6960289946422944,
+    "pred_per_window_with_bird_box": 1.7141927083333333,
+    "mammal_recall@0.3": 0.22525597269624573,
+    "n_mammal_boxes": 293
+  },
+  "test": {
+    "recall@0.3": 0.18588873812754408,
+    "precision@0.3": 0.24401664932362122,
+    "recall@0.5": 0.10402532790592492,
+    "precision@0.5": 0.1222684703433923,
+    "recall_time@0.3": 0.3672546359113523,
+    "n_bird_boxes": 2211,
+    "n_pred": 1922,
+    "pred_per_window_no_bird_box": 0.5006119951040392,
+    "pred_per_window_with_bird_box": 0.983957219251337,
+    "mammal_recall@0.3": 0.47101449275362317,
+    "n_mammal_boxes": 276
+  },
+  "test_region": {
+    "recall@0.3": 0.254259501965924,
+    "precision@0.3": 0.40037950664136623,
+    "recall@0.5": 0.17562254259501967,
+    "precision@0.5": 0.25806451612903225,
+    "recall_time@0.3": 0.3237221494102228,
+    "n_bird_boxes": 763,
+    "n_pred": 527,
+    "pred_per_window_no_bird_box": 0.4932975871313673,
+    "pred_per_window_with_bird_box": 0.8575
+  },
+  "gate": "PROCEED"
+}

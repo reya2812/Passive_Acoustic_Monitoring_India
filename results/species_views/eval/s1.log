@@ -1,0 +1,8 @@
+s1: view coverage on ['val']: 1.0000
+S1 SC: val cmAP 0.5194 (LF-1 0.5243), CSR +0.007 [-0.006, 0.02], F1 0.721 (LF-1 0.724), empty FA 0.189 (LF-1 0.179) -> STOP
+  LF1         val cmAP 0.5243 F1 0.724 P 0.742 R 0.707 emptyFA 0.179
+  SC          val cmAP 0.5194 F1 0.721 P 0.733 R 0.710 emptyFA 0.189 CSR +0.007
+  SB          val cmAP 0.5209 F1 0.720 P 0.730 R 0.711 emptyFA 0.191 CSR -0.003
+  SE_NONE     val cmAP 0.5330 (no detection metrics: own scale) CSR +0.120
+  SE_NONE+SC  val cmAP 0.5268 (no detection metrics: own scale) CSR +0.124
+  gain diag SC {'present_mean_gain': 0.10668268689601888, 'absent_mean_gain': 0.15669977620128478, 'present_raised_share': 0.31379621280432823, 'absent_raised_share': 0.3261533641419284}; localisation {'n': 1096, 'hit': 0.9470802919708029}

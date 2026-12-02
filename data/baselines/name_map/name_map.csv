@@ -1,0 +1,389 @@
+class_key,canonical_name,rank,taxon_class,n_boxes,perch_label,perch_idx,how
+212,Aves,CLASS,Aves,103,,,not_species_level
+216,Insecta,CLASS,Insecta,6,,,not_species_level
+734,Chiroptera,ORDER,Mammalia,4,,,not_species_level
+811,Diptera,FAMILY,Insecta,1,,,not_species_level
+1003,Trichoptera,ORDER,Insecta,15,,,not_species_level
+1445,Psittaciformes,ORDER,Aves,1,,,not_species_level
+1458,Orthoptera,ORDER,Insecta,46,,,not_species_level
+2986,Anatidae,FAMILY,Aves,2,,,not_species_level
+4322,Notonectidae,FAMILY,Insecta,158,,,not_species_level
+5264,Passeridae,FAMILY,Aves,9,,,not_species_level
+5925,Gryllidae,FAMILY,Insecta,159,,,not_species_level
+6049,Cicadidae,FAMILY,Insecta,53,,,not_species_level
+1302289,Camera,GENUS,Insecta,1,,,not_species_level
+1311630,Eumenes,GENUS,Insecta,2,,,not_species_level
+1342048,Xylocopa,GENUS,Insecta,1,,,not_species_level
+2338108,Rita rita,SPECIES,Actinopterygii,11,,,not_in_perch
+2422956,Pedostibes tuberculosus,SPECIES,Amphibia,57,,,not_in_perch
+2423789,Polypedates occidentalis,SPECIES,Amphibia,14,,,not_in_perch
+2423855,Ghatixalus asterops,SPECIES,Amphibia,9,,,not_in_perch
+2426695,Clinotarsus curtipes,SPECIES,Amphibia,85,,,not_in_perch
+2429277,Nyctibatrachus kempholeyensis,SPECIES,Amphibia,78,Nyctibatrachus kempholeyensis,8952,exact
+2433016,Tadarida aegyptiaca,SPECIES,Mammalia,16,,,not_in_perch
+2435035,Felis catus,SPECIES,Mammalia,2,Felis catus,5111,exact
+2435282,Dugong,GENUS,Mammalia,320,,,not_species_level
+2436436,Homo sapiens,SPECIES,Mammalia,7,Homo sapiens,6125,exact
+2436604,Macaca mulatta,SPECIES,Mammalia,148,Macaca mulatta,7489,exact
+2437242,Funambulus,GENUS,Mammalia,15,,,not_species_level
+2437243,Funambulus pennantii,SPECIES,Mammalia,32,Funambulus pennantii,5264,exact
+2437246,Funambulus palmarum,SPECIES,Mammalia,64,Funambulus palmarum,5263,exact
+2437565,Ratufa indica,SPECIES,Mammalia,1,Ratufa indica,11952,exact
+2437566,Ratufa bicolor,SPECIES,Mammalia,20,Ratufa bicolor,11951,exact
+2440891,Equus asinus,SPECIES,Mammalia,1,Equus asinus,4744,exact
+2440943,Muntiacus muntjak,SPECIES,Mammalia,13,Muntiacus muntjak,8325,exact
+2473356,Perdicula asiatica,SPECIES,Aves,10,Perdicula asiatica,9888,exact
+2473365,Perdicula argoondah,SPECIES,Aves,4,Perdicula argoondah,9887,exact
+2473455,Tetraogallus himalayensis,SPECIES,Aves,44,Tetraogallus himalayensis,13556,exact
+2473540,Tragopan blythii,SPECIES,Aves,6,Tragopan blythii,13875,exact
+2473606,Arborophila torqueola,SPECIES,Aves,13,Arborophila torqueola,1078,exact
+2473696,Galloperdix spadicea,SPECIES,Aves,34,Galloperdix spadicea,5352,exact
+2474029,Alectoris chukar,SPECIES,Aves,2,Alectoris chukar,370,exact
+2474156,Coturnix coturnix,SPECIES,Aves,2,Coturnix coturnix,3518,exact
+2474163,Coturnix coromandelica,SPECIES,Aves,8,Coturnix coromandelica,3517,exact
+2474460,Rallina eurizonoides,SPECIES,Aves,147,Rallina eurizonoides,11833,exact
+2474732,Amaurornis phoenicurus,SPECIES,Aves,73,Amaurornis phoenicurus,450,exact
+2474750,Amaurornis akool,SPECIES,Aves,14,Zapornia akool,14610,gbif_synonym
+2474982,Turnix suscitator,SPECIES,Aves,3,Turnix suscitator,14162,exact
+2475379,Coracias benghalensis,SPECIES,Aves,2,Coracias benghalensis,3385,exact
+2475392,Merops leschenaulti,SPECIES,Aves,4,Merops leschenaulti,7980,exact
+2475410,Merops orientalis,SPECIES,Aves,16,Merops orientalis,7987,exact
+2475452,Merops philippinus,SPECIES,Aves,25,Merops philippinus,7990,exact
+2475532,Alcedo atthis,SPECIES,Aves,16,Alcedo atthis,348,exact
+2475923,Ocyceros birostris,SPECIES,Aves,10,Ocyceros birostris,9029,exact
+2475924,Ocyceros griseus,SPECIES,Aves,45,Ocyceros griseus,9031,exact
+2476012,Buceros bicornis,SPECIES,Aves,9,Buceros bicornis,1806,exact
+2477127,Hirundapus giganteus,SPECIES,Aves,1,Hirundapus giganteus,6101,exact
+2478522,Picus xanthopygaeus,SPECIES,Aves,23,Picus xanthopygaeus,10448,exact
+2479192,Psittacula,GENUS,Aves,2,,,not_species_level
+2479226,Psittacula krameri,SPECIES,Aves,31,Psittacula krameri,11404,exact
+2479399,Loriculus vernalis,SPECIES,Aves,51,Loriculus vernalis,7411,exact
+2480209,Syrrhaptes tibetanus,SPECIES,Aves,10,Syrrhaptes tibetanus,13302,exact
+2480383,Gyps bengalensis,SPECIES,Aves,2,Gyps bengalensis,5778,exact
+2480433,Spilornis cheela,SPECIES,Aves,185,Spilornis cheela,12819,exact
+2480437,Haliastur indus,SPECIES,Aves,2,Haliastur indus,5840,exact
+2480478,Butastur teesa,SPECIES,Aves,23,Butastur teesa,1854,exact
+2480603,Accipiter trivirgatus,SPECIES,Aves,3,Lophospiza trivirgata,7382,manual: genus split from Accipiter
+2480610,Accipiter badius,SPECIES,Aves,189,Tachyspiza badia,13338,manual: genus split from Accipiter
+2480778,Pseudibis papillosa,SPECIES,Aves,1,Pseudibis papillosa,11267,exact
+2480863,Nycticorax nycticorax,SPECIES,Aves,7,Nycticorax nycticorax,8963,exact
+2480876,Egretta garzetta,SPECIES,Aves,2,Egretta garzetta,4495,exact
+2480905,Ardeola grayii,SPECIES,Aves,4,Ardeola grayii,1115,exact
+2481035,Falco subbuteo,SPECIES,Aves,6,Falco subbuteo,5096,exact
+2481227,Sterna,GENUS,Aves,1,,,not_species_level
+2481713,Tringa glareola,SPECIES,Aves,6,Tringa glareola,13952,exact
+2481714,Tringa totanus,SPECIES,Aves,10,Tringa totanus,13961,exact
+2481728,Tringa ochropus,SPECIES,Aves,5,Tringa ochropus,13957,exact
+2481740,Calidris temminckii,SPECIES,Aves,4,Calidris temminckii,2006,exact
+2481792,Numenius arquata,SPECIES,Aves,2,Numenius arquata,8943,exact
+2481800,Actitis hypoleucos,SPECIES,Aves,9,Actitis hypoleucos,132,exact
+2481819,Gallinago gallinago,SPECIES,Aves,2,Gallinago gallinago,5317,exact
+2482048,Tachybaptus ruficollis,SPECIES,Aves,92,Tachybaptus ruficollis,13314,exact
+2482451,Dendrocitta vagabunda,SPECIES,Aves,181,Dendrocitta vagabunda,4031,exact
+2482454,Dendrocitta formosae,SPECIES,Aves,3,Dendrocitta formosae,4028,exact
+2482455,Dendrocitta leucogastra,SPECIES,Aves,30,Dendrocitta leucogastra,4030,exact
+2482468,Corvus,GENUS,Aves,58,,,not_species_level
+2482487,Corvus macrorhynchos,SPECIES,Aves,152,Corvus macrorhynchos,3455,exact
+2482499,Corvus splendens,SPECIES,Aves,366,Corvus splendens,3470,exact
+2482552,Pyrrhocorax pyrrhocorax,SPECIES,Aves,50,Pyrrhocorax pyrrhocorax,11764,exact
+2482553,Pyrrhocorax graculus,SPECIES,Aves,37,Pyrrhocorax graculus,11763,exact
+2484096,Aegithina tiphia,SPECIES,Aves,315,Aegithina tiphia,164,exact
+2484653,Arachnothera longirostra,SPECIES,Aves,1,Arachnothera longirostra,1044,exact
+2484691,Dicaeum agile,SPECIES,Aves,12,,,not_in_perch
+2484701,Dicaeum ignipectus,SPECIES,Aves,1,Dicaeum ignipectus,4159,exact
+2484710,Dicaeum cruentatum,SPECIES,Aves,2,Dicaeum cruentatum,4149,exact
+2484722,Dicaeum concolor,SPECIES,Aves,181,Dicaeum concolor,4148,exact
+2484723,Dicaeum erythrorhynchos,SPECIES,Aves,28,Dicaeum erythrorhynchos,4151,exact
+2484857,Tephrodornis pondicerianus,SPECIES,Aves,179,Tephrodornis pondicerianus,13506,exact
+2484889,Sitta leucopsis,SPECIES,Aves,12,Sitta leucopsis,12692,exact
+2484903,Sitta formosa,SPECIES,Aves,1,Sitta formosa,12686,exact
+2486114,Pycnonotus,GENUS,Aves,3,,,not_species_level
+2486119,Pycnonotus luteolus,SPECIES,Aves,24,Pycnonotus luteolus,11717,exact
+2486128,Pycnonotus xantholaemus,SPECIES,Aves,2,Pycnonotus xantholaemus,11725,exact
+2486129,Pycnonotus leucogenys,SPECIES,Aves,1,Pycnonotus leucogenys,11714,exact
+2486131,Pycnonotus cafer,SPECIES,Aves,120,Pycnonotus cafer,11706,exact
+2486148,Pycnonotus priocephalus,SPECIES,Aves,41,Microtarsus priocephalus,8130,manual: genus move
+2486151,Pycnonotus jocosus,SPECIES,Aves,232,Pycnonotus jocosus,11713,exact
+2486188,Hemixos flavala,SPECIES,Aves,1,Hemixos flavala,6000,exact
+2486625,Hypothymis azurea,SPECIES,Aves,38,Hypothymis azurea,6372,exact
+2486687,Terpsiphone paradisi,SPECIES,Aves,21,Terpsiphone paradisi,13534,exact
+2486748,Hemipus picatus,SPECIES,Aves,16,Hemipus picatus,5967,exact
+2486770,Coracina macei,SPECIES,Aves,1,Coracina macei,3404,exact
+2486772,Coracina melanoptera,SPECIES,Aves,45,Lalage melanoptera,6755,gbif_synonym
+2486819,Pericrocotus flammeus,SPECIES,Aves,40,Pericrocotus flammeus,9901,exact
+2486822,Pericrocotus cinnamomeus,SPECIES,Aves,61,Pericrocotus cinnamomeus,9897,exact
+2487602,Certhia himalayana,SPECIES,Aves,6,Certhia himalayana,2471,exact
+2488929,Irena puella,SPECIES,Aves,144,Irena puella,6557,exact
+2488963,Oriolus xanthornus,SPECIES,Aves,72,Oriolus xanthornus,9328,exact
+2488999,Gracula religiosa,SPECIES,Aves,1,Gracula religiosa,5600,exact
+2489005,Acridotheres tristis,SPECIES,Aves,80,Acridotheres tristis,64,exact
+2489006,Acridotheres fuscus,SPECIES,Aves,1,Acridotheres fuscus,58,exact
+2489160,Riparia riparia,SPECIES,Aves,2,Riparia riparia,12163,exact
+2489214,Delichon urbicum,SPECIES,Aves,14,Delichon urbicum,4012,exact
+2489362,Zosterops palpebrosus,SPECIES,Aves,164,Zosterops palpebrosus,14758,exact
+2489507,Pitta brachyura,SPECIES,Aves,484,Pitta brachyura,10525,exact
+2490246,Anthus trivialis,SPECIES,Aves,58,Anthus trivialis,877,exact
+2490277,Anthus rufulus,SPECIES,Aves,16,Anthus rufulus,871,exact
+2490290,Anthus roseatus,SPECIES,Aves,2,Anthus roseatus,869,exact
+2490307,Motacilla citreola,SPECIES,Aves,37,Motacilla citreola,8306,exact
+2490581,Mirafra assamica,SPECIES,Aves,9,Plocealauda assamica,10647,manual: genus split from Mirafra
+2490592,Mirafra erythroptera,SPECIES,Aves,11,Plocealauda erythroptera,10649,manual: genus split from Mirafra
+2490672,Galerida malabarica,SPECIES,Aves,10,Galerida malabarica,5302,exact
+2490681,Calandrella brachydactyla,SPECIES,Aves,1,Calandrella brachydactyla,1967,exact
+2490698,Alauda gulgula,SPECIES,Aves,61,Alauda gulgula,337,exact
+2490774,Turdus viscivorus,SPECIES,Aves,5,Turdus viscivorus,14152,exact
+2490788,Turdus unicolor,SPECIES,Aves,102,Turdus unicolor,14151,exact
+2490955,Monticola solitarius,SPECIES,Aves,3,Monticola solitarius,8289,exact
+2491472,Emberiza leucocephalos,SPECIES,Aves,36,Emberiza leucocephalos,4615,exact
+2491489,Emberiza stewarti,SPECIES,Aves,1,Emberiza stewarti,4627,exact
+2491498,Emberiza cia,SPECIES,Aves,36,Emberiza cia,4601,exact
+2492367,Montifringilla adamsi,SPECIES,Aves,54,Montifringilla adamsi,8290,exact
+2492428,Cyornis tickelliae,SPECIES,Aves,194,Cyornis tickelliae,3917,exact
+2492482,Chaimarrornis leucocephalus,SPECIES,Aves,5,Phoenicurus leucocephalus,10162,gbif_synonym
+2492519,Saxicola caprata,SPECIES,Aves,49,Saxicola caprata,12312,exact
+2492558,Muscicapa ruficauda,SPECIES,Aves,7,Ficedula ruficauda,5141,gbif_synonym
+2492605,Ficedula parva,SPECIES,Aves,322,Ficedula parva,5138,exact
+2492634,Culicicapa ceylonensis,SPECIES,Aves,40,Culicicapa ceylonensis,3751,exact
+2492675,Copsychus malabaricus,SPECIES,Aves,58,Copsychus malabaricus,3375,exact
+2492680,Copsychus saularis,SPECIES,Aves,245,Copsychus saularis,3379,exact
+2492752,Prinia socialis,SPECIES,Aves,425,Prinia socialis,11070,exact
+2492754,Prinia sylvatica,SPECIES,Aves,6,Prinia sylvatica,11075,exact
+2492758,Prinia inornata,SPECIES,Aves,6,Prinia inornata,11062,exact
+2492765,Prinia flaviventris,SPECIES,Aves,1,Prinia flaviventris,11057,exact
+2492766,Prinia hodgsonii,SPECIES,Aves,203,Prinia hodgsonii,11060,exact
+2492846,Lanius cristatus,SPECIES,Aves,3,Lanius cristatus,6842,exact
+2492921,Dumetia hyperythra,SPECIES,Aves,12,Dumetia hyperythra,4434,exact
+2492926,Spelaeornis badeigularis,SPECIES,Aves,5,Spelaeornis badeigularis,12760,exact
+2492960,Sylvia curruca,SPECIES,Aves,23,Curruca curruca,3764,gbif_synonym
+2493028,Orthotomus sutorius,SPECIES,Aves,315,Orthotomus sutorius,9387,exact
+2493047,Phylloscopus,GENUS,Aves,7,,,not_species_level
+2493062,Phylloscopus griseolus,SPECIES,Aves,5,Phylloscopus griseolus,10300,exact
+2493068,Phylloscopus affinis,SPECIES,Aves,23,Phylloscopus affinis,10276,exact
+2493069,Phylloscopus magnirostris,SPECIES,Aves,14,Phylloscopus magnirostris,10314,exact
+2493071,Phylloscopus borealis,SPECIES,Aves,18,Phylloscopus borealis,10280,exact
+2493075,Phylloscopus fuscatus,SPECIES,Aves,3,Phylloscopus fuscatus,10297,exact
+2493084,Phylloscopus trochiloides,SPECIES,Aves,59,Phylloscopus trochiloides,10347,exact
+2493085,Phylloscopus maculipennis,SPECIES,Aves,1,Phylloscopus maculipennis,10312,exact
+2493091,Phylloscopus collybita,SPECIES,Aves,2,Phylloscopus collybita,10291,exact
+2493092,Phylloscopus reguloides,SPECIES,Aves,1,Phylloscopus reguloides,10333,exact
+2493095,Phylloscopus inornatus,SPECIES,Aves,2,Phylloscopus inornatus,10306,exact
+2493101,Pnoepyga albiventer,SPECIES,Aves,12,Pnoepyga albiventer,10717,exact
+2493109,Actinodura egertoni,SPECIES,Aves,2,Actinodura egertoni,124,exact
+2493145,Acrocephalus dumetorum,SPECIES,Aves,11,Acrocephalus dumetorum,81,exact
+2493185,Yuhina nigrimenta,SPECIES,Aves,6,Yuhina nigrimenta,14588,exact
+2493186,Yuhina flavicollis,SPECIES,Aves,6,Yuhina flavicollis,14585,exact
+2493239,Abroscopus albogularis,SPECIES,Aves,1,Abroscopus albogularis,2,exact
+2493248,Pellorneum ruficeps,SPECIES,Aves,269,Pellorneum ruficeps,9827,exact
+2493254,Pellorneum palustre,SPECIES,Aves,1,Pellorneum palustre,9824,exact
+2493293,Timalia pileata,SPECIES,Aves,1,Timalia pileata,13743,exact
+2493308,Turdoides earlei,SPECIES,Aves,5,Argya earlei,1132,gbif_synonym
+2493314,Turdoides malcolmi,SPECIES,Aves,31,Argya malcolmi,1137,gbif_synonym
+2493324,Turdoides affinis,SPECIES,Aves,21,Argya affinis,1127,gbif_synonym
+2493332,Pomatorhinus horsfieldii,SPECIES,Aves,109,Pomatorhinus horsfieldii,10974,exact
+2493339,Pomatorhinus erythrogenys,SPECIES,Aves,25,Erythrogenys erythrogenys,4800,gbif_synonym
+2493357,Minla strigula,SPECIES,Aves,11,Actinodura strigula,130,gbif_synonym
+2493392,Heterophasia capistrata,SPECIES,Aves,11,Heterophasia capistrata,6047,exact
+2493399,Malacocincla abbotti,SPECIES,Aves,17,Malacocincla abbotti,7577,exact
+2493447,Garrulax leucolophus,SPECIES,Aves,46,Garrulax leucolophus,5371,exact
+2493458,Garrulax rufogularis,SPECIES,Aves,3,Ianthocincla rufogularis,6402,gbif_synonym
+2493459,Garrulax delesserti,SPECIES,Aves,46,Pterorhinus delesserti,11534,gbif_synonym
+2493462,Garrulax pectoralis,SPECIES,Aves,1,Pterorhinus pectoralis,11541,gbif_synonym
+2493477,Garrulax striatus,SPECIES,Aves,5,Grammatoptila striata,5664,gbif_synonym
+2493598,Lonchura punctulata,SPECIES,Aves,100,Lonchura punctulata,7337,exact
+2493626,Lonchura malacca,SPECIES,Aves,5,Lonchura malacca,7331,exact
+2493698,Amandava amandava,SPECIES,Aves,1,Amandava amandava,443,exact
+2493969,Dicrurus paradiseus,SPECIES,Aves,346,Dicrurus paradiseus,4221,exact
+2493970,Dicrurus macrocercus,SPECIES,Aves,131,Dicrurus macrocercus,4215,exact
+2493971,Dicrurus aeneus,SPECIES,Aves,9,Dicrurus aeneus,4203,exact
+2494056,Ploceus philippinus,SPECIES,Aves,1,Ploceus philippinus,10692,exact
+2494194,Serinus pusillus,SPECIES,Aves,47,Serinus pusillus,12573,exact
+2494369,Leucosticte nemoricola,SPECIES,Aves,12,Leucosticte nemoricola,7142,exact
+2494374,Leucosticte brandti,SPECIES,Aves,15,Leucosticte brandti,7141,exact
+2494459,Carpodacus erythrinus,SPECIES,Aves,34,Carpodacus erythrinus,2265,exact
+2494469,Carpodacus grandis,SPECIES,Aves,5,Carpodacus grandis,2267,exact
+2494508,Carpodacus puniceus,SPECIES,Aves,21,Carpodacus puniceus,2269,exact
+2494517,Carpodacus rubicilla,SPECIES,Aves,39,Carpodacus rubicilla,2275,exact
+2494998,Aegithalos concinnus,SPECIES,Aves,38,Aegithalos concinnus,155,exact
+2495696,Streptopelia decaocto,SPECIES,Aves,28,Streptopelia decaocto,13059,exact
+2495757,Treron phoenicopterus,SPECIES,Aves,11,Treron phoenicopterus,13901,exact
+2495993,Ducula badia,SPECIES,Aves,215,Ducula badia,4392,exact
+2496279,Cacomantis passerinus,SPECIES,Aves,94,Cacomantis passerinus,1932,exact
+2496280,Cacomantis sonneratii,SPECIES,Aves,10,Cacomantis sonneratii,1934,exact
+2496347,Eudynamys scolopaceus,SPECIES,Aves,243,Eudynamys scolopaceus,4870,exact
+2496468,Clamator jacobinus,SPECIES,Aves,31,Clamator jacobinus,3087,exact
+2496852,Caprimulgus atripennis,SPECIES,Aves,113,Caprimulgus atripennis,2204,exact
+2496890,Caprimulgus macrurus,SPECIES,Aves,4,Caprimulgus macrurus,2219,exact
+2496944,Caprimulgus asiaticus,SPECIES,Aves,279,Caprimulgus asiaticus,2203,exact
+2497266,Athene noctua,SPECIES,Aves,2,Athene noctua,1313,exact
+2497280,Athene brama,SPECIES,Aves,9,Athene brama,1308,exact
+2497546,Strix leptogrammica,SPECIES,Aves,19,Strix leptogrammica,13087,exact
+2497840,Ninox scutulata,SPECIES,Aves,60,Ninox scutulata,8875,exact
+2498015,Tadorna ferruginea,SPECIES,Aves,10,Tadorna ferruginea,13361,exact
+2498415,Upupa epops,SPECIES,Aves,32,Upupa epops,14240,exact
+3242200,Megalaimidae,FAMILY,Aves,2,,,not_species_level
+3259753,Oecanthidae,FAMILY,Insecta,1,,,not_species_level
+4408732,Luscinia svecica,SPECIES,Aves,10,Luscinia svecica,7453,exact
+4408780,Muscicapa latirostris,SPECIES,Aves,241,Muscicapa dauurica,8333,gbif_synonym
+4408790,Turdus atrogularis,SPECIES,Aves,3,Turdus atrogularis,14075,exact
+5217279,Rhacophorus pseudomalabaricus,SPECIES,Amphibia,700,,,not_in_perch
+5217302,Rhacophorus malabaricus,SPECIES,Amphibia,3,,,not_in_perch
+5218745,Taphozous melanopogon,SPECIES,Mammalia,27,,,not_in_perch
+5227747,Lophophorus impejanus,SPECIES,Aves,3,Lophophorus impejanus,7365,exact
+5227765,Gallus sonneratii,SPECIES,Aves,250,Gallus sonneratii,5355,exact
+5227919,Francolinus francolinus,SPECIES,Aves,19,Francolinus francolinus,5207,exact
+5228199,Gallinula chloropus,SPECIES,Aves,29,Gallinula chloropus,5333,exact
+5228328,Halcyon smyrnensis,SPECIES,Aves,180,Halcyon smyrnensis,5835,exact
+5228417,Pelargopsis capensis,SPECIES,Aves,73,Pelargopsis capensis,9798,exact
+5228719,Picumnus innominatus,SPECIES,Aves,1,Picumnus innominatus,10420,exact
+5228816,Dinopium benghalense,SPECIES,Aves,21,Dinopium benghalense,4252,exact
+5228839,Dryocopus javensis,SPECIES,Aves,59,Dryocopus javensis,4364,exact
+5229036,Psittacula himalayana,SPECIES,Aves,2,Psittacula himalayana,11403,exact
+5229044,Psittacula cyanocephala,SPECIES,Aves,34,Psittacula cyanocephala,11398,exact
+5229054,Psittacula columboides,SPECIES,Aves,28,Psittacula columboides,11397,exact
+5229055,Psittacula eupatria,SPECIES,Aves,48,Psittacula eupatria,11401,exact
+5229131,Vanellus indicus,SPECIES,Aves,65,Vanellus indicus,14319,exact
+5229167,Milvus migrans,SPECIES,Aves,34,Milvus migrans,8143,exact
+5229198,Ictinaetus malayensis,SPECIES,Aves,12,Ictinaetus malaiensis,6454,manual: spelling variant
+5230300,Hypsipetes leucocephalus,SPECIES,Aves,2,Hypsipetes leucocephalus,6384,exact
+5230398,Artamus fuscus,SPECIES,Aves,18,Artamus fuscus,1194,exact
+5230726,Chloropsis aurifrons,SPECIES,Aves,7,Chloropsis aurifrons,2719,exact
+5230801,Hirundo smithii,SPECIES,Aves,82,Hirundo smithii,6117,exact
+5231190,Passer domesticus,SPECIES,Aves,29,Passer domesticus,9725,exact
+5231270,Ficedula tricolor,SPECIES,Aves,1,Ficedula tricolor,5150,exact
+5231280,Ficedula nigrorufa,SPECIES,Aves,103,Ficedula nigrorufa,5136,exact
+5231282,Ficedula strophiata,SPECIES,Aves,1,Ficedula strophiata,5146,exact
+5231283,Ficedula superciliaris,SPECIES,Aves,8,Ficedula superciliaris,5148,exact
+5231333,Acrocephalus stentoreus,SPECIES,Aves,22,Acrocephalus stentoreus,102,exact
+5231342,Rhopocichla atriceps,SPECIES,Aves,103,Dumetia atriceps,4433,gbif_synonym
+5231374,Alcippe cinerea,SPECIES,Aves,6,Schoeniparus cinereus,12365,gbif_synonym
+5231383,Alcippe poioicephala,SPECIES,Aves,82,Alcippe poioicephala,364,exact
+5231393,Chrysomma sinense,SPECIES,Aves,67,Chrysomma sinense,2842,exact
+5231394,Chrysomma altirostre,SPECIES,Aves,4,Chrysomma altirostre,2841,exact
+5231398,Leiothrix lutea,SPECIES,Aves,18,Leiothrix lutea,6933,exact
+5231438,Troglodytes troglodytes,SPECIES,Aves,23,Troglodytes troglodytes,13999,exact
+5231750,Rhipidura albicollis,SPECIES,Aves,114,Rhipidura albicollis,12063,exact
+5231752,Rhipidura aureola,SPECIES,Aves,5,Rhipidura aureola,12069,exact
+5231764,Prunella rubeculoides,SPECIES,Aves,188,Prunella rubeculoides,11198,exact
+5231771,Prunella fulvescens,SPECIES,Aves,2,Prunella fulvescens,11191,exact
+5231820,Columba rupestris,SPECIES,Aves,1,Columba rupestris,3260,exact
+5231842,Columba leuconota,SPECIES,Aves,2,Columba leuconota,3250,exact
+5231904,Cuculus micropterus,SPECIES,Aves,38,Cuculus micropterus,3745,exact
+5231910,Cuculus varius,SPECIES,Aves,158,Hierococcyx varius,6082,gbif_synonym
+5232005,Centropus sinensis,SPECIES,Aves,29,Centropus sinensis,2396,exact
+5232051,Harpactes fasciatus,SPECIES,Aves,8,Harpactes fasciatus,5872,exact
+5232083,Glaucidium radiatum,SPECIES,Aves,22,Glaucidium radiatum,5556,exact
+5232251,Otus bakkamoena,SPECIES,Aves,24,Otus bakkamoena,9423,exact
+5739315,Phoenicurus ochruros,SPECIES,Aves,14,Phoenicurus ochruros,10164,exact
+5739357,Iduna rama,SPECIES,Aves,78,Iduna rama,6477,exact
+5785794,Raorchestes signatus,SPECIES,Amphibia,43,,,not_in_perch
+5785811,Raorchestes luteolus,SPECIES,Amphibia,5569,Raorchestes luteolus,11939,exact
+5785821,Raorchestes nerostagona,SPECIES,Amphibia,1,Raorchestes nerostagona,11940,exact
+5785826,Raorchestes beddomii,SPECIES,Amphibia,1403,,,not_in_perch
+5785838,Raorchestes tuberohumerus,SPECIES,Amphibia,1879,Raorchestes tuberohumerus,11944,exact
+5785933,Pseudophilautus amboli,SPECIES,Amphibia,64,,,not_in_perch
+5785955,Pseudophilautus wynaadensis,SPECIES,Amphibia,335,Pseudophilautus wynaadensis,11315,exact
+5787518,Pteropus medius,SPECIES,Mammalia,5,,,not_in_perch
+5788816,Eremopterix griseus,SPECIES,Aves,11,Eremopterix griseus,4770,exact
+5788824,Mirafra affinis,SPECIES,Aves,3,Plocealauda affinis,10646,manual: genus split from Mirafra
+5788886,Ficedula albicilla,SPECIES,Aves,2,Ficedula albicilla,5118,exact
+5788893,Saxicoloides fulicatus,SPECIES,Aves,157,Copsychus fulicatus,3373,gbif_synonym
+5788901,Myiomela major,SPECIES,Aves,231,Sholicola major,12633,gbif_synonym
+5788902,Eumyias albicaudatus,SPECIES,Aves,62,Eumyias albicaudatus,4901,exact
+5789039,Myophonus horsfieldii,SPECIES,Aves,261,Myophonus horsfieldii,8504,exact
+5789082,Euodice malabarica,SPECIES,Aves,2,Euodice malabarica,4915,exact
+5789316,Tyto javanica,SPECIES,Aves,1,Tyto javanica,14216,exact
+5844053,Micropternus brachyurus,SPECIES,Aves,57,Micropternus brachyurus,8110,exact
+5845386,Pastor roseus,SPECIES,Aves,1,Pastor roseus,9755,exact
+5846272,Turdus simillimus,SPECIES,Aves,39,Turdus simillimus,14144,exact
+5846290,Saxicola maurus,SPECIES,Aves,3,Saxicola maurus,12320,exact
+6066037,Burhinus indicus,SPECIES,Aves,18,Burhinus indicus,1844,exact
+6086852,Aethopyga vigorsii,SPECIES,Aves,171,Aethopyga vigorsii,236,exact
+6087249,Cinnyris,GENUS,Aves,44,,,not_species_level
+6087954,Rhipidura albogularis,SPECIES,Aves,3,Rhipidura albogularis,12066,exact
+6088706,Leptocoma minima,SPECIES,Aves,311,Leptocoma minima,6995,exact
+6092114,Gracula indica,SPECIES,Aves,183,Gracula indica,5598,exact
+6100817,Acritillas indica,SPECIES,Aves,366,Acritillas indica,69,exact
+6100835,Macronus gularis,SPECIES,Aves,7,Mixornis gularis,8204,gbif_synonym
+6100845,Oenanthe fusca,SPECIES,Aves,2,Oenanthe fusca,9115,exact
+6100853,Phoenicurus coeruleocephala,SPECIES,Aves,2,Phoenicurus coeruleocephala,10156,exact
+6100870,Motacilla maderaspatensis,SPECIES,Aves,27,Motacilla maderaspatensis,8311,exact
+6100882,Geokichla citrina,SPECIES,Aves,544,Geokichla citrina,5426,exact
+6100941,Sturnia pagodarum,SPECIES,Aves,7,Sturnia pagodarum,13140,exact
+6100962,Urocissa erythroryncha,SPECIES,Aves,24,Urocissa erythroryncha,14255,exact
+6100968,Gymnoris xanthocollis,SPECIES,Aves,41,Gymnoris xanthocollis,5773,exact
+6101024,Iduna aedon,SPECIES,Aves,16,Arundinax aedon,1223,gbif_synonym
+6101031,Pericrocotus speciosus,SPECIES,Aves,2,Pericrocotus speciosus,9907,exact
+6101070,Parus cinereus,SPECIES,Aves,13,Parus cinereus,9718,exact
+6101123,Trochalopteron cachinnans,SPECIES,Aves,2,Montecincla cachinnans,8272,gbif_synonym
+6101135,Trochalopteron variegatum,SPECIES,Aves,43,Trochalopteron variegatum,13979,exact
+6101138,Trochalopteron lineatum,SPECIES,Aves,1121,Trochalopteron lineatum,13972,exact
+6101223,Spilopelia senegalensis,SPECIES,Aves,79,Spilopelia senegalensis,12817,exact
+6101224,Spilopelia chinensis,SPECIES,Aves,214,Spilopelia chinensis,12816,exact
+6101234,Treron affinis,SPECIES,Aves,3,Treron affinis,13883,exact
+6164164,Canis aureus indicus,SUBSPECIES,Mammalia,5,Canis aureus,2157,exact
+6164182,Canis lupus chanco,SUBSPECIES,Mammalia,15,Canis lupus,2161,exact
+6164210,Canis lupus familiaris,SUBSPECIES,Mammalia,33,Canis lupus,2161,exact
+6170261,Surniculus lugubris dicruroides,SUBSPECIES,Aves,188,Surniculus lugubris,13169,exact
+7262073,Loris lydekkerianus,SPECIES,Mammalia,58,,,not_in_perch
+7340196,Otus lettia,SPECIES,Aves,9,Otus lettia,9443,exact
+7340293,Stachyridopsis chrysaea,SPECIES,Aves,2,Cyanoderma chrysaeum,3822,gbif_synonym
+7340537,Turdoides striata,SPECIES,Aves,104,Argya striata,1141,gbif_synonym
+7340540,Cinnyris lotenius,SPECIES,Aves,17,Cinnyris lotenius,2969,exact
+7340590,Turdoides caudata,SPECIES,Aves,47,Argya caudata,1130,gbif_synonym
+7340608,Cinnyris asiaticus,SPECIES,Aves,97,Cinnyris asiaticus,2946,exact
+7340855,Leptocoma zeylonica,SPECIES,Aves,80,Leptocoma zeylonica,6997,exact
+7340976,Phoenicurus erythrogastrus,SPECIES,Aves,25,Phoenicurus erythrogastrus,10157,exact
+7340992,Phoenicurus fuliginosus,SPECIES,Aves,3,Phoenicurus fuliginosus,10160,exact
+7341196,Myophonus caeruleus,SPECIES,Aves,10,Myophonus caeruleus,8501,exact
+7341390,Phylloscopus xanthoschistos,SPECIES,Aves,4,Phylloscopus xanthoschistos,10354,exact
+7341431,Pteruthius aeralatus,SPECIES,Aves,23,Pteruthius aeralatus,11551,exact
+7341522,Phylloscopus humei,SPECIES,Aves,194,Phylloscopus humei,10303,exact
+7341578,Phylloscopus sindianus,SPECIES,Aves,77,Phylloscopus sindianus,10340,exact
+7341597,Gracupica contra,SPECIES,Aves,44,Gracupica contra,5601,exact
+7341908,Fulvetta manipurensis,SPECIES,Aves,4,Fulvetta manipurensis,5258,exact
+7342071,Hypsipetes ganeesa,SPECIES,Aves,137,Hypsipetes ganeesa,6382,exact
+7342269,Prinia crinigera,SPECIES,Aves,3,Prinia crinigera,11053,exact
+7387276,Chrysocolaptes guttacristatus,SPECIES,Aves,2,Chrysocolaptes guttacristatus,2828,exact
+7471253,? corvus,UNRANKED,Insecta,2,,,not_species_level
+7528533,Psilopogon asiaticus,SPECIES,Aves,22,Psilopogon asiaticus,11345,exact
+7668711,Linaria flavirostris,SPECIES,Aves,29,Linaria flavirostris,7195,exact
+7691806,Psilopogon haemacephalus,SPECIES,Aves,78,Psilopogon haemacephalus,11358,exact
+7760921,Psilopogon zeylanicus,SPECIES,Aves,5,Psilopogon zeylanicus,11375,exact
+7796884,Psilopogon viridis,SPECIES,Aves,675,Psilopogon viridis,11374,exact
+7953141,Cettia castaneocoronata,SPECIES,Aves,41,Cettia castaneocoronata,2493,exact
+7982358,Psilopogon virens,SPECIES,Aves,63,Psilopogon virens,11373,exact
+8157718,Psilopogon malabaricus,SPECIES,Aves,156,Psilopogon malabaricus,11364,exact
+8502057,Raorchestes blandus,SPECIES,Amphibia,1215,,,not_in_perch
+8929700,Nucifraga hemispila,SPECIES,Aves,1,Nucifraga hemispila,8940,exact
+9008532,Corvus macrorhynchus,SPECIES,Aves,2,Corvus macrorhynchos,3455,manual: spelling variant
+9273219,Lanius schach,SPECIES,Aves,143,Lanius schach,6857,exact
+9326020,Gallus gallus,SPECIES,Aves,9,Gallus gallus,5353,exact
+9415596,Eremophila alpestris,SPECIES,Aves,6,Eremophila alpestris,4767,exact
+9451184,Pavo cristatus,SPECIES,Aves,37,Pavo cristatus,9791,exact
+9457155,Gallus gallus domesticus,FORM,Aves,16,Gallus gallus,5353,exact
+9509689,Caprimulgus indicus,SPECIES,Aves,45,Caprimulgus indicus,2215,exact
+9515886,Hirundo rustica,SPECIES,Aves,22,Hirundo rustica,6116,exact
+9521320,Tesia cyaniventer,SPECIES,Aves,5,Tesia cyaniventer,13539,exact
+9523325,Oriolus kundoo,SPECIES,Aves,58,Oriolus kundoo,9313,exact
+9537238,Hemidactylus frenatus,SPECIES,Reptilia,1,Hemidactylus frenatus,5954,exact
+9548093,Cuculus saturatus,SPECIES,Aves,9,Cuculus saturatus,3749,exact
+9573362,Picus chlorolophus,SPECIES,Aves,17,Picus chlorolophus,10438,exact
+9582141,Horornis fortipes,SPECIES,Aves,17,Horornis fortipes,6145,exact
+9584952,Phylloscopus nitidus,SPECIES,Aves,71,Phylloscopus nitidus,10321,exact
+9610931,Sitta frontalis,SPECIES,Aves,40,Sitta frontalis,12687,exact
+9687165,Motacilla alba,SPECIES,Aves,20,Motacilla alba,8302,exact
+9717283,Cecropis daurica,SPECIES,Aves,10,Cecropis daurica,2351,exact
+9750846,Oriolus chinensis,SPECIES,Aves,41,Oriolus chinensis,9305,exact
+9773911,Passer cinnamomeus,SPECIES,Aves,87,Passer cinnamomeus,9723,exact
+9797180,Ardea cinerea,SPECIES,Aves,5,Ardea cinerea,1096,exact
+10555860,Pseudophilautus kani,SPECIES,Amphibia,33,Pseudophilautus kani,11313,exact
+10684037,Nyctibatrachus shiradi,SPECIES,Amphibia,1,,,not_in_perch
+10753565,Raorchestes jayarami,SPECIES,Amphibia,1195,Raorchestes jayarami,11937,exact
+10767888,Raorchestes hassanensis,SPECIES,Amphibia,2526,,,not_in_perch
+10809299,Raorchestes chlorosomma,SPECIES,Amphibia,962,,,not_in_perch
+10821636,Nyctibatrachus poocha,SPECIES,Amphibia,47,Nyctibatrachus poocha,8954,exact
+10823562,Carduelis caniceps,SPECIES,Aves,21,Carduelis carduelis,2251,manual: LUMP: caniceps treated as a subspecies of C. carduelis
+10857609,Bufotes latastii,SPECIES,Amphibia,19,,,not_in_perch
+10892263,Indosylvirana indica,SPECIES,Amphibia,5,,,not_in_perch
+11273070,Ortygornis pondicerianus,SPECIES,Aves,13,Ortygornis pondicerianus,9389,exact
+12232620,Ketupa nipalensis,SPECIES,Aves,3,Ketupa nipalensis,6669,exact

@@ -1,0 +1,151 @@
+{
+  "A_l2": 0.1,
+  "F_l2": 0.1,
+  "F_tune": [
+    {
+      "l2": 3.0,
+      "val_cmAP": 0.03413012764539626,
+      "iters": 498,
+      "converged": true,
+      "minutes": 6.0
+    },
+    {
+      "l2": 1.0,
+      "val_cmAP": 0.04141977599909473,
+      "iters": 212,
+      "converged": true,
+      "minutes": 2.7
+    },
+    {
+      "l2": 0.3,
+      "val_cmAP": 0.05153637674053461,
+      "iters": 317,
+      "converged": true,
+      "minutes": 4.2
+    },
+    {
+      "l2": 0.1,
+      "val_cmAP": 0.055932175586268104,
+      "iters": 395,
+      "converged": true,
+      "minutes": 4.9
+    }
+  ],
+  "A+F_l2": 0.3,
+  "A+F_tune": [
+    {
+      "l2": 3.0,
+      "val_cmAP": 0.4275652699140312,
+      "iters": 326,
+      "converged": true,
+      "minutes": 6.4
+    },
+    {
+      "l2": 1.0,
+      "val_cmAP": 0.4349769974071335,
+      "iters": 114,
+      "converged": true,
+      "minutes": 2.3
+    },
+    {
+      "l2": 0.3,
+      "val_cmAP": 0.4377466157130607,
+      "iters": 233,
+      "converged": true,
+      "minutes": 4.6
+    },
+    {
+      "l2": 0.1,
+      "val_cmAP": 0.4369258966841125,
+      "iters": 239,
+      "converged": true,
+      "minutes": 4.6
+    }
+  ],
+  "val": {
+    "A": {
+      "cmAP": 0.4555375779826529,
+      "cmAP_Aves": 0.4689662949454452,
+      "cmAP_Amphibia": 0.385629909229101,
+      "cmAP_Mammalia": 0.6314239625473085,
+      "cmAP_other": NaN
+    },
+    "A+F": {
+      "cmAP": 0.4377466157130607,
+      "cmAP_Aves": 0.4473002313749148,
+      "cmAP_Amphibia": 0.3771777280075034,
+      "cmAP_Mammalia": 0.6206609871021748,
+      "cmAP_other": NaN
+    },
+    "F": {
+      "cmAP": 0.055932175586268104,
+      "cmAP_Aves": 0.05176450831105977,
+      "cmAP_Amphibia": 0.0735290083184737,
+      "cmAP_Mammalia": 0.02320818771756006,
+      "cmAP_other": NaN
+    }
+  },
+  "test": {
+    "A": {
+      "cmAP": 0.3874656747232464,
+      "cmAP_Aves": 0.39853352447803264,
+      "cmAP_Amphibia": 0.49120381360729254,
+      "cmAP_Mammalia": 0.23151168536710037,
+      "cmAP_other": 0.000362844702467344
+    },
+    "A+F": {
+      "cmAP": 0.3819913546735403,
+      "cmAP_Aves": 0.39459352825681,
+      "cmAP_Amphibia": 0.4857455449968175,
+      "cmAP_Mammalia": 0.21033440810865192,
+      "cmAP_other": 0.000362844702467344
+    },
+    "F": {
+      "cmAP": 0.07294692766993009,
+      "cmAP_Aves": 0.05982107322777802,
+      "cmAP_Amphibia": 0.2673704365464339,
+      "cmAP_Mammalia": 0.016400873798255507,
+      "cmAP_other": 0.000362844702467344
+    },
+    "A+F_minus_A": {
+      "diff": -0.005474320049706105,
+      "ci95": [
+        -0.029564527734293265,
+        0.012707103920646688
+      ],
+      "P>0": 0.21
+    }
+  },
+  "test_region": {
+    "A": {
+      "cmAP": 0.289166381944562,
+      "cmAP_Aves": 0.289166381944562,
+      "cmAP_Amphibia": NaN,
+      "cmAP_Mammalia": NaN,
+      "cmAP_other": NaN
+    },
+    "A+F": {
+      "cmAP": 0.2969438402409208,
+      "cmAP_Aves": 0.2969438402409208,
+      "cmAP_Amphibia": NaN,
+      "cmAP_Mammalia": NaN,
+      "cmAP_other": NaN
+    },
+    "F": {
+      "cmAP": 0.05713089838808717,
+      "cmAP_Aves": 0.05713089838808717,
+      "cmAP_Amphibia": NaN,
+      "cmAP_Mammalia": NaN,
+      "cmAP_other": NaN
+    },
+    "A+F_minus_A": {
+      "diff": 0.007777458296358786,
+      "ci95": [
+        -0.008915219871568783,
+        0.02696234872382692
+      ],
+      "P>0": 0.816
+    }
+  },
+  "PASS": false
+}

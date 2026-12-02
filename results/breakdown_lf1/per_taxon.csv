@@ -1,0 +1,6 @@
+split,level,group,taxon,n_species,n_test_windows,macroAP_system,ci_lo,ci_hi,macroAP_Perch,macroAP_headA,n_species_no_signal,tp,fp,fn,precision,recall,F1
+test,taxon,Amphibia,Amphibia,7,379,0.4967,0.4243,0.7484,0.3457,0.4912,0,288,182,91,0.6128,0.7599,0.6784
+test,taxon,Aves,Aves,68,1503,0.626,0.5812,0.7151,0.6101,0.4438,0,697,83,806,0.8936,0.4637,0.6106
+test,taxon,Mammalia,Mammalia,7,211,0.3148,0.1731,0.4062,0.4144,0.4017,2,158,12,24,0.9294,0.8681,0.8977
+test,taxon,other,Reptilia,1,1,0.125,0.0769,0.5,0.125,,0,0,0,1,0.0,0.0,0.0
+test_region,taxon,Aves,Aves,47,486,0.4218,0.399,0.537,0.4177,0.3467,0,176,115,310,0.6048,0.3621,0.453

@@ -1,0 +1,9 @@
+split,overlap_type,windows,precision,recall,F1
+test,none,1287,0.875,0.523,0.655
+test,same_class_only,41,0.865,0.78,0.821
+test,time_only,83,0.881,0.287,0.433
+test,time_freq,285,0.932,0.538,0.682
+test_region,none,348,0.906,0.41,0.565
+test_region,same_class_only,32,0.75,0.182,0.293
+test_region,time_only,16,1.0,0.147,0.256
+test_region,time_freq,9,0.857,0.316,0.462

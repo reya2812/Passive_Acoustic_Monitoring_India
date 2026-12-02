@@ -1,0 +1,19 @@
+Fusion_A: lam=1.0 cv nll [0.00342, 0.00347, 0.00358, 0.00374]
+A: lam=100.0 cv nll [0.00376, 0.00372, 0.00368, 0.00372]
+Perch_logits: lam=1.0 cv nll [0.00303, 0.00332, 0.00392, 0.00424]
+Fusion_A {'test': {'nll': 0.007, 'brier': 0.0014, 'ece': 0.0011, 'ece_p_ge_0_1': 0.1616, 'mean_p_pos': 0.3076, 'mean_p_neg': 0.0005, 'micro_AP': 0.517, 'precision_at_recall_0.5': 0.594, 'precision_at_recall_0.6': 0.3951}}
+A {'test': {'nll': 0.0083, 'brier': 0.0015, 'ece': 0.001, 'ece_p_ge_0_1': 0.1543, 'mean_p_pos': 0.2987, 'mean_p_neg': 0.0007, 'micro_AP': 0.4334, 'precision_at_recall_0.5': 0.5445, 'precision_at_recall_0.6': 0.3487}}
+Perch_logits {'test': {'nll': 0.0087, 'brier': 0.0016, 'ece': 0.0013, 'ece_p_ge_0_1': 0.1802, 'mean_p_pos': 0.2015, 'mean_p_neg': 0.0004, 'micro_AP': 0.4114, 'precision_at_recall_0.5': 0.2477, 'precision_at_recall_0.6': 0.1213}}
+test {'top1_cal_minus_raw': [-0.11632393836574785, 0.05563725490196076, 0.26], 'sampleMAP_cal_minus_raw': [-0.08388714923821598, 0.03283375517946351, 0.236], 'microAP_cal_minus_raw': [-0.14234487780382854, 0.12995669356423342, 0.532]}
+test_region {'top1_cal_minus_raw': [-0.21579964920672887, -0.05996086764427431, 0.0], 'sampleMAP_cal_minus_raw': [-0.1768622765796695, -0.06779608099233322, 0.0], 'microAP_cal_minus_raw': [-0.13899775701220826, -0.022361743689005266, 0.004]}
+Fusion_A raw (doc 10)                    test: cmAP 0.581 top1 0.670 sMAP 0.728 P 0.073 R 0.596 F1 0.130 empty 1.00 | test_region: cmAP 0.423 top1 0.653 sMAP 0.707 P 0.053 R 0.516 F1 0.096 empty 1.00
+Fusion_A cal, per-species                test: cmAP 0.581 top1 0.640 sMAP 0.707 P 0.441 R 0.412 F1 0.426 empty 0.27 | test_region: cmAP 0.423 top1 0.517 sMAP 0.589 P 0.310 R 0.344 F1 0.326 empty 0.43
+Fusion_A cal, global p>=0.35             test: cmAP 0.581 top1 0.640 sMAP 0.707 P 0.748 R 0.362 F1 0.488 empty 0.14 | test_region: cmAP 0.423 top1 0.517 sMAP 0.589 P 0.586 R 0.302 F1 0.399 empty 0.21
+Fusion_A cal, p>=0.5                     test: cmAP 0.581 top1 0.640 sMAP 0.707 P 0.766 R 0.281 F1 0.411 empty 0.11 | test_region: cmAP 0.423 top1 0.517 sMAP 0.589 P 0.626 R 0.261 F1 0.369 empty 0.17
+A cal, per-species                       test: cmAP 0.408 top1 0.660 sMAP 0.675 P 0.275 R 0.419 F1 0.332 empty 0.52 | test_region: cmAP 0.304 top1 0.448 sMAP 0.509 P 0.120 R 0.350 F1 0.179 empty 0.98
+A cal, global p>=0.35                    test: cmAP 0.408 top1 0.660 sMAP 0.675 P 0.690 R 0.342 F1 0.457 empty 0.16 | test_region: cmAP 0.304 top1 0.448 sMAP 0.509 P 0.482 R 0.278 F1 0.352 empty 0.27
+A cal, p>=0.5                            test: cmAP 0.408 top1 0.660 sMAP 0.675 P 0.710 R 0.279 F1 0.400 empty 0.14 | test_region: cmAP 0.304 top1 0.448 sMAP 0.509 P 0.511 R 0.243 F1 0.329 empty 0.23
+Perch_logits cal, per-species            test: cmAP 0.581 top1 0.347 sMAP 0.527 P 0.580 R 0.391 F1 0.467 empty 0.24 | test_region: cmAP 0.418 top1 0.476 sMAP 0.552 P 0.288 R 0.323 F1 0.304 empty 0.49
+Perch_logits cal, global p>=0.2          test: cmAP 0.581 top1 0.347 sMAP 0.527 P 0.782 R 0.270 F1 0.402 empty 0.05 | test_region: cmAP 0.418 top1 0.476 sMAP 0.552 P 0.476 R 0.305 F1 0.371 empty 0.29
+Perch_logits cal, p>=0.5                 test: cmAP 0.581 top1 0.347 sMAP 0.527 P 0.941 R 0.185 F1 0.310 empty 0.00 | test_region: cmAP 0.418 top1 0.476 sMAP 0.552 P 0.649 R 0.198 F1 0.303 empty 0.11
+DONE

@@ -1,0 +1,48 @@
+{
+  "val_multi_windows": 227,
+  "overall": {
+    "missed": 405,
+    "profiled": 0.8592592592592593,
+    "reach_top5": 0.4419753086419753
+  },
+  "by_taxon": {
+    "Amphibia": {
+      "missed": 74,
+      "profiled": 0.22972972972972974,
+      "reach_top5": 0.13513513513513514
+    },
+    "Aves": {
+      "missed": 322,
+      "profiled": 1.0,
+      "reach_top5": 0.5062111801242236
+    },
+    "Mammalia": {
+      "missed": 9,
+      "profiled": 1.0,
+      "reach_top5": 0.6666666666666666
+    }
+  },
+  "by_overlap_type": {
+    "none": {
+      "missed": 116,
+      "profiled": 0.6206896551724138,
+      "reach_top5": 0.28448275862068967
+    },
+    "same_class_only": {
+      "missed": 2,
+      "profiled": 1.0,
+      "reach_top5": 0.0
+    },
+    "time_freq": {
+      "missed": 144,
+      "profiled": 0.9236111111111112,
+      "reach_top5": 0.4305555555555556
+    },
+    "time_only": {
+      "missed": 143,
+      "profiled": 0.986013986013986,
+      "reach_top5": 0.5874125874125874
+    }
+  },
+  "PASS": true
+}

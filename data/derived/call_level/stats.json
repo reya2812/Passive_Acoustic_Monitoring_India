@@ -1,0 +1,119 @@
+{
+  "n_boxes_in": 36381,
+  "n_outer_bouts_removed": 236,
+  "n_call_level": 36145,
+  "counts": {
+    "Actinopterygii": {
+      "test": 0,
+      "test_region": 0,
+      "train": 11,
+      "val": 0
+    },
+    "Amphibia": {
+      "test": 3450,
+      "test_region": 0,
+      "train": 10190,
+      "val": 2403
+    },
+    "Aves": {
+      "test": 1505,
+      "test_region": 628,
+      "train": 14999,
+      "val": 1718
+    },
+    "Insecta": {
+      "test": 78,
+      "test_region": 2,
+      "train": 207,
+      "val": 157
+    },
+    "Mammalia": {
+      "test": 98,
+      "test_region": 0,
+      "train": 611,
+      "val": 73
+    },
+    "Reptilia": {
+      "test": 1,
+      "test_region": 0,
+      "train": 0,
+      "val": 0
+    }
+  },
+  "share_with_freq_bounds": {
+    "Actinopterygii": {
+      "test": NaN,
+      "test_region": NaN,
+      "train": 1.0,
+      "val": NaN
+    },
+    "Amphibia": {
+      "test": 0.021,
+      "test_region": NaN,
+      "train": 0.405,
+      "val": 0.756
+    },
+    "Aves": {
+      "test": 1.0,
+      "test_region": 1.0,
+      "train": 1.0,
+      "val": 1.0
+    },
+    "Insecta": {
+      "test": 1.0,
+      "test_region": 1.0,
+      "train": 1.0,
+      "val": 1.0
+    },
+    "Mammalia": {
+      "test": 1.0,
+      "test_region": NaN,
+      "train": 1.0,
+      "val": 1.0
+    },
+    "Reptilia": {
+      "test": 1.0,
+      "test_region": NaN,
+      "train": NaN,
+      "val": NaN
+    }
+  },
+  "median_duration_s": {
+    "Actinopterygii": {
+      "test": NaN,
+      "test_region": NaN,
+      "train": 1.176,
+      "val": NaN
+    },
+    "Amphibia": {
+      "test": 0.035,
+      "test_region": NaN,
+      "train": 0.04,
+      "val": 0.351
+    },
+    "Aves": {
+      "test": 1.437,
+      "test_region": 0.753,
+      "train": 0.864,
+      "val": 0.933
+    },
+    "Insecta": {
+      "test": 0.966,
+      "test_region": 18.71,
+      "train": 3.121,
+      "val": 2.338
+    },
+    "Mammalia": {
+      "test": 0.524,
+      "test_region": NaN,
+      "train": 0.354,
+      "val": 2.358
+    },
+    "Reptilia": {
+      "test": 1.306,
+      "test_region": NaN,
+      "train": NaN,
+      "val": NaN
+    }
+  }
+}

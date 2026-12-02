@@ -1,0 +1,27 @@
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-b589e799-d794-759a-9542-88b0a6dae084)
+  MIG 2g.48gb     Device  0: (UUID: MIG-0084c186-647a-5007-8307-d4bd864cb6e6)
+eval_v2a: conf 0.075, 39501 boxes in 14972 windows (train_fit)
+eval_v2b: conf 0.05, 17110 boxes in 7588 windows (val_all, test, test_region)
+wrote 56611 boxes
+scores done Friday 27 November 2026 06:01:51 AM IST
+V5: windows with boxes  train-subset 0.794  val 0.674  test 0.621  region 0.732
+V5 lam 0.01: val cmAP 0.5456
+V5 lam 0.1: val cmAP 0.5478
+V5 lam 1.0: val cmAP 0.5434
+V5 lam 10.0: val cmAP 0.5410
+NONE lam 0.01: val cmAP 0.5323
+NONE lam 0.1: val cmAP 0.5330
+NONE lam 1.0: val cmAP 0.5312
+NONE lam 10.0: val cmAP 0.5286
+val cmAP LF-1 0.5243; NONE best lam 0.1 (0.5330); PICK V5 lam 0.1 (0.5478)
+V5    lam 0.1: test cmAP 0.5828 (vs LF-1 -0.0001 [-0.012, 0.011]) | vs NONE: test -0.0051 [-0.017, 0.007], region -0.0107 [-0.038, 0.011], CSR +0.003 [-0.011, 0.022]
+NONE  lam 0.1: test cmAP 0.5879 (vs LF-1 +0.0050 [-0.003, 0.012])
+DECISION (V5): STOP
+DONE
+test_all                     n= 2756 spp= 83  LF1 0.583  V5 0.583  diff -0.000 [-0.012, 0.012]  Aves -0.001(68)  Amph -0.003(7)  Mamm +0.010(7)
+test_with_boxes              n= 1712 spp= 80  LF1 0.627  V5 0.620  diff -0.008 [-0.022, 0.013]  Aves -0.010(67)  Amph -0.004(6)  Mamm +0.015(6)
+test_without_boxes           n= 1044 spp= 49  LF1 0.466  V5 0.468  diff +0.003 [-0.015, 0.014]  Aves +0.004(39)  Amph -0.005(6)  Mamm +0.000(4)
+test_region_all              n=  773 spp= 47  LF1 0.422  V5 0.415  diff -0.006 [-0.031, 0.014]  Aves -0.006(47)
+test_region_with_boxes       n=  566 spp= 46  LF1 0.440  V5 0.436  diff -0.003 [-0.028, 0.022]  Aves -0.003(46)
+test_region_without_boxes    n=  207 spp= 22  LF1 0.469  V5 0.470  diff +0.001 [-0.009, 0.008]  Aves +0.001(22)
+ALLDONE Friday 27 November 2026 06:09:58 AM IST

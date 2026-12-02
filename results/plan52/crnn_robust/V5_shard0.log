@@ -1,0 +1,6 @@
+providers: ['CPUExecutionProvider']
+sanity: cached Perch logits reproduced
+[V5 0/16] 300/1181 windows, 1.1 min, eta 3 min
+[V5 0/16] 600/1181 windows, 2.2 min, eta 2 min
+[V5 0/16] 900/1181 windows, 3.5 min, eta 1 min
+[V5 0/16] DONE 1181 windows

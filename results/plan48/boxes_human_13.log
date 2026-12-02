@@ -1,0 +1,6 @@
+providers: ['CPUExecutionProvider']
+[V5 13/16] 300/1222 windows, 0.5 min, eta 2 min
+[V5 13/16] 600/1222 windows, 1.0 min, eta 1 min
+[V5 13/16] 900/1222 windows, 3.1 min, eta 1 min
+[V5 13/16] 1200/1222 windows, 3.3 min, eta 0 min
+[V5 13/16] DONE 1222 windows

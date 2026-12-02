@@ -1,0 +1,1087 @@
+model,split,species,n_pos,ap,auc,tp,fp,fn,taxon,seen,f1
+Stack_A,val,Raorchestes luteolus,14,0.0184,0.9407,5,186,9,Amphibia,True,0.0488
+Stack_A,val,Raorchestes hassanensis,31,0.9035,0.9995,24,3,7,Amphibia,True,0.8276
+Stack_A,val,Raorchestes tuberohumerus,70,0.8999,0.9942,63,8,7,Amphibia,True,0.8936
+Stack_A,val,Raorchestes beddomii,234,0.5551,0.9789,177,185,57,Amphibia,True,0.594
+Stack_A,val,"Raorchestes blandus Vijayakumar, Dinesh, Prabhu & Shanker, 2014",313,0.8125,0.9827,253,105,60,Amphibia,True,0.7541
+Stack_A,val,Raorchestes jayarami,260,0.7606,0.9754,197,96,63,Amphibia,True,0.7125
+Stack_A,val,Trochalopteron lineatum,725,0.8017,0.9882,702,158,23,Aves,True,0.8858
+Stack_A,val,Raorchestes chlorosomma,294,0.6596,0.9738,214,123,80,Amphibia,True,0.6783
+Stack_A,val,"Rhacophorus pseudomalabaricus Vasudevan & Dutta, 2000",235,0.7972,0.9936,202,73,33,Amphibia,True,0.7922
+Stack_A,val,Psilopogon viridis,110,0.8644,0.9971,83,13,27,Aves,True,0.8058
+Stack_A,val,Geokichla citrina,0,,,0,59,0,Aves,True,0.0
+Stack_A,val,Pitta brachyura,4,0.0228,0.941,1,14,3,Aves,True,0.1053
+Stack_A,val,"Prinia socialis Sykes, 1832",95,0.2617,0.8887,28,34,67,Aves,True,0.3567
+Stack_A,val,"Corvus splendens Vieillot, 1817",0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Acritillas indica,0,,,0,11,0,Aves,True,0.0
+Stack_A,val,Dicrurus paradiseus,0,,,0,25,0,Aves,True,0.0
+Stack_A,val,Pseudophilautus wynaadensis,121,0.6544,0.9595,67,1,54,Amphibia,True,0.709
+Stack_A,val,Ficedula parva,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Orthotomus sutorius,66,0.2368,0.8312,18,10,48,Aves,True,0.383
+Stack_A,val,Aegithina tiphia,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Leptocoma minima,0,,,0,3,0,Aves,True,0.0
+Stack_A,val,"Caprimulgus asiaticus Latham, 1790",2,0.0236,0.9841,1,25,1,Aves,True,0.0714
+Stack_A,val,"Pellorneum ruficeps Swainson, 1832",48,0.8745,0.9838,38,2,10,Aves,True,0.8636
+Stack_A,val,"Myophonus horsfieldii Vigors, 1831",22,0.3305,0.9964,17,33,5,Aves,True,0.4722
+Stack_A,val,"Gallus sonneratii Temminck, 1813",9,0.479,0.9768,5,5,4,Aves,True,0.5263
+Stack_A,val,Copsychus saularis,11,0.2052,0.9033,2,0,9,Aves,True,0.3077
+Stack_A,val,Eudynamys scolopaceus,1,0.0175,0.9929,1,56,0,Aves,True,0.0345
+Stack_A,val,"Muscicapa latirostris Raffles, 1822",0,,,0,0,0,Aves,True,
+Stack_A,val,Pycnonotus jocosus,40,0.705,0.9864,24,6,16,Aves,True,0.6857
+Stack_A,val,Myiomela major,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Ducula badia,0,,,0,19,0,Aves,True,0.0
+Stack_A,val,Spilopelia chinensis,53,0.3627,0.9859,42,87,11,Aves,True,0.4615
+Stack_A,val,"Prinia hodgsonii Blyth, 1844",5,0.0577,0.9639,1,7,4,Aves,True,0.1538
+Stack_A,val,Phylloscopus humei,15,0.9428,0.9997,14,1,1,Aves,True,0.9333
+Stack_A,val,"Cyornis tickelliae Blyth, 1843",29,0.5738,0.9792,16,6,13,Aves,True,0.6275
+Stack_A,val,Accipiter badius,2,1.0,1.0,2,0,0,Aves,True,1.0
+Stack_A,val,Prunella rubeculoides,0,,,0,0,0,Aves,True,
+Stack_A,val,Surniculus lugubris dicruroides,0,,,0,3,0,Aves,True,0.0
+Stack_A,val,Spilornis cheela,0,,,0,7,0,Aves,True,0.0
+Stack_A,val,Gracula indica,0,,,0,5,0,Aves,True,0.0
+Stack_A,val,Dendrocitta vagabunda,5,0.2015,0.7985,2,2,3,Aves,True,0.4444
+Stack_A,val,"Dicaeum concolor Jerdon, 1840",0,,,0,28,0,Aves,True,0.0
+Stack_A,val,Halcyon smyrnensis,0,,,0,3,0,Aves,True,0.0
+Stack_A,val,Tephrodornis pondicerianus,0,,,0,14,0,Aves,True,0.0
+Stack_A,val,Aethopyga vigorsii,0,,,0,0,0,Aves,True,
+Stack_A,val,Zosterops palpebrosus,22,0.7001,0.9974,15,7,7,Aves,True,0.6818
+Stack_A,val,"Cuculus varius Vahl, 1797",2,0.0213,0.9885,1,33,1,Aves,True,0.0556
+Stack_A,val,Saxicoloides fulicatus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Psilopogon malabaricus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,"Corvus macrorhynchos Wagler, 1827",0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Macaca mulatta,0,,,0,0,0,Mammalia,True,
+Stack_A,val,Rallina eurizonoides,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Irena puella,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,"Lanius schach Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,val,"Hypsipetes ganeesa Sykes, 1832",0,,,0,12,0,Aves,True,0.0
+Stack_A,val,"Dicrurus macrocercus Vieillot, 1817",0,,,0,0,0,Aves,True,
+Stack_A,val,Pycnonotus cafer,1,0.3333,0.9997,1,2,0,Aves,True,0.5
+Stack_A,val,Rhipidura albicollis,0,,,0,0,0,Aves,True,
+Stack_A,val,"Caprimulgus atripennis Jerdon, 1845",75,0.9195,0.9991,73,12,2,Aves,True,0.9125
+Stack_A,val,"Pomatorhinus horsfieldii Sykes, 1832",14,0.4375,0.9933,4,1,10,Aves,True,0.4211
+Stack_A,val,Turdoides striata,0,,,0,0,0,Aves,True,
+Stack_A,val,Ficedula nigrorufa,0,,,0,0,0,Aves,True,
+Stack_A,val,Rhopocichla atriceps,0,,,0,0,0,Aves,True,
+Stack_A,val,"Turdus unicolor Tickell, 1833",0,,,0,0,0,Aves,True,
+Stack_A,val,Lonchura punctulata,0,,,0,0,0,Aves,True,
+Stack_A,val,Cinnyris asiaticus,1,0.125,0.9991,1,7,0,Aves,True,0.2222
+Stack_A,val,Cacomantis passerinus,2,0.0318,0.9932,1,24,1,Aves,True,0.0741
+Stack_A,val,Tachybaptus ruficollis,0,,,0,0,0,Aves,True,
+Stack_A,val,Passer cinnamomeus,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Clinotarsus curtipes,0,,,0,1,0,Amphibia,True,0.0
+Stack_A,val,Alcippe poioicephala,15,0.7008,0.9684,10,3,5,Aves,True,0.7143
+Stack_A,val,"Hirundo smithii Leach & K.D.Koenig, 1818",0,,,0,0,0,Aves,True,
+Stack_A,val,Leptocoma zeylonica,0,,,0,6,0,Aves,True,0.0
+Stack_A,val,Acridotheres tristis,0,,,0,32,0,Aves,True,0.0
+Stack_A,val,Spilopelia senegalensis,0,,,0,0,0,Aves,True,
+Stack_A,val,Nyctibatrachus kempholeyensis,74,0.2596,0.9128,32,59,42,Amphibia,False,0.3879
+Stack_A,val,Iduna rama,0,,,0,0,0,Aves,True,
+Stack_A,val,Psilopogon haemacephalus,57,0.9801,0.9998,55,5,2,Aves,True,0.9402
+Stack_A,val,"Phylloscopus sindianus W.E.Brooks, 1880",0,,,0,4,0,Aves,True,0.0
+Stack_A,val,Amaurornis phoenicurus,0,,,0,0,0,Aves,True,
+Stack_A,val,Pelargopsis capensis,0,,,0,0,0,Aves,True,
+Stack_A,val,Oriolus xanthornus,0,,,0,7074,0,Aves,False,0.0
+Stack_A,val,"Phylloscopus nitidus Blyth, 1843",32,0.9278,0.9985,29,2,3,Aves,True,0.9206
+Stack_A,val,Chrysomma sinense,0,,,0,140,0,Aves,True,0.0
+Stack_A,val,Vanellus indicus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Funambulus palmarum,198,0.9111,0.9951,169,30,29,Mammalia,True,0.8514
+Stack_A,val,Pseudophilautus amboli,0,,,0,140,0,Amphibia,True,0.0
+Stack_A,val,Psilopogon virens,0,,,0,12,0,Aves,True,0.0
+Stack_A,val,Eumyias albicaudatus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,"Alauda gulgula Franklin, 1831",0,,,0,0,0,Aves,True,
+Stack_A,val,Pericrocotus cinnamomeus,2,0.4167,0.9997,2,2,0,Aves,True,0.6667
+Stack_A,val,Ninox scutulata,0,,,0,0,0,Aves,True,
+Stack_A,val,Phylloscopus trochiloides,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Dryocopus javensis,0,,,0,0,0,Aves,True,
+Stack_A,val,Copsychus malabaricus,58,0.7429,0.9857,41,16,17,Aves,True,0.713
+Stack_A,val,Anthus trivialis,0,,,0,0,0,Aves,True,
+Stack_A,val,"Loris lydekkerianus Cabrera, 1908",81,0.9866,0.9991,77,1,4,Mammalia,True,0.9686
+Stack_A,val,"Oriolus kundoo Sykes, 1832",0,,,0,0,0,Aves,True,
+Stack_A,val,"Pedostibes tuberculosus Günther, 1876",135,0.0171,0.5,0,0,135,Amphibia,False,0.0
+Stack_A,val,Micropternus brachyurus,7,0.6688,0.9914,5,3,2,Aves,True,0.6667
+Stack_A,val,"Montifringilla adamsi Adams, 1859",0,,,0,0,0,Aves,True,
+Stack_A,val,Loriculus vernalis,0,,,0,16,0,Aves,True,0.0
+Stack_A,val,Pyrrhocorax pyrrhocorax,0,,,0,0,0,Aves,True,
+Stack_A,val,Saxicola caprata,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Psittacula eupatria,13,0.0044,0.8066,6,1101,7,Aves,True,0.0107
+Stack_A,val,"Nyctibatrachus poocha Biju, Van Bocxlaer, Mahony, Dinesh, Radhakrishnan, Zachariah, Giri & Bossuyt, 2011",0,,,0,0,0,Amphibia,True,
+Stack_A,val,Turdoides caudata,0,,,0,0,0,Aves,True,
+Stack_A,val,Serinus pusillus,0,,,0,0,0,Aves,True,
+Stack_A,val,Garrulax leucolophus,0,,,0,0,0,Aves,True,
+Stack_A,val,Garrulax delesserti,0,,,0,0,0,Aves,True,
+Stack_A,val,Ocyceros griseus,0,,,0,4,0,Aves,True,0.0
+Stack_A,val,Coracina melanoptera,0,,,0,0,0,Aves,True,
+Stack_A,val,"Caprimulgus indicus Latham, 1790",0,,,0,17,0,Aves,True,0.0
+Stack_A,val,Gracupica contra,0,,,0,0,0,Aves,True,
+Stack_A,val,"Tetraogallus himalayensis G.R.Gray, 1843",0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Raorchestes signatus,0,,,0,0,0,Amphibia,True,
+Stack_A,val,Trochalopteron variegatum,0,,,0,0,0,Aves,True,
+Stack_A,val,"Oriolus chinensis Linnaeus, 1766",0,,,0,0,0,Aves,True,
+Stack_A,val,Gymnoris xanthocollis,0,,,0,5,0,Aves,True,0.0
+Stack_A,val,Cettia castaneocoronata,0,,,0,0,0,Aves,True,
+Stack_A,val,Pycnonotus priocephalus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Sitta frontalis Swainson, 1820",0,,,0,0,0,Aves,True,
+Stack_A,val,Culicicapa ceylonensis,0,,,0,0,0,Aves,True,
+Stack_A,val,Pericrocotus flammeus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,"Turdus simillimus Jerdon, 1839",0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Carpodacus rubicilla,0,,,0,0,0,Aves,True,
+Stack_A,val,Aegithalos concinnus,0,,,0,4,0,Aves,True,0.0
+Stack_A,val,"Cuculus micropterus Gould, 1838",2,1.0,1.0,2,0,0,Aves,True,1.0
+Stack_A,val,Hypothymis azurea,3,1.0,1.0,3,0,0,Aves,True,1.0
+Stack_A,val,"Motacilla citreola Pallas, 1776",0,,,0,0,0,Aves,True,
+Stack_A,val,Pyrrhocorax graculus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Pavo cristatus Linnaeus, 1758",13,0.6855,0.9813,9,3,4,Aves,True,0.72
+Stack_A,val,"Emberiza cia Linnaeus, 1767",0,,,0,0,0,Aves,True,
+Stack_A,val,"Emberiza leucocephalos S.G.Gmelin, 1771",0,,,0,0,0,Aves,True,
+Stack_A,val,Psittacula cyanocephala,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Carpodacus erythrinus,0,,,0,16,0,Aves,True,0.0
+Stack_A,val,Milvus migrans,0,,,0,4,0,Aves,True,0.0
+Stack_A,val,Galloperdix spadicea,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Pseudophilautus kani,0,,,0,0,0,Amphibia,True,
+Stack_A,val,"Canis lupus familiaris Linnaeus, 1758",0,,,0,2,0,Mammalia,True,0.0
+Stack_A,val,"Upupa epops Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,val,"Funambulus pennantii Wroughton, 1905",0,,,0,0,0,Mammalia,True,
+Stack_A,val,Turdoides malcolmi,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Clamator jacobinus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Psittacula krameri,16,0.8418,0.9995,13,2,3,Aves,True,0.8387
+Stack_A,val,"Dendrocitta leucogastra Gould, 1833",0,,,0,0,0,Aves,True,
+Stack_A,val,Centropus sinensis,6,0.3118,0.9752,3,5,3,Aves,True,0.4286
+Stack_A,val,Gallinula chloropus,0,,,0,0,0,Aves,True,
+Stack_A,val,Passer domesticus,0,,,0,6,0,Aves,True,0.0
+Stack_A,val,Linaria flavirostris,0,,,0,0,0,Aves,True,
+Stack_A,val,Streptopelia decaocto,0,,,0,30,0,Aves,True,0.0
+Stack_A,val,Dicaeum erythrorhynchos,39,0.2275,0.9842,23,87,16,Aves,True,0.3087
+Stack_A,val,Psittacula columboides,9,0.7525,0.9954,6,1,3,Aves,True,0.75
+Stack_A,val,"Motacilla maderaspatensis Gmelin, 1789",0,,,0,17,0,Aves,True,0.0
+Stack_A,val,"Taphozous melanopogon Temminck, 1841",0,,,0,0,0,Mammalia,False,
+Stack_A,val,"Merops philippinus Linnaeus, 1767",0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Phoenicurus erythrogastrus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Pomatorhinus erythrogenys Vigors, 1832",0,,,0,0,0,Aves,True,
+Stack_A,val,"Otus bakkamoena Pennant, 1769",0,,,0,0,0,Aves,True,
+Stack_A,val,Pycnonotus luteolus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Urocissa erythroryncha,0,,,0,0,0,Aves,True,
+Stack_A,val,"Pteruthius aeralatus Blyth, 1855",0,,,0,0,0,Aves,True,
+Stack_A,val,Butastur teesa,0,,,0,0,0,Aves,True,
+Stack_A,val,Picus xanthopygaeus,0,,,0,0,0,Aves,True,
+Stack_A,val,Troglodytes troglodytes,0,,,0,0,0,Aves,True,
+Stack_A,val,Phylloscopus affinis,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Sylvia curruca,0,,,0,6,0,Aves,True,0.0
+Stack_A,val,Psilopogon asiaticus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Hirundo rustica Linnaeus, 1758",0,,,0,7882,0,Aves,False,0.0
+Stack_A,val,Glaucidium radiatum,0,,,0,0,0,Aves,True,
+Stack_A,val,Acrocephalus stentoreus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Carduelis caniceps Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,val,Terpsiphone paradisi,0,,,0,0,0,Aves,True,
+Stack_A,val,Carpodacus puniceus,0,,,0,0,0,Aves,True,
+Stack_A,val,Turdoides affinis,17,0.0284,0.9509,6,147,11,Aves,True,0.0706
+Stack_A,val,Dinopium benghalense,0,,,0,0,0,Aves,True,
+Stack_A,val,Ratufa bicolor,0,,,0,0,0,Mammalia,True,
+Stack_A,val,"Motacilla alba Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,val,"Strix leptogrammica Temminck, 1832",20,0.7231,0.976,14,1,6,Aves,True,0.8
+Stack_A,val,Francolinus francolinus,0,,,0,0,0,Aves,True,
+Stack_A,val,Bufotes latastii,0,,,0,0,0,Amphibia,True,
+Stack_A,val,Burhinus indicus,0,,,0,0,0,Aves,True,
+Stack_A,val,Phylloscopus borealis,0,,,0,7637,0,Aves,False,0.0
+Stack_A,val,"Artamus fuscus Vieillot, 1817",0,,,0,0,0,Aves,True,
+Stack_A,val,Leiothrix lutea,0,,,0,10,0,Aves,True,0.0
+Stack_A,val,"Malacocincla abbotti Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,val,Cinnyris lotenius,0,,,0,0,0,Aves,True,
+Stack_A,val,"Horornis fortipes Hodgson, 1845",0,,,0,0,0,Aves,True,
+Stack_A,val,"Picus chlorolophus Vieillot, 1818",0,,,0,0,0,Aves,True,
+Stack_A,val,Hemipus picatus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Gallus gallus f. domesticus,0,,,0,0,0,Aves,True,
+Stack_A,val,Iduna aedon,0,,,0,0,0,Aves,True,
+Stack_A,val,"Anthus rufulus Vieillot, 1818",0,,,0,0,0,Aves,True,
+Stack_A,val,Alcedo atthis,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Tadarida aegyptiaca,0,,,0,0,0,Mammalia,False,
+Stack_A,val,"Merops orientalis Latham, 1801",0,,,0,1,0,Aves,True,0.0
+Stack_A,val,"Canis lupus chanco Gray, 1863",0,,,0,0,0,Mammalia,True,
+Stack_A,val,"Leucosticte brandti Bonaparte, 1850",0,,,0,1,0,Aves,True,0.0
+Stack_A,val,"Phylloscopus magnirostris Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,val,Phoenicurus ochruros,0,,,0,0,0,Aves,True,
+Stack_A,val,"Polypedates occidentalis Das & Dutta, 2006",5,0.0015,0.6922,2,888,3,Amphibia,True,0.0045
+Stack_A,val,Delichon urbicum,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Amaurornis akool,0,,,0,0,0,Aves,True,
+Stack_A,val,Muntiacus muntjak,3,0.0083,0.9538,1,67,2,Mammalia,True,0.0282
+Stack_A,val,Ortygornis pondicerianus,3,0.097,0.9939,1,5,2,Aves,True,0.2222
+Stack_A,val,"Parus cinereus Vieillot, 1818",0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Arborophila torqueola,0,,,0,1425,0,Aves,False,0.0
+Stack_A,val,Dumetia hyperythra,0,,,0,0,0,Aves,True,
+Stack_A,val,Leucosticte nemoricola,0,,,0,0,0,Aves,True,
+Stack_A,val,"Sitta leucopsis Gould, 1850",0,,,0,0,0,Aves,True,
+Stack_A,val,Dicaeum agile,0,,,0,0,0,Aves,True,
+Stack_A,val,Ictinaetus malayensis,0,,,0,0,0,Aves,True,
+Stack_A,val,Pnoepyga albiventer,0,,,0,0,0,Aves,True,
+Stack_A,val,Eremopterix griseus,0,,,0,0,0,Aves,True,
+Stack_A,val,Rita rita,0,,,0,0,0,Actinopterygii,True,
+Stack_A,val,Heterophasia capistrata,0,,,0,0,0,Aves,True,
+Stack_A,val,"Mirafra erythroptera Blyth, 1845",0,,,0,3,0,Aves,True,0.0
+Stack_A,val,Treron phoenicopterus,0,,,0,0,0,Aves,True,
+Stack_A,val,Minla strigula,0,,,0,0,0,Aves,True,
+Stack_A,val,"Acrocephalus dumetorum Blyth, 1849",0,,,0,0,0,Aves,True,
+Stack_A,val,Cecropis daurica,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,"Syrrhaptes tibetanus Gould, 1850",0,,,0,0,0,Aves,True,
+Stack_A,val,Cacomantis sonneratii,0,,,0,0,0,Aves,True,
+Stack_A,val,Ocyceros birostris,0,,,0,0,0,Aves,True,
+Stack_A,val,Myophonus caeruleus,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Tringa totanus,0,,,0,0,0,Aves,True,
+Stack_A,val,Tadorna ferruginea,0,,,0,0,0,Aves,True,
+Stack_A,val,Luscinia svecica,0,,,0,3,0,Aves,True,0.0
+Stack_A,val,Galerida malabarica,0,,,0,0,0,Aves,True,
+Stack_A,val,Perdicula asiatica,0,,,0,0,0,Aves,True,
+Stack_A,val,"Dicrurus aeneus Vieillot, 1817",0,,,0,8,0,Aves,True,0.0
+Stack_A,val,"Cuculus saturatus Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,val,"Mirafra assamica Horsfield, 1840",0,,,0,0,0,Aves,True,
+Stack_A,val,Gallus gallus,0,,,0,0,0,Aves,True,
+Stack_A,val,Otus lettia,0,,,0,7680,0,Aves,False,0.0
+Stack_A,val,"Buceros bicornis Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,val,Actitis hypoleucos,0,,,0,0,0,Aves,True,
+Stack_A,val,"Ghatixalus asterops Biju, Roelants & Bossuyt, 2008",0,,,0,0,0,Amphibia,True,
+Stack_A,val,Athene brama,0,,,0,0,0,Aves,True,
+Stack_A,val,Harpactes fasciatus,0,,,0,0,0,Aves,True,
+Stack_A,val,Coturnix coromandelica,0,,,0,0,0,Aves,True,
+Stack_A,val,Ficedula superciliaris,0,,,0,0,0,Aves,True,
+Stack_A,val,Sturnia pagodarum,0,,,0,0,0,Aves,True,
+Stack_A,val,Chloropsis aurifrons,0,,,0,0,0,Aves,True,
+Stack_A,val,"Muscicapa ruficauda Swainson, 1838",0,,,0,0,0,Aves,True,
+Stack_A,val,Macronus gularis,0,,,0,0,0,Aves,True,
+Stack_A,val,"Homo sapiens Linnaeus, 1758",0,,,0,773,0,Mammalia,False,0.0
+Stack_A,val,Nycticorax nycticorax,0,,,0,0,0,Aves,True,
+Stack_A,val,Alcippe cinerea,0,,,0,0,0,Aves,True,
+Stack_A,val,"Yuhina nigrimenta Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,val,"Prinia inornata Sykes, 1832",0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Eremophila alpestris,0,,,0,0,0,Aves,True,
+Stack_A,val,"Tringa glareola Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,val,Tragopan blythii,0,,,0,402,0,Aves,False,0.0
+Stack_A,val,"Prinia sylvatica Jerdon, 1840",0,,,0,0,0,Aves,True,
+Stack_A,val,"Falco subbuteo Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,val,"Yuhina flavicollis Hodgson, 1836",0,,,0,0,0,Aves,True,
+Stack_A,val,"Certhia himalayana Vigors, 1832",0,,,0,0,0,Aves,True,
+Stack_A,val,"Tringa ochropus Linnaeus, 1758",0,,,0,7882,0,Aves,False,0.0
+Stack_A,val,Garrulax striatus,0,,,0,0,0,Aves,True,
+Stack_A,val,Turdoides earlei,0,,,0,0,0,Aves,True,
+Stack_A,val,Lonchura malacca,0,,,0,0,0,Aves,True,
+Stack_A,val,"Rhipidura aureola Lesson, 1831",0,,,0,0,0,Aves,True,
+Stack_A,val,Psilopogon zeylanicus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Turdus viscivorus Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,val,"Spelaeornis badeigularis Ripley, 1948",0,,,0,0,0,Aves,True,
+Stack_A,val,"Carpodacus grandis Blyth, 1849",0,,,0,0,0,Aves,True,
+Stack_A,val,"Phylloscopus griseolus Blyth, 1847",1,1.0,1.0,1,0,0,Aves,False,1.0
+Stack_A,val,"Ardea cinerea Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,val,"Tesia cyaniventer Hodgson, 1837",0,,,0,0,0,Aves,True,
+Stack_A,val,Indosylvirana indica,5,0.0006,0.5,0,0,5,Amphibia,False,0.0
+Stack_A,val,Chaimarrornis leucocephalus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Pteropus medius Temminck, 1825",0,,,0,0,0,Mammalia,True,
+Stack_A,val,"Canis aureus indicus Hodgson, 1833",0,,,0,0,0,Mammalia,True,
+Stack_A,val,Ardeola grayii,0,,,0,0,0,Aves,True,
+Stack_A,val,Phylloscopus xanthoschistos,0,,,0,0,0,Aves,True,
+Stack_A,val,"Chrysomma altirostre Jerdon, 1862",0,,,0,0,0,Aves,True,
+Stack_A,val,Perdicula argoondah,0,,,0,0,0,Aves,True,
+Stack_A,val,"Caprimulgus macrurus Horsfield, 1821",0,,,0,0,0,Aves,True,
+Stack_A,val,"Merops leschenaulti Vieillot, 1817",0,,,0,0,0,Aves,True,
+Stack_A,val,Calidris temminckii,0,,,0,0,0,Aves,True,
+Stack_A,val,Fulvetta manipurensis,0,,,0,0,0,Aves,True,
+Stack_A,val,Treron affinis,0,,,0,0,0,Aves,True,
+Stack_A,val,"Dendrocitta formosae Swinhoe, 1863",0,,,0,0,0,Aves,True,
+Stack_A,val,"Prinia crinigera Hodgson, 1836",0,,,0,0,0,Aves,True,
+Stack_A,val,Ketupa nipalensis,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Turnix suscitator,0,,,0,0,0,Aves,True,
+Stack_A,val,Phylloscopus fuscatus,0,,,0,0,0,Aves,True,
+Stack_A,val,Lophophorus impejanus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Rhacophorus malabaricus Jerdon, 1870",4,0.0005,0.5,0,0,4,Amphibia,False,0.0
+Stack_A,val,"Turdus atrogularis Jarocki, 1819",0,,,0,0,0,Aves,True,
+Stack_A,val,Garrulax rufogularis,0,,,0,0,0,Aves,True,
+Stack_A,val,Monticola solitarius,0,,,0,0,0,Aves,True,
+Stack_A,val,"Mirafra affinis Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,val,"Phoenicurus fuliginosus Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,val,"Lanius cristatus Linnaeus, 1758",0,,,0,9,0,Aves,True,0.0
+Stack_A,val,Saxicola maurus,0,,,0,0,0,Aves,True,
+Stack_A,val,Rhipidura albogularis,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Accipiter trivirgatus,0,,,0,0,0,Aves,True,
+Stack_A,val,Gyps bengalensis,0,,,0,0,0,Aves,True,
+Stack_A,val,Haliastur indus,0,,,0,0,0,Aves,True,
+Stack_A,val,Coracias benghalensis,0,,,0,0,0,Aves,True,
+Stack_A,val,Chrysocolaptes guttacristatus,0,,,0,0,0,Aves,True,
+Stack_A,val,Coturnix coturnix,0,,,0,0,0,Aves,True,
+Stack_A,val,Alectoris chukar,0,,,0,0,0,Aves,True,
+Stack_A,val,"Felis catus Linnaeus, 1758",0,,,0,0,0,Mammalia,True,
+Stack_A,val,Numenius arquata,0,,,0,0,0,Aves,True,
+Stack_A,val,Gallinago gallinago,0,,,0,0,0,Aves,True,
+Stack_A,val,Corvus macrorhynchus,0,,,0,0,0,Aves,True,
+Stack_A,val,Egretta garzetta,0,,,0,0,0,Aves,True,
+Stack_A,val,Psittacula himalayana,0,,,0,0,0,Aves,True,
+Stack_A,val,Pericrocotus speciosus,0,,,0,0,0,Aves,True,
+Stack_A,val,"Anthus roseatus Blyth, 1847",0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Ficedula albicilla,0,,,0,6392,0,Aves,False,0.0
+Stack_A,val,Phylloscopus collybita,4,0.3571,0.9991,3,4,1,Aves,False,0.5455
+Stack_A,val,Euodice malabarica,0,,,0,0,0,Aves,True,
+Stack_A,val,"Columba leuconota Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,val,Oenanthe fusca,0,,,0,0,0,Aves,True,
+Stack_A,val,Phoenicurus coeruleocephala,0,,,0,0,0,Aves,True,
+Stack_A,val,Prunella fulvescens,0,,,0,0,0,Aves,True,
+Stack_A,val,Phylloscopus inornatus,0,,,0,7742,0,Aves,False,0.0
+Stack_A,val,Trochalopteron cachinnans,0,,,0,0,0,Aves,True,
+Stack_A,val,"Actinodura egertoni Gould, 1836",0,,,0,0,0,Aves,True,
+Stack_A,val,Riparia riparia,0,,,0,0,0,Aves,True,
+Stack_A,val,Stachyridopsis chrysaea,0,,,0,0,0,Aves,True,
+Stack_A,val,Dicaeum cruentatum,0,,,0,4419,0,Aves,False,0.0
+Stack_A,val,Hypsipetes leucocephalus,0,,,0,0,0,Aves,True,
+Stack_A,val,Pycnonotus xantholaemus,0,,,0,0,0,Aves,True,
+Stack_A,val,Athene noctua,0,,,0,0,0,Aves,True,
+Stack_A,val,"Columba rupestris Pallas, 1811",0,,,0,0,0,Aves,True,
+Stack_A,val,Ficedula tricolor,0,,,0,0,0,Aves,True,
+Stack_A,val,Ficedula strophiata,0,,,0,0,0,Aves,True,
+Stack_A,val,"Equus asinus Linnaeus, 1758",0,,,0,0,0,Mammalia,True,
+Stack_A,val,Garrulax pectoralis,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,"Timalia pileata Horsfield, 1821",0,,,0,0,0,Aves,True,
+Stack_A,val,"Nyctibatrachus shiradi Biju, Van Bocxlaer, Mahony, Dinesh, Radhakrishnan, Zachariah, Giri & Bossuyt, 2011",1,0.0001,0.5,0,0,1,Amphibia,False,0.0
+Stack_A,val,"Pellorneum palustre Gould, 1872",0,,,0,0,0,Aves,True,
+Stack_A,val,Abroscopus albogularis,0,,,0,0,0,Aves,True,
+Stack_A,val,Ratufa indica,0,,,0,0,0,Mammalia,True,
+Stack_A,val,Ploceus philippinus,0,,,0,0,0,Aves,True,
+Stack_A,val,Raorchestes nerostagona,2,0.0019,0.8978,1,471,1,Amphibia,False,0.0042
+Stack_A,val,Amandava amandava,0,,,0,2751,0,Aves,False,0.0
+Stack_A,val,Arachnothera longirostra,0,,,0,1,0,Aves,True,0.0
+Stack_A,val,Phylloscopus reguloides,0,,,0,2,0,Aves,True,0.0
+Stack_A,val,Calandrella brachydactyla,0,,,0,0,0,Aves,True,
+Stack_A,val,"Sitta formosa Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,val,Pycnonotus leucogenys,0,,,0,0,0,Aves,True,
+Stack_A,val,"Hemixos flavala Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,val,Coracina macei,0,,,0,2774,0,Aves,False,0.0
+Stack_A,val,"Gracula religiosa Linnaeus, 1758",0,,,0,4661,0,Aves,False,0.0
+Stack_A,val,Acridotheres fuscus,0,,,0,1052,0,Aves,False,0.0
+Stack_A,val,"Picumnus innominatus Burton, 1836",0,,,0,0,0,Aves,True,
+Stack_A,val,Emberiza stewarti,0,,,0,0,0,Aves,True,
+Stack_A,val,"Hemidactylus frenatus Duméril & Bibron, 1836",0,,,0,779,0,Reptilia,False,0.0
+Stack_A,val,Pseudibis papillosa,0,,,0,0,0,Aves,True,
+Stack_A,val,"Nucifraga hemispila Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,val,Prinia flaviventris,0,,,0,0,0,Aves,True,
+Stack_A,val,Pastor roseus,0,,,0,0,0,Aves,True,
+Stack_A,val,Tyto javanica,0,,,0,0,0,Aves,True,
+Stack_A,val,Dicaeum ignipectus,0,,,0,0,0,Aves,True,
+Stack_A,val,Hirundapus giganteus,0,,,0,0,0,Aves,True,
+Stack_A,val,Phylloscopus maculipennis,0,,,0,0,0,Aves,True,
+Stack_A,test,Raorchestes luteolus,227,0.9895,0.9992,227,33,0,Amphibia,True,0.9322
+Stack_A,test,Raorchestes hassanensis,50,0.7525,0.9929,8,0,42,Amphibia,True,0.2759
+Stack_A,test,Raorchestes tuberohumerus,0,,,0,3,0,Amphibia,True,0.0
+Stack_A,test,Raorchestes beddomii,0,,,0,0,0,Amphibia,True,
+Stack_A,test,"Raorchestes blandus Vijayakumar, Dinesh, Prabhu & Shanker, 2014",28,0.2847,0.9869,24,53,4,Amphibia,True,0.4571
+Stack_A,test,Raorchestes jayarami,39,0.0718,0.7208,8,36,31,Amphibia,True,0.1928
+Stack_A,test,Trochalopteron lineatum,0,,,0,2,0,Aves,True,0.0
+Stack_A,test,Raorchestes chlorosomma,8,0.1565,0.99,6,40,2,Amphibia,True,0.2222
+Stack_A,test,"Rhacophorus pseudomalabaricus Vasudevan & Dutta, 2000",9,0.273,0.9888,8,44,1,Amphibia,True,0.2623
+Stack_A,test,Psilopogon viridis,42,0.9251,0.9947,31,2,11,Aves,True,0.8267
+Stack_A,test,Geokichla citrina,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Pitta brachyura,0,,,0,0,0,Aves,True,
+Stack_A,test,"Prinia socialis Sykes, 1832",20,0.7496,0.9901,11,1,9,Aves,True,0.6875
+Stack_A,test,"Corvus splendens Vieillot, 1817",227,0.7137,0.9661,167,152,60,Aves,True,0.6117
+Stack_A,test,Acritillas indica,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Dicrurus paradiseus,0,,,0,10,0,Aves,True,0.0
+Stack_A,test,Pseudophilautus wynaadensis,18,0.8911,0.9992,17,13,1,Amphibia,True,0.7083
+Stack_A,test,Ficedula parva,0,,,0,0,0,Aves,True,
+Stack_A,test,Orthotomus sutorius,150,0.5758,0.9277,62,19,88,Aves,True,0.5368
+Stack_A,test,Aegithina tiphia,0,,,0,0,0,Aves,True,
+Stack_A,test,Leptocoma minima,0,,,0,2,0,Aves,True,0.0
+Stack_A,test,"Caprimulgus asiaticus Latham, 1790",188,0.9827,0.9974,182,15,6,Aves,True,0.9455
+Stack_A,test,"Pellorneum ruficeps Swainson, 1832",17,0.7206,0.9716,11,0,6,Aves,True,0.7857
+Stack_A,test,"Myophonus horsfieldii Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test,"Gallus sonneratii Temminck, 1813",87,0.9709,0.998,80,9,7,Aves,True,0.9091
+Stack_A,test,Copsychus saularis,12,0.1482,0.9244,0,0,12,Aves,True,0.0
+Stack_A,test,Eudynamys scolopaceus,19,0.5845,0.9908,18,135,1,Aves,True,0.2093
+Stack_A,test,"Muscicapa latirostris Raffles, 1822",0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Pycnonotus jocosus,50,0.2639,0.8923,4,0,46,Aves,True,0.1481
+Stack_A,test,Myiomela major,0,,,0,0,0,Aves,True,
+Stack_A,test,Ducula badia,0,,,0,8,0,Aves,True,0.0
+Stack_A,test,Spilopelia chinensis,18,0.5127,0.9284,11,17,7,Aves,True,0.4783
+Stack_A,test,"Prinia hodgsonii Blyth, 1844",3,0.2148,0.9959,0,0,3,Aves,True,0.0
+Stack_A,test,Phylloscopus humei,0,,,0,0,0,Aves,True,
+Stack_A,test,"Cyornis tickelliae Blyth, 1843",11,0.384,0.9952,1,3,10,Aves,True,0.1333
+Stack_A,test,Accipiter badius,3,0.6754,0.9866,0,0,3,Aves,True,0.0
+Stack_A,test,Prunella rubeculoides,0,,,0,0,0,Aves,True,
+Stack_A,test,Surniculus lugubris dicruroides,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Spilornis cheela,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Gracula indica,0,,,0,0,0,Aves,True,
+Stack_A,test,Dendrocitta vagabunda,38,0.3959,0.9246,18,81,20,Aves,True,0.2628
+Stack_A,test,"Dicaeum concolor Jerdon, 1840",0,,,0,0,0,Aves,True,
+Stack_A,test,Halcyon smyrnensis,0,,,0,18,0,Aves,True,0.0
+Stack_A,test,Tephrodornis pondicerianus,0,,,0,0,0,Aves,True,
+Stack_A,test,Aethopyga vigorsii,0,,,0,0,0,Aves,True,
+Stack_A,test,Zosterops palpebrosus,20,0.3845,0.9615,8,9,12,Aves,True,0.4324
+Stack_A,test,"Cuculus varius Vahl, 1797",8,0.4308,0.9807,5,13,3,Aves,True,0.3846
+Stack_A,test,Saxicoloides fulicatus,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Psilopogon malabaricus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Corvus macrorhynchos Wagler, 1827",32,0.1958,0.9504,24,174,8,Aves,True,0.2087
+Stack_A,test,Macaca mulatta,0,,,0,0,0,Mammalia,True,
+Stack_A,test,Rallina eurizonoides,0,,,0,0,0,Aves,True,
+Stack_A,test,Irena puella,1,0.1,0.9967,0,1,1,Aves,True,0.0
+Stack_A,test,"Lanius schach Linnaeus, 1758",31,0.773,0.9735,16,2,15,Aves,True,0.6531
+Stack_A,test,"Hypsipetes ganeesa Sykes, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test,"Dicrurus macrocercus Vieillot, 1817",4,0.5738,0.9955,2,0,2,Aves,True,0.6667
+Stack_A,test,Pycnonotus cafer,0,,,0,0,0,Aves,True,
+Stack_A,test,Rhipidura albicollis,0,,,0,0,0,Aves,True,
+Stack_A,test,"Caprimulgus atripennis Jerdon, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test,"Pomatorhinus horsfieldii Sykes, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test,Turdoides striata,0,,,0,0,0,Aves,True,
+Stack_A,test,Ficedula nigrorufa,0,,,0,0,0,Aves,True,
+Stack_A,test,Rhopocichla atriceps,0,,,0,0,0,Aves,True,
+Stack_A,test,"Turdus unicolor Tickell, 1833",0,,,0,0,0,Aves,True,
+Stack_A,test,Lonchura punctulata,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Cinnyris asiaticus,6,0.375,0.9021,1,0,5,Aves,True,0.2857
+Stack_A,test,Cacomantis passerinus,1,1.0,1.0,1,0,0,Aves,True,1.0
+Stack_A,test,Tachybaptus ruficollis,0,,,0,0,0,Aves,True,
+Stack_A,test,Passer cinnamomeus,0,,,0,0,0,Aves,True,
+Stack_A,test,Clinotarsus curtipes,0,,,0,0,0,Amphibia,True,
+Stack_A,test,Alcippe poioicephala,0,,,0,0,0,Aves,True,
+Stack_A,test,"Hirundo smithii Leach & K.D.Koenig, 1818",27,0.8973,0.9988,26,32,1,Aves,True,0.6118
+Stack_A,test,Leptocoma zeylonica,10,0.0105,0.7651,0,0,10,Aves,True,0.0
+Stack_A,test,Acridotheres tristis,59,0.7223,0.9545,42,32,17,Aves,True,0.6316
+Stack_A,test,Spilopelia senegalensis,1,0.0109,0.967,0,0,1,Aves,True,0.0
+Stack_A,test,Nyctibatrachus kempholeyensis,0,,,0,31,0,Amphibia,False,0.0
+Stack_A,test,Iduna rama,0,,,0,0,0,Aves,True,
+Stack_A,test,Psilopogon haemacephalus,0,,,0,19,0,Aves,True,0.0
+Stack_A,test,"Phylloscopus sindianus W.E.Brooks, 1880",0,,,0,0,0,Aves,True,
+Stack_A,test,Amaurornis phoenicurus,50,0.8747,0.9878,31,4,19,Aves,True,0.7294
+Stack_A,test,Pelargopsis capensis,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Oriolus xanthornus,12,0.4237,0.9877,12,2326,0,Aves,False,0.0102
+Stack_A,test,"Phylloscopus nitidus Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test,Chrysomma sinense,0,,,0,14,0,Aves,True,0.0
+Stack_A,test,Vanellus indicus,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Funambulus palmarum,161,0.2984,0.9108,30,66,131,Mammalia,True,0.2335
+Stack_A,test,Pseudophilautus amboli,0,,,0,12,0,Amphibia,True,0.0
+Stack_A,test,Psilopogon virens,4,0.0636,0.8795,0,0,4,Aves,True,0.0
+Stack_A,test,Eumyias albicaudatus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Alauda gulgula Franklin, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test,Pericrocotus cinnamomeus,2,1.0,1.0,2,0,0,Aves,True,1.0
+Stack_A,test,Ninox scutulata,2,0.8333,0.9998,2,1,0,Aves,True,0.8
+Stack_A,test,Phylloscopus trochiloides,0,,,0,0,0,Aves,True,
+Stack_A,test,Dryocopus javensis,0,,,0,0,0,Aves,True,
+Stack_A,test,Copsychus malabaricus,0,,,0,14,0,Aves,True,0.0
+Stack_A,test,Anthus trivialis,0,,,0,0,0,Aves,True,
+Stack_A,test,"Loris lydekkerianus Cabrera, 1908",0,,,0,0,0,Mammalia,True,
+Stack_A,test,"Oriolus kundoo Sykes, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test,"Pedostibes tuberculosus Günther, 1876",0,,,0,0,0,Amphibia,False,
+Stack_A,test,Micropternus brachyurus,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,"Montifringilla adamsi Adams, 1859",0,,,0,0,0,Aves,True,
+Stack_A,test,Loriculus vernalis,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Pyrrhocorax pyrrhocorax,0,,,0,0,0,Aves,True,
+Stack_A,test,Saxicola caprata,13,0.3946,0.9957,0,0,13,Aves,True,0.0
+Stack_A,test,Psittacula eupatria,3,0.9167,0.9999,3,1050,0,Aves,True,0.0057
+Stack_A,test,"Nyctibatrachus poocha Biju, Van Bocxlaer, Mahony, Dinesh, Radhakrishnan, Zachariah, Giri & Bossuyt, 2011",0,,,0,0,0,Amphibia,True,
+Stack_A,test,Turdoides caudata,0,,,0,0,0,Aves,True,
+Stack_A,test,Serinus pusillus,0,,,0,0,0,Aves,True,
+Stack_A,test,Garrulax leucolophus,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Garrulax delesserti,0,,,0,0,0,Aves,True,
+Stack_A,test,Ocyceros griseus,0,,,0,5,0,Aves,True,0.0
+Stack_A,test,Coracina melanoptera,0,,,0,0,0,Aves,True,
+Stack_A,test,"Caprimulgus indicus Latham, 1790",0,,,0,0,0,Aves,True,
+Stack_A,test,Gracupica contra,13,0.4247,0.9878,0,0,13,Aves,True,0.0
+Stack_A,test,"Tetraogallus himalayensis G.R.Gray, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test,Raorchestes signatus,0,,,0,1,0,Amphibia,True,0.0
+Stack_A,test,Trochalopteron variegatum,0,,,0,0,0,Aves,True,
+Stack_A,test,"Oriolus chinensis Linnaeus, 1766",11,0.3433,0.991,0,0,11,Aves,True,0.0
+Stack_A,test,Gymnoris xanthocollis,0,,,0,0,0,Aves,True,
+Stack_A,test,Cettia castaneocoronata,0,,,0,0,0,Aves,True,
+Stack_A,test,Pycnonotus priocephalus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Sitta frontalis Swainson, 1820",0,,,0,0,0,Aves,True,
+Stack_A,test,Culicicapa ceylonensis,16,0.2256,0.9622,0,0,16,Aves,True,0.0
+Stack_A,test,Pericrocotus flammeus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Turdus simillimus Jerdon, 1839",0,,,0,0,0,Aves,True,
+Stack_A,test,Carpodacus rubicilla,0,,,0,0,0,Aves,True,
+Stack_A,test,Aegithalos concinnus,16,0.5319,0.9451,1,0,15,Aves,True,0.1176
+Stack_A,test,"Cuculus micropterus Gould, 1838",0,,,0,0,0,Aves,True,
+Stack_A,test,Hypothymis azurea,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,"Motacilla citreola Pallas, 1776",0,,,0,0,0,Aves,True,
+Stack_A,test,Pyrrhocorax graculus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Pavo cristatus Linnaeus, 1758",0,,,0,21,0,Aves,True,0.0
+Stack_A,test,"Emberiza cia Linnaeus, 1767",0,,,0,0,0,Aves,True,
+Stack_A,test,"Emberiza leucocephalos S.G.Gmelin, 1771",0,,,0,0,0,Aves,True,
+Stack_A,test,Psittacula cyanocephala,0,,,0,0,0,Aves,True,
+Stack_A,test,Carpodacus erythrinus,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,Milvus migrans,1,1.0,1.0,0,0,1,Aves,True,0.0
+Stack_A,test,Galloperdix spadicea,0,,,0,0,0,Aves,True,
+Stack_A,test,Pseudophilautus kani,0,,,0,0,0,Amphibia,True,
+Stack_A,test,"Canis lupus familiaris Linnaeus, 1758",5,0.4462,0.9871,0,0,5,Mammalia,True,0.0
+Stack_A,test,"Upupa epops Linnaeus, 1758",56,0.9912,0.9997,15,0,41,Aves,True,0.4225
+Stack_A,test,"Funambulus pennantii Wroughton, 1905",6,0.9444,0.9998,5,3,1,Mammalia,True,0.7143
+Stack_A,test,Turdoides malcolmi,0,,,0,0,0,Aves,True,
+Stack_A,test,Clamator jacobinus,0,,,0,0,0,Aves,True,
+Stack_A,test,Psittacula krameri,2,0.0086,0.9377,0,2,2,Aves,True,0.0
+Stack_A,test,"Dendrocitta leucogastra Gould, 1833",0,,,0,0,0,Aves,True,
+Stack_A,test,Centropus sinensis,8,0.5013,0.9968,5,8,3,Aves,True,0.4762
+Stack_A,test,Gallinula chloropus,0,,,0,0,0,Aves,True,
+Stack_A,test,Passer domesticus,4,0.1851,0.9244,1,7,3,Aves,True,0.1667
+Stack_A,test,Linaria flavirostris,0,,,0,0,0,Aves,True,
+Stack_A,test,Streptopelia decaocto,0,,,0,0,0,Aves,True,
+Stack_A,test,Dicaeum erythrorhynchos,9,0.6412,0.9963,6,10,3,Aves,True,0.48
+Stack_A,test,Psittacula columboides,0,,,0,4,0,Aves,True,0.0
+Stack_A,test,"Motacilla maderaspatensis Gmelin, 1789",0,,,0,0,0,Aves,True,
+Stack_A,test,"Taphozous melanopogon Temminck, 1841",15,0.0054,0.5,0,0,15,Mammalia,False,0.0
+Stack_A,test,"Merops philippinus Linnaeus, 1767",11,0.0028,0.2858,0,0,11,Aves,True,0.0
+Stack_A,test,Phoenicurus erythrogastrus,0,,,0,1,0,Aves,True,0.0
+Stack_A,test,"Pomatorhinus erythrogenys Vigors, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test,"Otus bakkamoena Pennant, 1769",0,,,0,0,0,Aves,True,
+Stack_A,test,Pycnonotus luteolus,15,0.086,0.8648,0,1,15,Aves,True,0.0
+Stack_A,test,Urocissa erythroryncha,0,,,0,0,0,Aves,True,
+Stack_A,test,"Pteruthius aeralatus Blyth, 1855",10,0.9063,0.9997,0,0,10,Aves,True,0.0
+Stack_A,test,Butastur teesa,0,,,0,0,0,Aves,True,
+Stack_A,test,Picus xanthopygaeus,0,,,0,0,0,Aves,True,
+Stack_A,test,Troglodytes troglodytes,0,,,0,0,0,Aves,True,
+Stack_A,test,Phylloscopus affinis,0,,,0,0,0,Aves,True,
+Stack_A,test,Sylvia curruca,0,,,0,2,0,Aves,True,0.0
+Stack_A,test,Psilopogon asiaticus,5,0.0105,0.6292,0,0,5,Aves,True,0.0
+Stack_A,test,"Hirundo rustica Linnaeus, 1758",20,0.7483,0.9985,20,2736,0,Aves,False,0.0144
+Stack_A,test,Glaucidium radiatum,13,0.727,0.9214,5,0,8,Aves,True,0.5556
+Stack_A,test,Acrocephalus stentoreus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Carduelis caniceps Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test,Terpsiphone paradisi,4,1.0,1.0,4,1,0,Aves,True,0.8889
+Stack_A,test,Carpodacus puniceus,0,,,0,0,0,Aves,True,
+Stack_A,test,Turdoides affinis,5,0.0017,0.3866,0,8,5,Aves,True,0.0
+Stack_A,test,Dinopium benghalense,10,0.2722,0.915,3,2,7,Aves,True,0.4
+Stack_A,test,Ratufa bicolor,0,,,0,0,0,Mammalia,True,
+Stack_A,test,"Motacilla alba Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test,"Strix leptogrammica Temminck, 1832",3,0.1498,0.9925,2,6,1,Aves,True,0.3636
+Stack_A,test,Francolinus francolinus,0,,,0,0,0,Aves,True,
+Stack_A,test,Bufotes latastii,0,,,0,0,0,Amphibia,True,
+Stack_A,test,Burhinus indicus,0,,,0,0,0,Aves,True,
+Stack_A,test,Phylloscopus borealis,0,,,0,2698,0,Aves,False,0.0
+Stack_A,test,"Artamus fuscus Vieillot, 1817",0,,,0,0,0,Aves,True,
+Stack_A,test,Leiothrix lutea,0,,,0,0,0,Aves,True,
+Stack_A,test,"Malacocincla abbotti Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test,Cinnyris lotenius,12,0.0107,0.7442,0,0,12,Aves,True,0.0
+Stack_A,test,"Horornis fortipes Hodgson, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test,"Picus chlorolophus Vieillot, 1818",19,0.0235,0.8303,0,0,19,Aves,True,0.0
+Stack_A,test,Hemipus picatus,0,,,0,0,0,Aves,True,
+Stack_A,test,Gallus gallus f. domesticus,12,0.0789,0.9373,5,51,7,Aves,True,0.1471
+Stack_A,test,Iduna aedon,0,,,0,0,0,Aves,True,
+Stack_A,test,"Anthus rufulus Vieillot, 1818",0,,,0,0,0,Aves,True,
+Stack_A,test,Alcedo atthis,0,,,0,0,0,Aves,True,
+Stack_A,test,Tadarida aegyptiaca,14,0.0051,0.5,0,0,14,Mammalia,False,0.0
+Stack_A,test,"Merops orientalis Latham, 1801",0,,,0,0,0,Aves,True,
+Stack_A,test,"Canis lupus chanco Gray, 1863",0,,,0,1,0,Mammalia,True,0.0
+Stack_A,test,"Leucosticte brandti Bonaparte, 1850",0,,,0,0,0,Aves,True,
+Stack_A,test,"Phylloscopus magnirostris Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test,Phoenicurus ochruros,0,,,0,0,0,Aves,True,
+Stack_A,test,"Polypedates occidentalis Das & Dutta, 2006",0,,,0,270,0,Amphibia,True,0.0
+Stack_A,test,Delichon urbicum,0,,,0,0,0,Aves,True,
+Stack_A,test,Amaurornis akool,0,,,0,0,0,Aves,True,
+Stack_A,test,Muntiacus muntjak,0,,,0,19,0,Mammalia,True,0.0
+Stack_A,test,Ortygornis pondicerianus,0,,,0,58,0,Aves,True,0.0
+Stack_A,test,"Parus cinereus Vieillot, 1818",1,0.0013,0.7154,0,0,1,Aves,True,0.0
+Stack_A,test,Arborophila torqueola,19,0.9639,0.9996,19,536,0,Aves,False,0.0662
+Stack_A,test,Dumetia hyperythra,3,0.3709,0.9898,0,0,3,Aves,True,0.0
+Stack_A,test,Leucosticte nemoricola,0,,,0,0,0,Aves,True,
+Stack_A,test,"Sitta leucopsis Gould, 1850",0,,,0,0,0,Aves,True,
+Stack_A,test,Dicaeum agile,0,,,0,0,0,Aves,True,
+Stack_A,test,Ictinaetus malayensis,0,,,0,0,0,Aves,True,
+Stack_A,test,Pnoepyga albiventer,0,,,0,0,0,Aves,True,
+Stack_A,test,Eremopterix griseus,0,,,0,0,0,Aves,True,
+Stack_A,test,Rita rita,0,,,0,0,0,Actinopterygii,True,
+Stack_A,test,Heterophasia capistrata,0,,,0,0,0,Aves,True,
+Stack_A,test,"Mirafra erythroptera Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test,Treron phoenicopterus,0,,,0,0,0,Aves,True,
+Stack_A,test,Minla strigula,0,,,0,0,0,Aves,True,
+Stack_A,test,"Acrocephalus dumetorum Blyth, 1849",0,,,0,0,0,Aves,True,
+Stack_A,test,Cecropis daurica,0,,,0,0,0,Aves,True,
+Stack_A,test,"Syrrhaptes tibetanus Gould, 1850",0,,,0,0,0,Aves,True,
+Stack_A,test,Cacomantis sonneratii,0,,,0,0,0,Aves,True,
+Stack_A,test,Ocyceros birostris,1,0.3333,0.9993,1,3,0,Aves,True,0.4
+Stack_A,test,Myophonus caeruleus,0,,,0,0,0,Aves,True,
+Stack_A,test,Tringa totanus,0,,,0,0,0,Aves,True,
+Stack_A,test,Tadorna ferruginea,0,,,0,0,0,Aves,True,
+Stack_A,test,Luscinia svecica,0,,,0,0,0,Aves,True,
+Stack_A,test,Galerida malabarica,0,,,0,0,0,Aves,True,
+Stack_A,test,Perdicula asiatica,0,,,0,0,0,Aves,True,
+Stack_A,test,"Dicrurus aeneus Vieillot, 1817",0,,,0,19,0,Aves,True,0.0
+Stack_A,test,"Cuculus saturatus Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test,"Mirafra assamica Horsfield, 1840",0,,,0,0,0,Aves,True,
+Stack_A,test,Gallus gallus,1,0.0069,0.9481,0,0,1,Aves,True,0.0
+Stack_A,test,Otus lettia,10,0.9122,0.9996,10,2727,0,Aves,False,0.0073
+Stack_A,test,"Buceros bicornis Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test,Actitis hypoleucos,0,,,0,0,0,Aves,True,
+Stack_A,test,"Ghatixalus asterops Biju, Roelants & Bossuyt, 2008",0,,,0,0,0,Amphibia,True,
+Stack_A,test,Athene brama,3,1.0,1.0,3,1,0,Aves,True,0.8571
+Stack_A,test,Harpactes fasciatus,6,0.8857,0.9996,0,0,6,Aves,True,0.0
+Stack_A,test,Coturnix coromandelica,0,,,0,0,0,Aves,True,
+Stack_A,test,Ficedula superciliaris,0,,,0,0,0,Aves,True,
+Stack_A,test,Sturnia pagodarum,0,,,0,0,0,Aves,True,
+Stack_A,test,Chloropsis aurifrons,0,,,0,0,0,Aves,True,
+Stack_A,test,"Muscicapa ruficauda Swainson, 1838",0,,,0,0,0,Aves,True,
+Stack_A,test,Macronus gularis,0,,,0,0,0,Aves,True,
+Stack_A,test,"Homo sapiens Linnaeus, 1758",9,0.0364,0.9396,9,556,0,Mammalia,False,0.0314
+Stack_A,test,Nycticorax nycticorax,0,,,0,0,0,Aves,True,
+Stack_A,test,Alcippe cinerea,0,,,0,0,0,Aves,True,
+Stack_A,test,"Yuhina nigrimenta Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test,"Prinia inornata Sykes, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test,Eremophila alpestris,0,,,0,0,0,Aves,True,
+Stack_A,test,"Tringa glareola Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test,Tragopan blythii,6,1.0,1.0,6,206,0,Aves,False,0.055
+Stack_A,test,"Prinia sylvatica Jerdon, 1840",0,,,0,0,0,Aves,True,
+Stack_A,test,"Falco subbuteo Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test,"Yuhina flavicollis Hodgson, 1836",0,,,0,0,0,Aves,True,
+Stack_A,test,"Certhia himalayana Vigors, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test,"Tringa ochropus Linnaeus, 1758",5,0.8083,0.9996,5,2751,0,Aves,False,0.0036
+Stack_A,test,Garrulax striatus,0,,,0,0,0,Aves,True,
+Stack_A,test,Turdoides earlei,0,,,0,0,0,Aves,True,
+Stack_A,test,Lonchura malacca,0,,,0,0,0,Aves,True,
+Stack_A,test,"Rhipidura aureola Lesson, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test,Psilopogon zeylanicus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Turdus viscivorus Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test,"Spelaeornis badeigularis Ripley, 1948",0,,,0,0,0,Aves,True,
+Stack_A,test,"Carpodacus grandis Blyth, 1849",0,,,0,0,0,Aves,True,
+Stack_A,test,"Phylloscopus griseolus Blyth, 1847",0,,,0,0,0,Aves,False,
+Stack_A,test,"Ardea cinerea Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test,"Tesia cyaniventer Hodgson, 1837",0,,,0,0,0,Aves,True,
+Stack_A,test,Indosylvirana indica,0,,,0,0,0,Amphibia,False,
+Stack_A,test,Chaimarrornis leucocephalus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Pteropus medius Temminck, 1825",0,,,0,0,0,Mammalia,True,
+Stack_A,test,"Canis aureus indicus Hodgson, 1833",0,,,0,0,0,Mammalia,True,
+Stack_A,test,Ardeola grayii,0,,,0,0,0,Aves,True,
+Stack_A,test,Phylloscopus xanthoschistos,0,,,0,0,0,Aves,True,
+Stack_A,test,"Chrysomma altirostre Jerdon, 1862",0,,,0,0,0,Aves,True,
+Stack_A,test,Perdicula argoondah,0,,,0,0,0,Aves,True,
+Stack_A,test,"Caprimulgus macrurus Horsfield, 1821",0,,,0,0,0,Aves,True,
+Stack_A,test,"Merops leschenaulti Vieillot, 1817",0,,,0,0,0,Aves,True,
+Stack_A,test,Calidris temminckii,0,,,0,0,0,Aves,True,
+Stack_A,test,Fulvetta manipurensis,0,,,0,0,0,Aves,True,
+Stack_A,test,Treron affinis,0,,,0,0,0,Aves,True,
+Stack_A,test,"Dendrocitta formosae Swinhoe, 1863",0,,,0,3,0,Aves,True,0.0
+Stack_A,test,"Prinia crinigera Hodgson, 1836",0,,,0,0,0,Aves,True,
+Stack_A,test,Ketupa nipalensis,0,,,0,0,0,Aves,True,
+Stack_A,test,Turnix suscitator,0,,,0,0,0,Aves,True,
+Stack_A,test,Phylloscopus fuscatus,0,,,0,0,0,Aves,True,
+Stack_A,test,Lophophorus impejanus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Rhacophorus malabaricus Jerdon, 1870",0,,,0,0,0,Amphibia,False,
+Stack_A,test,"Turdus atrogularis Jarocki, 1819",0,,,0,0,0,Aves,True,
+Stack_A,test,Garrulax rufogularis,0,,,0,0,0,Aves,True,
+Stack_A,test,Monticola solitarius,0,,,0,0,0,Aves,True,
+Stack_A,test,"Mirafra affinis Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test,"Phoenicurus fuliginosus Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test,"Lanius cristatus Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test,Saxicola maurus,0,,,0,0,0,Aves,True,
+Stack_A,test,Rhipidura albogularis,0,,,0,0,0,Aves,True,
+Stack_A,test,Accipiter trivirgatus,0,,,0,3,0,Aves,True,0.0
+Stack_A,test,Gyps bengalensis,0,,,0,0,0,Aves,True,
+Stack_A,test,Haliastur indus,0,,,0,0,0,Aves,True,
+Stack_A,test,Coracias benghalensis,0,,,0,0,0,Aves,True,
+Stack_A,test,Chrysocolaptes guttacristatus,0,,,0,0,0,Aves,True,
+Stack_A,test,Coturnix coturnix,0,,,0,0,0,Aves,True,
+Stack_A,test,Alectoris chukar,0,,,0,0,0,Aves,True,
+Stack_A,test,"Felis catus Linnaeus, 1758",1,0.0169,0.9789,0,0,1,Mammalia,True,0.0
+Stack_A,test,Numenius arquata,0,,,0,0,0,Aves,True,
+Stack_A,test,Gallinago gallinago,0,,,0,0,0,Aves,True,
+Stack_A,test,Corvus macrorhynchus,0,,,0,0,0,Aves,True,
+Stack_A,test,Egretta garzetta,0,,,0,0,0,Aves,True,
+Stack_A,test,Psittacula himalayana,0,,,0,0,0,Aves,True,
+Stack_A,test,Pericrocotus speciosus,0,,,0,0,0,Aves,True,
+Stack_A,test,"Anthus roseatus Blyth, 1847",0,,,0,0,0,Aves,True,
+Stack_A,test,Ficedula albicilla,0,,,0,2166,0,Aves,False,0.0
+Stack_A,test,Phylloscopus collybita,0,,,0,3,0,Aves,False,0.0
+Stack_A,test,Euodice malabarica,0,,,0,0,0,Aves,True,
+Stack_A,test,"Columba leuconota Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test,Oenanthe fusca,0,,,0,0,0,Aves,True,
+Stack_A,test,Phoenicurus coeruleocephala,0,,,0,0,0,Aves,True,
+Stack_A,test,Prunella fulvescens,0,,,0,0,0,Aves,True,
+Stack_A,test,Phylloscopus inornatus,2,0.45,0.9993,2,2719,0,Aves,False,0.0015
+Stack_A,test,Trochalopteron cachinnans,0,,,0,0,0,Aves,True,
+Stack_A,test,"Actinodura egertoni Gould, 1836",0,,,0,0,0,Aves,True,
+Stack_A,test,Riparia riparia,0,,,0,0,0,Aves,True,
+Stack_A,test,Stachyridopsis chrysaea,0,,,0,0,0,Aves,True,
+Stack_A,test,Dicaeum cruentatum,0,,,0,1893,0,Aves,False,0.0
+Stack_A,test,Hypsipetes leucocephalus,0,,,0,0,0,Aves,True,
+Stack_A,test,Pycnonotus xantholaemus,0,,,0,0,0,Aves,True,
+Stack_A,test,Athene noctua,0,,,0,0,0,Aves,True,
+Stack_A,test,"Columba rupestris Pallas, 1811",0,,,0,0,0,Aves,True,
+Stack_A,test,Ficedula tricolor,0,,,0,0,0,Aves,True,
+Stack_A,test,Ficedula strophiata,0,,,0,0,0,Aves,True,
+Stack_A,test,"Equus asinus Linnaeus, 1758",0,,,0,0,0,Mammalia,True,
+Stack_A,test,Garrulax pectoralis,0,,,0,0,0,Aves,True,
+Stack_A,test,"Timalia pileata Horsfield, 1821",0,,,0,0,0,Aves,True,
+Stack_A,test,"Nyctibatrachus shiradi Biju, Van Bocxlaer, Mahony, Dinesh, Radhakrishnan, Zachariah, Giri & Bossuyt, 2011",0,,,0,0,0,Amphibia,False,
+Stack_A,test,"Pellorneum palustre Gould, 1872",0,,,0,0,0,Aves,True,
+Stack_A,test,Abroscopus albogularis,0,,,0,0,0,Aves,True,
+Stack_A,test,Ratufa indica,0,,,0,0,0,Mammalia,True,
+Stack_A,test,Ploceus philippinus,0,,,0,0,0,Aves,True,
+Stack_A,test,Raorchestes nerostagona,0,,,0,60,0,Amphibia,False,0.0
+Stack_A,test,Amandava amandava,0,,,0,800,0,Aves,False,0.0
+Stack_A,test,Arachnothera longirostra,0,,,0,0,0,Aves,True,
+Stack_A,test,Phylloscopus reguloides,0,,,0,0,0,Aves,True,
+Stack_A,test,Calandrella brachydactyla,0,,,0,0,0,Aves,True,
+Stack_A,test,"Sitta formosa Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test,Pycnonotus leucogenys,0,,,0,0,0,Aves,True,
+Stack_A,test,"Hemixos flavala Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test,Coracina macei,0,,,0,586,0,Aves,False,0.0
+Stack_A,test,"Gracula religiosa Linnaeus, 1758",0,,,0,1903,0,Aves,False,0.0
+Stack_A,test,Acridotheres fuscus,0,,,0,355,0,Aves,False,0.0
+Stack_A,test,"Picumnus innominatus Burton, 1836",0,,,0,0,0,Aves,True,
+Stack_A,test,Emberiza stewarti,0,,,0,0,0,Aves,True,
+Stack_A,test,"Hemidactylus frenatus Duméril & Bibron, 1836",1,0.125,0.9975,1,309,0,Reptilia,False,0.0064
+Stack_A,test,Pseudibis papillosa,0,,,0,0,0,Aves,True,
+Stack_A,test,"Nucifraga hemispila Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test,Prinia flaviventris,0,,,0,0,0,Aves,True,
+Stack_A,test,Pastor roseus,0,,,0,0,0,Aves,True,
+Stack_A,test,Tyto javanica,0,,,0,0,0,Aves,True,
+Stack_A,test,Dicaeum ignipectus,0,,,0,0,0,Aves,True,
+Stack_A,test,Hirundapus giganteus,0,,,0,0,0,Aves,True,
+Stack_A,test,Phylloscopus maculipennis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Raorchestes luteolus,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Raorchestes hassanensis,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Raorchestes tuberohumerus,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Raorchestes beddomii,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,"Raorchestes blandus Vijayakumar, Dinesh, Prabhu & Shanker, 2014",0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Raorchestes jayarami,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Trochalopteron lineatum,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Raorchestes chlorosomma,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,"Rhacophorus pseudomalabaricus Vasudevan & Dutta, 2000",0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Psilopogon viridis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Geokichla citrina,0,,,0,1,0,Aves,True,0.0
+Stack_A,test_region,Pitta brachyura,17,0.4963,0.8991,5,2,12,Aves,True,0.4167
+Stack_A,test_region,"Prinia socialis Sykes, 1832",0,,,0,7,0,Aves,True,0.0
+Stack_A,test_region,"Corvus splendens Vieillot, 1817",7,0.6328,0.973,1,0,6,Aves,True,0.25
+Stack_A,test_region,Acritillas indica,0,,,0,1,0,Aves,True,0.0
+Stack_A,test_region,Dicrurus paradiseus,0,,,0,3,0,Aves,True,0.0
+Stack_A,test_region,Pseudophilautus wynaadensis,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Ficedula parva,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Orthotomus sutorius,68,0.8084,0.9462,46,14,22,Aves,True,0.7188
+Stack_A,test_region,Aegithina tiphia,6,0.1632,0.9405,2,7,4,Aves,True,0.2667
+Stack_A,test_region,Leptocoma minima,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Caprimulgus asiaticus Latham, 1790",7,0.7341,0.9675,5,0,2,Aves,True,0.8333
+Stack_A,test_region,"Pellorneum ruficeps Swainson, 1832",0,,,0,7,0,Aves,True,0.0
+Stack_A,test_region,"Myophonus horsfieldii Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Gallus sonneratii Temminck, 1813",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Copsychus saularis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Eudynamys scolopaceus,4,0.0347,0.9012,1,35,3,Aves,True,0.05
+Stack_A,test_region,"Muscicapa latirostris Raffles, 1822",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pycnonotus jocosus,1,0.0094,0.864,0,0,1,Aves,True,0.0
+Stack_A,test_region,Myiomela major,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ducula badia,0,,,0,2,0,Aves,True,0.0
+Stack_A,test_region,Spilopelia chinensis,51,0.486,0.9293,49,140,2,Aves,True,0.4083
+Stack_A,test_region,"Prinia hodgsonii Blyth, 1844",40,0.653,0.9712,7,1,33,Aves,True,0.2917
+Stack_A,test_region,Phylloscopus humei,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Cyornis tickelliae Blyth, 1843",3,0.0545,0.8805,0,0,3,Aves,True,0.0
+Stack_A,test_region,Accipiter badius,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Prunella rubeculoides,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Surniculus lugubris dicruroides,0,,,0,1,0,Aves,True,0.0
+Stack_A,test_region,Spilornis cheela,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Gracula indica,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Dendrocitta vagabunda,40,0.8977,0.9795,35,18,5,Aves,True,0.7527
+Stack_A,test_region,"Dicaeum concolor Jerdon, 1840",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Halcyon smyrnensis,0,,,0,5,0,Aves,True,0.0
+Stack_A,test_region,Tephrodornis pondicerianus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Aethopyga vigorsii,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Zosterops palpebrosus,7,0.7608,0.9981,7,6,0,Aves,True,0.7
+Stack_A,test_region,"Cuculus varius Vahl, 1797",8,1.0,1.0,8,70,0,Aves,True,0.186
+Stack_A,test_region,Saxicoloides fulicatus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Psilopogon malabaricus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Corvus macrorhynchos Wagler, 1827",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Macaca mulatta,0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,Rallina eurizonoides,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Irena puella,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Lanius schach Linnaeus, 1758",2,0.0127,0.8366,0,2,2,Aves,True,0.0
+Stack_A,test_region,"Hypsipetes ganeesa Sykes, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Dicrurus macrocercus Vieillot, 1817",9,0.5578,0.9897,3,3,6,Aves,True,0.4
+Stack_A,test_region,Pycnonotus cafer,40,0.1483,0.8215,0,3,40,Aves,True,0.0
+Stack_A,test_region,Rhipidura albicollis,1,0.2,0.9948,0,0,1,Aves,True,0.0
+Stack_A,test_region,"Caprimulgus atripennis Jerdon, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Pomatorhinus horsfieldii Sykes, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Turdoides striata,37,0.527,0.9369,12,10,25,Aves,True,0.4068
+Stack_A,test_region,Ficedula nigrorufa,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Rhopocichla atriceps,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Turdus unicolor Tickell, 1833",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Lonchura punctulata,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Cinnyris asiaticus,1,0.0049,0.737,0,0,1,Aves,True,0.0
+Stack_A,test_region,Cacomantis passerinus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Tachybaptus ruficollis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Passer cinnamomeus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Clinotarsus curtipes,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Alcippe poioicephala,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Hirundo smithii Leach & K.D.Koenig, 1818",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Leptocoma zeylonica,0,,,0,3,0,Aves,True,0.0
+Stack_A,test_region,Acridotheres tristis,4,0.5798,0.9756,3,10,1,Aves,True,0.3529
+Stack_A,test_region,Spilopelia senegalensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Nyctibatrachus kempholeyensis,0,,,0,0,0,Amphibia,False,
+Stack_A,test_region,Iduna rama,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Psilopogon haemacephalus,4,0.3826,0.9941,4,19,0,Aves,True,0.2963
+Stack_A,test_region,"Phylloscopus sindianus W.E.Brooks, 1880",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Amaurornis phoenicurus,11,0.057,0.8629,0,0,11,Aves,True,0.0
+Stack_A,test_region,Pelargopsis capensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Oriolus xanthornus,30,0.7473,0.9829,30,738,0,Aves,False,0.0752
+Stack_A,test_region,"Phylloscopus nitidus Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Chrysomma sinense,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Vanellus indicus,0,,,0,2,0,Aves,True,0.0
+Stack_A,test_region,Funambulus palmarum,0,,,0,40,0,Mammalia,True,0.0
+Stack_A,test_region,Pseudophilautus amboli,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Psilopogon virens,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Eumyias albicaudatus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Alauda gulgula Franklin, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pericrocotus cinnamomeus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ninox scutulata,0,,,0,1,0,Aves,True,0.0
+Stack_A,test_region,Phylloscopus trochiloides,7,0.011,0.522,0,0,7,Aves,True,0.0
+Stack_A,test_region,Dryocopus javensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Copsychus malabaricus,0,,,0,2,0,Aves,True,0.0
+Stack_A,test_region,Anthus trivialis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Loris lydekkerianus Cabrera, 1908",0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,"Oriolus kundoo Sykes, 1832",1,0.0028,0.5466,0,4,1,Aves,True,0.0
+Stack_A,test_region,"Pedostibes tuberculosus Günther, 1876",0,,,0,0,0,Amphibia,False,
+Stack_A,test_region,Micropternus brachyurus,0,,,0,2,0,Aves,True,0.0
+Stack_A,test_region,"Montifringilla adamsi Adams, 1859",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Loriculus vernalis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pyrrhocorax pyrrhocorax,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Saxicola caprata,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Psittacula eupatria,3,0.2843,0.9333,3,633,0,Aves,True,0.0094
+Stack_A,test_region,"Nyctibatrachus poocha Biju, Van Bocxlaer, Mahony, Dinesh, Radhakrishnan, Zachariah, Giri & Bossuyt, 2011",0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Turdoides caudata,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Serinus pusillus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Garrulax leucolophus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Garrulax delesserti,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ocyceros griseus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Coracina melanoptera,2,1.0,1.0,2,9,0,Aves,True,0.3077
+Stack_A,test_region,"Caprimulgus indicus Latham, 1790",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Gracupica contra,6,0.4407,0.9785,0,0,6,Aves,True,0.0
+Stack_A,test_region,"Tetraogallus himalayensis G.R.Gray, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Raorchestes signatus,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Trochalopteron variegatum,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Oriolus chinensis Linnaeus, 1766",5,0.1373,0.969,0,2,5,Aves,True,0.0
+Stack_A,test_region,Gymnoris xanthocollis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Cettia castaneocoronata,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pycnonotus priocephalus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Sitta frontalis Swainson, 1820",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Culicicapa ceylonensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pericrocotus flammeus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Turdus simillimus Jerdon, 1839",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Carpodacus rubicilla,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Aegithalos concinnus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Cuculus micropterus Gould, 1838",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Hypothymis azurea,4,0.0841,0.7552,0,0,4,Aves,True,0.0
+Stack_A,test_region,"Motacilla citreola Pallas, 1776",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pyrrhocorax graculus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Pavo cristatus Linnaeus, 1758",0,,,0,7,0,Aves,True,0.0
+Stack_A,test_region,"Emberiza cia Linnaeus, 1767",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Emberiza leucocephalos S.G.Gmelin, 1771",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Psittacula cyanocephala,2,0.0486,0.9293,0,5,2,Aves,True,0.0
+Stack_A,test_region,Carpodacus erythrinus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Milvus migrans,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Galloperdix spadicea,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pseudophilautus kani,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,"Canis lupus familiaris Linnaeus, 1758",0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,"Upupa epops Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Funambulus pennantii Wroughton, 1905",0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,Turdoides malcolmi,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Clamator jacobinus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Psittacula krameri,3,0.2803,0.8286,2,4,1,Aves,True,0.4444
+Stack_A,test_region,"Dendrocitta leucogastra Gould, 1833",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Centropus sinensis,9,0.8616,0.9523,8,3,1,Aves,True,0.8
+Stack_A,test_region,Gallinula chloropus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Passer domesticus,2,0.0033,0.3696,0,0,2,Aves,True,0.0
+Stack_A,test_region,Linaria flavirostris,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Streptopelia decaocto,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Dicaeum erythrorhynchos,0,,,0,22,0,Aves,True,0.0
+Stack_A,test_region,Psittacula columboides,0,,,0,1,0,Aves,True,0.0
+Stack_A,test_region,"Motacilla maderaspatensis Gmelin, 1789",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Taphozous melanopogon Temminck, 1841",0,,,0,0,0,Mammalia,False,
+Stack_A,test_region,"Merops philippinus Linnaeus, 1767",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phoenicurus erythrogastrus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Pomatorhinus erythrogenys Vigors, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Otus bakkamoena Pennant, 1769",11,0.5537,0.9813,0,0,11,Aves,True,0.0
+Stack_A,test_region,Pycnonotus luteolus,0,,,0,1,0,Aves,True,0.0
+Stack_A,test_region,Urocissa erythroryncha,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Pteruthius aeralatus Blyth, 1855",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Butastur teesa,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Picus xanthopygaeus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Troglodytes troglodytes,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phylloscopus affinis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Sylvia curruca,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Psilopogon asiaticus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Hirundo rustica Linnaeus, 1758",0,,,0,773,0,Aves,False,0.0
+Stack_A,test_region,Glaucidium radiatum,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Acrocephalus stentoreus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Carduelis caniceps Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Terpsiphone paradisi,3,1.0,1.0,0,0,3,Aves,True,0.0
+Stack_A,test_region,Carpodacus puniceus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Turdoides affinis,0,,,0,47,0,Aves,True,0.0
+Stack_A,test_region,Dinopium benghalense,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ratufa bicolor,0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,"Motacilla alba Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Strix leptogrammica Temminck, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Francolinus francolinus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Bufotes latastii,0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Burhinus indicus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phylloscopus borealis,13,0.1505,0.9467,13,759,0,Aves,False,0.0331
+Stack_A,test_region,"Artamus fuscus Vieillot, 1817",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Leiothrix lutea,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Malacocincla abbotti Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Cinnyris lotenius,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Horornis fortipes Hodgson, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Picus chlorolophus Vieillot, 1818",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Hemipus picatus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Gallus gallus f. domesticus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Iduna aedon,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Anthus rufulus Vieillot, 1818",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Alcedo atthis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Tadarida aegyptiaca,0,,,0,0,0,Mammalia,False,
+Stack_A,test_region,"Merops orientalis Latham, 1801",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Canis lupus chanco Gray, 1863",0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,"Leucosticte brandti Bonaparte, 1850",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Phylloscopus magnirostris Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phoenicurus ochruros,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Polypedates occidentalis Das & Dutta, 2006",0,,,0,8,0,Amphibia,True,0.0
+Stack_A,test_region,Delichon urbicum,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Amaurornis akool,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Muntiacus muntjak,0,,,0,14,0,Mammalia,True,0.0
+Stack_A,test_region,Ortygornis pondicerianus,2,0.0077,0.7231,0,11,2,Aves,True,0.0
+Stack_A,test_region,"Parus cinereus Vieillot, 1818",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Arborophila torqueola,0,,,0,194,0,Aves,False,0.0
+Stack_A,test_region,Dumetia hyperythra,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Leucosticte nemoricola,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Sitta leucopsis Gould, 1850",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Dicaeum agile,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ictinaetus malayensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pnoepyga albiventer,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Eremopterix griseus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Rita rita,0,,,0,0,0,Actinopterygii,True,
+Stack_A,test_region,Heterophasia capistrata,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Mirafra erythroptera Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Treron phoenicopterus,2,0.0059,0.6388,0,0,2,Aves,True,0.0
+Stack_A,test_region,Minla strigula,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Acrocephalus dumetorum Blyth, 1849",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Cecropis daurica,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Syrrhaptes tibetanus Gould, 1850",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Cacomantis sonneratii,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ocyceros birostris,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Myophonus caeruleus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Tringa totanus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Tadorna ferruginea,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Luscinia svecica,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Galerida malabarica,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Perdicula asiatica,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Dicrurus aeneus Vieillot, 1817",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Cuculus saturatus Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Mirafra assamica Horsfield, 1840",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Gallus gallus,2,0.0478,0.8885,0,0,2,Aves,True,0.0
+Stack_A,test_region,Otus lettia,0,,,0,773,0,Aves,False,0.0
+Stack_A,test_region,"Buceros bicornis Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Actitis hypoleucos,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Ghatixalus asterops Biju, Roelants & Bossuyt, 2008",0,,,0,0,0,Amphibia,True,
+Stack_A,test_region,Athene brama,0,,,0,6,0,Aves,True,0.0
+Stack_A,test_region,Harpactes fasciatus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Coturnix coromandelica,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ficedula superciliaris,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Sturnia pagodarum,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Chloropsis aurifrons,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Muscicapa ruficauda Swainson, 1838",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Macronus gularis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Homo sapiens Linnaeus, 1758",0,,,0,109,0,Mammalia,False,0.0
+Stack_A,test_region,Nycticorax nycticorax,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Alcippe cinerea,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Yuhina nigrimenta Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Prinia inornata Sykes, 1832",2,0.003,0.3599,0,0,2,Aves,True,0.0
+Stack_A,test_region,Eremophila alpestris,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Tringa glareola Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Tragopan blythii,0,,,0,93,0,Aves,False,0.0
+Stack_A,test_region,"Prinia sylvatica Jerdon, 1840",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Falco subbuteo Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Yuhina flavicollis Hodgson, 1836",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Certhia himalayana Vigors, 1832",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Tringa ochropus Linnaeus, 1758",0,,,0,773,0,Aves,False,0.0
+Stack_A,test_region,Garrulax striatus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Turdoides earlei,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Lonchura malacca,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Rhipidura aureola Lesson, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Psilopogon zeylanicus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Turdus viscivorus Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Spelaeornis badeigularis Ripley, 1948",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Carpodacus grandis Blyth, 1849",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Phylloscopus griseolus Blyth, 1847",0,,,0,0,0,Aves,False,
+Stack_A,test_region,"Ardea cinerea Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Tesia cyaniventer Hodgson, 1837",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Indosylvirana indica,0,,,0,0,0,Amphibia,False,
+Stack_A,test_region,Chaimarrornis leucocephalus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Pteropus medius Temminck, 1825",0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,"Canis aureus indicus Hodgson, 1833",0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,Ardeola grayii,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phylloscopus xanthoschistos,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Chrysomma altirostre Jerdon, 1862",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Perdicula argoondah,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Caprimulgus macrurus Horsfield, 1821",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Merops leschenaulti Vieillot, 1817",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Calidris temminckii,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Fulvetta manipurensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Treron affinis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Dendrocitta formosae Swinhoe, 1863",0,,,0,5,0,Aves,True,0.0
+Stack_A,test_region,"Prinia crinigera Hodgson, 1836",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ketupa nipalensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Turnix suscitator,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phylloscopus fuscatus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Lophophorus impejanus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Rhacophorus malabaricus Jerdon, 1870",0,,,0,0,0,Amphibia,False,
+Stack_A,test_region,"Turdus atrogularis Jarocki, 1819",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Garrulax rufogularis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Monticola solitarius,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Mirafra affinis Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Phoenicurus fuliginosus Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Lanius cristatus Linnaeus, 1758",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Saxicola maurus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Rhipidura albogularis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Accipiter trivirgatus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Gyps bengalensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Haliastur indus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Coracias benghalensis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Chrysocolaptes guttacristatus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Coturnix coturnix,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Alectoris chukar,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Felis catus Linnaeus, 1758",0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,Numenius arquata,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Gallinago gallinago,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Corvus macrorhynchus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Egretta garzetta,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Psittacula himalayana,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pericrocotus speciosus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Anthus roseatus Blyth, 1847",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ficedula albicilla,1,0.0169,0.9249,1,761,0,Aves,False,0.0026
+Stack_A,test_region,Phylloscopus collybita,0,,,0,0,0,Aves,False,
+Stack_A,test_region,Euodice malabarica,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Columba leuconota Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Oenanthe fusca,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phoenicurus coeruleocephala,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Prunella fulvescens,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phylloscopus inornatus,0,,,0,772,0,Aves,False,0.0
+Stack_A,test_region,Trochalopteron cachinnans,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Actinodura egertoni Gould, 1836",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Riparia riparia,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Stachyridopsis chrysaea,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Dicaeum cruentatum,2,0.0066,0.608,2,764,0,Aves,False,0.0052
+Stack_A,test_region,Hypsipetes leucocephalus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pycnonotus xantholaemus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Athene noctua,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Columba rupestris Pallas, 1811",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ficedula tricolor,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ficedula strophiata,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Equus asinus Linnaeus, 1758",0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,Garrulax pectoralis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Timalia pileata Horsfield, 1821",0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Nyctibatrachus shiradi Biju, Van Bocxlaer, Mahony, Dinesh, Radhakrishnan, Zachariah, Giri & Bossuyt, 2011",0,,,0,0,0,Amphibia,False,
+Stack_A,test_region,"Pellorneum palustre Gould, 1872",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Abroscopus albogularis,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Ratufa indica,0,,,0,0,0,Mammalia,True,
+Stack_A,test_region,Ploceus philippinus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Raorchestes nerostagona,0,,,0,1,0,Amphibia,False,0.0
+Stack_A,test_region,Amandava amandava,1,0.0114,0.888,1,634,0,Aves,False,0.0031
+Stack_A,test_region,Arachnothera longirostra,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phylloscopus reguloides,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Calandrella brachydactyla,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Sitta formosa Blyth, 1843",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pycnonotus leucogenys,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Hemixos flavala Blyth, 1845",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Coracina macei,2,1.0,1.0,2,332,0,Aves,False,0.0119
+Stack_A,test_region,"Gracula religiosa Linnaeus, 1758",2,0.0023,0.1887,1,692,1,Aves,False,0.0029
+Stack_A,test_region,Acridotheres fuscus,1,0.0667,0.9825,1,265,0,Aves,False,0.0075
+Stack_A,test_region,"Picumnus innominatus Burton, 1836",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Emberiza stewarti,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Hemidactylus frenatus Duméril & Bibron, 1836",0,,,0,43,0,Reptilia,False,0.0
+Stack_A,test_region,Pseudibis papillosa,0,,,0,0,0,Aves,True,
+Stack_A,test_region,"Nucifraga hemispila Vigors, 1831",0,,,0,0,0,Aves,True,
+Stack_A,test_region,Prinia flaviventris,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Pastor roseus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Tyto javanica,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Dicaeum ignipectus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Hirundapus giganteus,0,,,0,0,0,Aves,True,
+Stack_A,test_region,Phylloscopus maculipennis,0,,,0,0,0,Aves,True,

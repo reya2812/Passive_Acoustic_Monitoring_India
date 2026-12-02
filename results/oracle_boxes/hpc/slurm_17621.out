@@ -1,0 +1,30 @@
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-39e55cbf-8273-e454-7857-0f0c39f64769)
+  MIG 1g.24gb     Device  0: (UUID: MIG-5d94c2ee-2938-5140-93f3-cbc729927e34)
+SIL finished Friday 27 November 2026 12:54:00 AM IST
+V5 finished Friday 27 November 2026 12:55:44 AM IST
+SIL: windows with boxes  train-subset 0.789  val 0.462  test 0.615  region 0.524
+V5: windows with boxes  train-subset 0.614  val 0.317  test 0.471  region 0.422
+SIL lam 0.01: val cmAP 0.5364
+SIL lam 0.1: val cmAP 0.5327
+SIL lam 1.0: val cmAP 0.5303
+SIL lam 10.0: val cmAP 0.5282
+V5 lam 0.01: val cmAP 0.5682
+V5 lam 0.1: val cmAP 0.5718
+V5 lam 1.0: val cmAP 0.5733
+V5 lam 10.0: val cmAP 0.5719
+BOTH lam 0.01: val cmAP 0.5658
+BOTH lam 0.1: val cmAP 0.5695
+BOTH lam 1.0: val cmAP 0.5685
+BOTH lam 10.0: val cmAP 0.5716
+NONE lam 0.01: val cmAP 0.5323
+NONE lam 0.1: val cmAP 0.5330
+NONE lam 1.0: val cmAP 0.5312
+NONE lam 10.0: val cmAP 0.5286
+val cmAP LF-1 0.5243; NONE best lam 0.1 (0.5330); PICK V5 lam 1.0 (0.5733)
+SIL   lam 0.01: test cmAP 0.5738 (vs LF-1 -0.0091 [-0.024, 0.009]) | vs NONE: test -0.0141 [-0.025, 0.004], region -0.0414 [-0.064, -0.018], CSR -0.054 [-0.083, -0.03]
+V5    lam 1.0: test cmAP 0.6350 (vs LF-1 +0.0521 [0.03, 0.075]) | vs NONE: test +0.0471 [0.028, 0.069], region +0.0008 [-0.019, 0.017], CSR +0.005 [-0.013, 0.03]
+BOTH  lam 10.0: test cmAP 0.6353 (vs LF-1 +0.0524 [0.03, 0.075]) | vs NONE: test +0.0474 [0.027, 0.069], region +0.0038 [-0.015, 0.021], CSR +0.007 [-0.01, 0.031]
+NONE  lam 0.1: test cmAP 0.5879 (vs LF-1 +0.0050 [-0.004, 0.012])
+DECISION (V5): GO
+DONE
+ALLDONE Friday 27 November 2026 01:06:06 AM IST

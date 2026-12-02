@@ -1,0 +1,9 @@
+union_f1_fit: conf 0.0, 46424 boxes in 16963 windows (train_fit)
+union_f1_main: conf 0.0, 21398 boxes in 8224 windows (val_all, test, test_region)
+wrote 67822 boxes
+timing only: 67822
+results/plan52/union_f1/scores V5: expected 25187, scored 25187, missing 0 
+results/plan52/union_f1/scores V5: expected 25187, scored 25187, missing 0 
+scores done Saturday 28 November 2026 11:33:47 AM IST
+FULLSYS union_f1 DONE Saturday 28 November 2026 12:09:25 PM IST
+ALLDONE Saturday 28 November 2026 12:09:25 PM IST

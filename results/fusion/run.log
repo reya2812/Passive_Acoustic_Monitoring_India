@@ -1,0 +1,18 @@
+classes: 362, Perch label 341, seen 336, both 321, Perch-only 20, head-only 15, neither 6
+A raw: global w=0.6 val 0.5289 | per-taxon val 0.5406 {'Aves': 0.5, 'Amphibia': 0.10000000149011612, 'Mammalia': 0.699999988079071, 'other': 0.5}
+A z: global w=0.4 val 0.5278 | per-taxon val 0.5354 {'Aves': 0.6000000238418579, 'Amphibia': 0.10000000149011612, 'Mammalia': 0.5, 'other': 0.5}
+B raw: global w=0.5 val 0.5445 | per-taxon val 0.5515 {'Aves': 0.5, 'Amphibia': 0.0, 'Mammalia': 0.6000000238418579, 'other': 0.5}
+B z: global w=0.5 val 0.5425 | per-taxon val 0.5486 {'Aves': 0.5, 'Amphibia': 0.0, 'Mammalia': 0.4000000059604645, 'other': 0.5}
+picked on val: {'A': 'A_raw_taxon', 'B': 'B_raw_taxon'}
+A: val 0.456, test 0.387, test_region 0.289
+B: val 0.457, test 0.365, test_region 0.274
+Perch_logits: val 0.515, test 0.581, test_region 0.418
+Fusion_A: val 0.541, test 0.582, test_region 0.417
+Fusion_B: val 0.551, test 0.583, test_region 0.420
+bootstrap test Fusion_A_minus_A: diff CI [0.126 0.232]  P(>0) 1.000
+bootstrap test Fusion_A_minus_Perch_on_perch_classes: diff CI [-0.008  0.049]  P(>0) 0.922
+bootstrap test Fusion_B_minus_Fusion_A: diff CI [-0.006  0.015]  P(>0) 0.778
+bootstrap test_region Fusion_A_minus_A: diff CI [0.078 0.168]  P(>0) 1.000
+bootstrap test_region Fusion_A_minus_Perch_on_perch_classes: diff CI [-0.022  0.028]  P(>0) 0.606
+bootstrap test_region Fusion_B_minus_Fusion_A: diff CI [-0.01   0.017]  P(>0) 0.570
+DONE

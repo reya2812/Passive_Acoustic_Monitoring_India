@@ -10,13 +10,55 @@ __pycache__/
 *.pyc
 .venv/
 
-# ---- kept on your own machine only, never pushed ----
-# the IEN dataset and everything derived from it, model weights, experiment outputs, Python environments
-data/
-results/
-models/
+# ---- data: the IEN audio and large feature caches stay local (download IEN from Zenodo, see preprocessing/README.md);
+#      our small derived tables (call-level boxes, label map, window index) are in git ----
+data/*
+!data/derived/
+!data/baselines/
+data/baselines/*
+!data/baselines/name_map/
+!data/baselines/windows/
+
+# ---- models: third-party pretrained weights are in models.zip on the v1.0 release (see models/README.md) ----
+models/*
+!models/README.md
+
+# ---- results: everything is in git except these 28 files over 25 MB (score and embedding arrays),
+#      which are in results_large_part1.zip and results_large_part2.zip on the v1.0 release ----
+/results/baseline1/scores.npz
+/results/baseline1_grid_v1/scores.npz
+/results/calibration/scores.npz
+/results/calibration_lf1/scores.npz
+/results/calibration_pu/scores.npz
+/results/calibration_v1_collapsed/scores.npz
+/results/detector/hpc/eval/pred_boxes.csv
+/results/fft_pilot/fft_features.npz
+/results/fusion/scores.npz
+/results/fusion_pu/scores.npz
+/results/fusion_th_v1/scores.npz
+/results/learned_fusion/H_oof_train.npy
+/results/learned_fusion/scores.npz
+/results/oracle_boxes/hpc/eval/pick_scores.npz
+/results/pilot1_pu/scores.npz
+/results/pilot2_spatial/cells_pca.npy
+/results/pilot2_spatial/scores.npz
+/results/pilot2_spatial_lowlr/scores.npz
+/results/plan52/crnn_robust/eval/pick_scores.npz
+/results/plan52/crnn_robust/eval/scores_NONE.npz
+/results/plan52/crnn_robust/eval/scores_V5.npz
+/results/pu_base/scores.npz
+/results/splitting/eval/pick_scores.npz
+/results/stacking/scores.npz
+/results/stacking_th_v1/scores.npz
+/results/team_baselines/scores.npz
+/results/team_baselines_v1_thresholds/scores.npz
+/results/temporal_context/scores.npz
+!results/**/*.wav
+!results/**/*.log
+
+# ---- Python environments ----
 .venv*/
-env*/
+/env*/
 # video: raw recordings and rendered videos are too large for git (the final video is attached to the v1.0 release)
 video_deck/recordings/
 *.mp4
@@ -26,4 +68,4 @@ video_deck/recordings/
 video_deck/render/compose
 video_deck/render/voice
 video_deck/render/encode
-*.log
+video_deck/render/*.log

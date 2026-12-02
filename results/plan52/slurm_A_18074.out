@@ -1,0 +1,12 @@
+results/plan52/union_fit.log:CHOSEN UNION-RECALL: val recall 0.519, test 0.201, Jharkhand 0.388
+results/plan52/union_main.log:CHOSEN UNION-RECALL: val recall 0.482, test 0.161, Jharkhand 0.338
+gate WEAK
+union_fit: conf 0.0, 30196 boxes in 13831 windows (train_fit)
+union_main: conf 0.0, 8570 boxes in 4616 windows (val_all, test, test_region)
+wrote 38766 boxes
+timing only: 38766
+results/plan52/union/scores V5: expected 18447, scored 18447, missing 0 
+results/plan52/union/scores V5: expected 18447, scored 18447, missing 0 
+scores done Saturday 28 November 2026 10:43:19 AM IST
+FULLSYS union DONE Saturday 28 November 2026 11:18:05 AM IST
+ALLDONE Saturday 28 November 2026 11:18:05 AM IST

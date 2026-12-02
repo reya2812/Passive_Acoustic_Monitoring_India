@@ -1,0 +1,14 @@
+MXF: windows with boxes  train-subset 0.969  val 0.946  test 0.947  region 0.999
+MXF lam 0.01: val cmAP 0.5309
+MXF lam 0.1: val cmAP 0.5329
+MXF lam 1.0: val cmAP 0.5309
+MXF lam 10.0: val cmAP 0.5288
+NONE lam 0.01: val cmAP 0.5323
+NONE lam 0.1: val cmAP 0.5330
+NONE lam 1.0: val cmAP 0.5312
+NONE lam 10.0: val cmAP 0.5286
+val cmAP LF-1 0.5243; NONE best lam 0.1 (0.5330); PICK MXF lam 0.1 (0.5329)
+MXF   lam 0.1: test cmAP 0.5891 (vs LF-1 +0.0062 [-0.005, 0.014]) | vs NONE: test +0.0012 [-0.004, 0.007], region -0.0037 [-0.016, 0.014], CSR -0.003 [-0.01, 0.006]
+NONE  lam 0.1: test cmAP 0.5879 (vs LF-1 +0.0050 [-0.003, 0.012])
+DECISION (MXF): STOP
+DONE
