@@ -10,4 +10,8 @@ live Claude doc (link at the top of each file); when they differ, the live doc i
 | 03 | [Augmentation and baseline plan](03_augmentation_and_baseline_plan.md) | TA's mixing augmentation explained step by step, models to baseline, A/B experiment, team plan, augmentation code | https://claude.ai/artifact/TMh3vyKUTEyRpBWbrWxr2B |
 | 04 | [Decision log](04_decision_log.md) | Running list of decisions, newest first | — |
 
-Code lives in `../preprocessing/` (see its README).
+The PDFs in this folder are the earlier planning documents these files correct and extend.
+
+**[`research_log/`](research_log)** holds the 60 dated notes written during the project: every plan, result and decision, in order. Start with [`59_Final_Report.md`](research_log/59_Final_Report.md) (the whole project in one report) and [`60_All_Results.md`](research_log/60_All_Results.md) (every number).
+
+Code lives in `../preprocessing/` (see its README) and `../src/`.
