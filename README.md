@@ -25,7 +25,7 @@ The **India Ecoacoustics Network (IEN)**, Type A: 1,703 ten-minute recordings fr
 
 - **Hard because:** 46% of clips have no labelled call, half the species have fewer than 20 calls, one labelled clip in seven holds two or more species, and labels are incomplete.
 - **Splits:** by volunteer, so no recorder or site leaks between train, validation and test. Jharkhand is held out entirely.
-- **Not in this repo.** Download it from Zenodo (record 18743214) and prepare it with the team's pipeline in [`preprocessing/`](preprocessing), as its [README](preprocessing/README.md) explains.
+- **The audio is not in this repo** (27.5 GB, published by IEN). Download it from Zenodo (record 18743214) and prepare it with the team's pipeline in [`preprocessing/`](preprocessing), as its [README](preprocessing/README.md) explains. Our own derived tables are included in [`data/`](data): the call-level boxes, the IEN-to-Perch label map and the 5 s window index with labels.
 
 ## Approach
 
@@ -83,10 +83,25 @@ video_deck/
   Video_Script.md                 narration script with on-screen cues
   img/, make_*.py                 spectrogram images and the scripts that make them from the data
   render/                         renders the final video (see below)
+results/              every experiment's output, one folder per experiment: metrics (JSON), tables (CSV), run logs,
+                      figures, score arrays, and our trained detectors (e.g. detector/hpc/yolo_s/weights/best.pt)
+models/               README for the third-party pretrained weights (Perch 2.0, bird MixIT, YOLO11)
+data/                 our derived tables: call-level boxes, IEN-to-Perch label map, 5 s window index
 requirements-baselines.txt        Python packages for src/
 ```
 
-The dataset, Perch weights, experiment outputs and Python environments stay on your own machine (see `.gitignore`).
+### Large files: on the release
+
+GitHub does not allow files over 100 MB in a repository, so the largest files are attached to the [**v1.0 release**](https://github.com/reya2812/Passive_Acoustic_Monitoring_India/releases/tag/v1.0) instead. Download them and unzip each one in the repository root; the files land in the right folders.
+
+| File | Size | What it contains |
+|---|---|---|
+| `PAM_India_Final_Video.mp4` | 289 MB | the final video |
+| `results_large_part1.zip` | 1.8 GB | the 3 biggest result arrays (spatial-pilot PCA cells, PU-pilot and learned-fusion scores) |
+| `results_large_part2.zip` | 1.5 GB | the other 25 result files over 25 MB (score arrays of each experiment, detector predictions) |
+| `models.zip` | 0.5 GB | the third-party pretrained weights described in [`models/README.md`](models/README.md) |
+
+With these, `results/` and `models/` are complete. Only the IEN audio and the feature caches computed from it (about 24 GB, rebuilt by the pipeline) are not on GitHub.
 
 ## Running it
 
