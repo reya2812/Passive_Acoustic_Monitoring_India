@@ -6,7 +6,7 @@ Given a 5-second field recording from an Indian forest, **which of 362 species a
 
 ## Video
 
-**[Watch the final video (6:50, 1080p)](https://github.com/reya2812/Passive_Acoustic_Monitoring_India-/releases/download/v1.0/PAM_India_Final_Video.mp4)** · [release page with subtitles (.srt)](https://github.com/reya2812/Passive_Acoustic_Monitoring_India-/releases/tag/v1.0)
+**[Watch the final video (6:50, 1080p)](https://github.com/reya2812/Passive_Acoustic_Monitoring_India/releases/download/v1.0/PAM_India_Final_Video.mp4)** · [release page with subtitles (.srt)](https://github.com/reya2812/Passive_Acoustic_Monitoring_India/releases/tag/v1.0)
 
 All five of us present our part, in order: Vir (introduction and dataset), Rohan (the Perch baseline and where it fails), Reya (learned fusion and the two-branch model), Aditya (detectors, why they failed, and the grid) and Vedant (results and summary). The video has subtitles and is made entirely from the code in [`video_deck/`](video_deck).
 
