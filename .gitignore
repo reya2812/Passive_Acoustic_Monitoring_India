@@ -9,3 +9,21 @@ preprocessing/models/
 __pycache__/
 *.pyc
 .venv/
+
+# ---- kept on your own machine only, never pushed ----
+# the IEN dataset and everything derived from it, model weights, experiment outputs, Python environments
+data/
+results/
+models/
+.venv*/
+env*/
+# video: raw recordings and rendered videos are too large for git (the final video is attached to the v1.0 release)
+video_deck/recordings/
+*.mp4
+*.mov
+*.m4a
+# helpers compiled from the .swift files by video_deck/render/build.sh
+video_deck/render/compose
+video_deck/render/voice
+video_deck/render/encode
+*.log
