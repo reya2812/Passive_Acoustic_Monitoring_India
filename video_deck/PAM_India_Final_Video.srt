@@ -1,0 +1,567 @@
+1
+00:00:00,500 --> 00:00:02,200
+Hi, we're Group 33.
+
+2
+00:00:02,500 --> 00:00:05,900
+Our project is PAM India, a passive acoustic monitoring system
+
+3
+00:00:06,200 --> 00:00:09,600
+that, given a field recording, tells you which species are calling.
+
+4
+00:00:10,000 --> 00:00:12,300
+The input is five seconds of audio.
+
+5
+00:00:12,500 --> 00:00:15,300
+Here's a real clip from our dataset, from Kerala,
+
+6
+00:00:15,350 --> 00:00:18,600
+as a mel spectrogram: time across, pitch up.
+
+7
+00:00:18,700 --> 00:00:20,200
+Three birds call at once.
+
+8
+00:00:20,300 --> 00:00:24,200
+The output is given as a yes or no for each of the 362 species.
+
+9
+00:00:24,500 --> 00:00:26,800
+We score the ranking with cmAP.
+
+10
+00:00:27,100 --> 00:00:30,600
+Our data comes from the India Ecoacoustics Network:
+
+11
+00:00:30,800 --> 00:00:34,600
+1,703 ten-minute recordings from 22 different states,
+
+12
+00:00:34,800 --> 00:00:36,900
+about 36,000 labelled calls
+
+13
+00:00:37,000 --> 00:00:39,500
+and 67,000 five-second clips.
+
+14
+00:00:40,900 --> 00:00:44,300
+Here are five examples of species that we can expect.
+
+15
+00:00:44,800 --> 00:00:47,100
+And four things make it really, really hard:
+
+16
+00:00:47,300 --> 00:00:49,700
+46% of the clips are empty,
+
+17
+00:00:50,000 --> 00:00:53,100
+half of the species have under 20 calls in the dataset,
+
+18
+00:00:53,400 --> 00:00:55,900
+and one clip in seven has several species.
+
+19
+00:00:56,400 --> 00:00:59,500
+Also, labels can be incomplete in some areas.
+
+20
+00:00:59,800 --> 00:01:01,600
+We split by volunteer
+
+21
+00:01:01,700 --> 00:01:04,600
+and hold out Jharkhand as an unseen region.
+
+22
+00:01:05,886 --> 00:01:09,586
+Our baseline is the closest state of the art: Google's Perch 2.0.
+
+23
+00:01:09,886 --> 00:01:13,686
+Step by step: five seconds of audio becomes a log-mel spectrogram,
+
+24
+00:01:13,786 --> 00:01:16,486
+128 frequency bands by 500 time steps.
+
+25
+00:01:16,786 --> 00:01:19,486
+An EfficientNet-B3, about 12 million parameters,
+
+26
+00:01:19,586 --> 00:01:23,086
+turns that into an embedding of 1,536 numbers.
+
+27
+00:01:23,486 --> 00:01:27,286
+A linear classifier then scores almost 15,000 classes worldwide.
+
+28
+00:01:27,786 --> 00:01:30,286
+It was pre-trained on 1.5 million recordings,
+
+29
+00:01:30,386 --> 00:01:33,186
+mostly Xeno-canto and iNaturalist.
+
+30
+00:01:33,386 --> 00:01:35,186
+We keep Perch frozen.
+
+31
+00:01:35,786 --> 00:01:37,586
+Perch was trained with three losses.
+
+32
+00:01:37,786 --> 00:01:40,486
+A softmax cross-entropy over species.
+
+33
+00:01:40,786 --> 00:01:44,586
+Self-distillation, where a prototype classifier teaches the linear one.
+
+34
+00:01:44,786 --> 00:01:46,586
+And a self-supervised source loss,
+
+35
+00:01:46,786 --> 00:01:50,386
+which answers the question: which recording did this clip come from?
+
+36
+00:01:50,786 --> 00:01:52,486
+Training runs in two phases.
+
+37
+00:01:53,086 --> 00:01:57,086
+Used as it is on our data, Perch scores 0.581 cmAP on test
+
+38
+00:01:57,186 --> 00:01:58,986
+and 0.418 on Jharkhand.
+
+39
+00:01:59,186 --> 00:02:01,886
+Precision is good, but recall is only 0.31:
+
+40
+00:02:02,086 --> 00:02:04,986
+out of every 10 species present, it misses about seven.
+
+41
+00:02:05,186 --> 00:02:06,986
+This is the number we have to beat.
+
+42
+00:02:07,686 --> 00:02:08,986
+So where does Perch fail?
+
+43
+00:02:09,186 --> 00:02:11,486
+We broke its test results into slices.
+
+44
+00:02:11,686 --> 00:02:13,286
+Red marks the weak spots.
+
+45
+00:02:13,586 --> 00:02:17,086
+First, overlap: when another species calls at the same time,
+
+46
+00:02:17,186 --> 00:02:19,086
+recall falls to 0.16.
+
+47
+00:02:19,286 --> 00:02:21,186
+Second, frogs and rare species:
+
+48
+00:02:21,386 --> 00:02:25,386
+recall is 0.03 and 0.06, so they're almost never found.
+
+49
+00:02:25,686 --> 00:02:27,386
+Third, the new region:
+
+50
+00:02:27,486 --> 00:02:30,686
+on Jharkhand, almost a third of empty clips get a false alarm,
+
+51
+00:02:30,986 --> 00:02:32,886
+against 6.5% on test.
+
+52
+00:02:33,186 --> 00:02:34,586
+Birds and mammals are fine.
+
+53
+00:02:34,886 --> 00:02:37,286
+Our three innovations target these gaps.
+
+54
+00:02:40,061 --> 00:02:41,961
+Our first innovation is learned fusion.
+
+55
+00:02:42,061 --> 00:02:43,661
+Perch knows birds worldwide.
+
+56
+00:02:43,861 --> 00:02:46,421
+Our own head, a small layer trained on our data,
+
+57
+00:02:46,461 --> 00:02:48,261
+knows Indian frogs and local calls.
+
+58
+00:02:48,461 --> 00:02:52,561
+So for every species, we learn two non-negative weights:
+
+59
+00:02:52,761 --> 00:02:54,461
+one for how much to trust Perch,
+
+60
+00:02:54,561 --> 00:02:56,461
+and the other for how much to trust our head.
+
+61
+00:02:56,761 --> 00:02:59,961
+A forest bird leans on Perch, and a frog leans on our head.
+
+62
+00:03:00,161 --> 00:03:03,461
+The final score is a weighted combination of both predictions.
+
+63
+00:03:03,661 --> 00:03:06,261
+We also introduce taxonomic regularisation,
+
+64
+00:03:06,361 --> 00:03:09,321
+which encourages each species' weights to stay close
+
+65
+00:03:09,361 --> 00:03:11,261
+to the average of its broader group.
+
+66
+00:03:11,561 --> 00:03:13,561
+This is especially useful for rare species
+
+67
+00:03:13,661 --> 00:03:15,561
+with few examples to learn from.
+
+68
+00:03:15,661 --> 00:03:18,161
+It doesn't replace Perch;
+
+69
+00:03:18,261 --> 00:03:21,961
+it complements Perch's general knowledge.
+
+70
+00:03:22,061 --> 00:03:25,761
+Recall goes from 0.31 to 0.49,
+
+71
+00:03:26,261 --> 00:03:29,461
+and F1 from 0.44 to 0.63,
+
+72
+00:03:29,661 --> 00:03:30,961
+and precision goes up too.
+
+73
+00:03:31,361 --> 00:03:33,661
+Our second idea goes after overlap directly:
+
+74
+00:03:33,961 --> 00:03:35,661
+look at each call on its own.
+
+75
+00:03:35,961 --> 00:03:37,761
+When several species call together,
+
+76
+00:03:37,861 --> 00:03:41,261
+louder calls can dominate the recording and mask the quieter ones.
+
+77
+00:03:41,661 --> 00:03:44,461
+Instead of analysing only the five-second window,
+
+78
+00:03:44,861 --> 00:03:47,861
+we use individual call boxes to create close-ups.
+
+79
+00:03:48,061 --> 00:03:49,861
+Each call is isolated in time,
+
+80
+00:03:49,961 --> 00:03:52,461
+with the surrounding audio turned down by 20 dB.
+
+81
+00:03:52,961 --> 00:03:55,161
+Perch then scores each crop separately.
+
+82
+00:03:55,461 --> 00:03:57,161
+We combine these individual predictions
+
+83
+00:03:57,261 --> 00:03:59,261
+using both maximum and mean scores
+
+84
+00:03:59,361 --> 00:04:01,261
+and add them to our existing learned fusion.
+
+85
+00:04:01,661 --> 00:04:05,461
+This model uses two complementary views:
+
+86
+00:04:05,661 --> 00:04:07,561
+the full recording and the individual calls.
+
+87
+00:04:07,661 --> 00:04:10,261
+Using call boxes drawn by humans,
+
+88
+00:04:10,861 --> 00:04:14,461
+this gave +0.063 cmAP, our biggest gain.
+
+89
+00:04:14,761 --> 00:04:16,961
+We also found that band-limited crops,
+
+90
+00:04:17,061 --> 00:04:19,461
+which isolate calls in both time and pitch,
+
+91
+00:04:19,561 --> 00:04:20,961
+are particularly promising.
+
+92
+00:04:21,061 --> 00:04:24,361
+This establishes that individual call classification works.
+
+93
+00:04:24,561 --> 00:04:27,761
+However, human-drawn boxes are not practical at scale.
+
+94
+00:04:27,961 --> 00:04:30,561
+We need an automatic way to locate the calls.
+
+95
+00:04:31,560 --> 00:04:34,260
+So we trained six automatic detector models:
+
+96
+00:04:34,360 --> 00:04:37,960
+YOLO, CRNN, RT-DETR, BirdNET, a learned combination
+
+97
+00:04:38,060 --> 00:04:40,560
+and a CRNN with extra datasets.
+
+98
+00:04:41,060 --> 00:04:44,460
+Their job was to locate calls, as opposed to classifying them.
+
+99
+00:04:45,060 --> 00:04:48,260
+Detector recall increased from 0.17 to 0.45,
+
+100
+00:04:48,360 --> 00:04:50,660
+but the overall gain to the system remained about zero.
+
+101
+00:04:50,860 --> 00:04:52,860
+This showed us that finding more calls
+
+102
+00:04:52,910 --> 00:04:55,160
+does not necessarily mean improving species classification.
+
+103
+00:04:55,560 --> 00:04:56,560
+And why?
+
+104
+00:04:56,760 --> 00:05:00,060
+To understand why, we split the calls into
+
+105
+00:05:00,160 --> 00:05:04,060
+those the detector found and those the detectors missed.
+
+106
+00:05:04,360 --> 00:05:06,660
+The found calls gave −0.008,
+
+107
+00:05:06,760 --> 00:05:10,060
+while the missed calls gained +0.046.
+
+108
+00:05:10,560 --> 00:05:13,260
+Perch was already more confident about the found calls,
+
+109
+00:05:13,360 --> 00:05:15,260
+scoring 5.2 compared to 1.0.
+
+110
+00:05:15,460 --> 00:05:18,260
+This suggested the detectors were finding loud, clear calls
+
+111
+00:05:18,360 --> 00:05:20,060
+that Perch already recognised,
+
+112
+00:05:20,160 --> 00:05:22,160
+and missing faint, overlapping calls.
+
+113
+00:05:22,660 --> 00:05:24,760
+The problem was simply detection,
+
+114
+00:05:24,860 --> 00:05:26,860
+because we needed a way to examine the entire recording
+
+115
+00:05:26,960 --> 00:05:29,660
+without relying on the detector to select the right moments.
+
+116
+00:05:29,960 --> 00:05:33,760
+So all this led to our third innovation: the grid,
+
+117
+00:05:33,960 --> 00:05:36,120
+in which we split each five-second clip
+
+118
+00:05:36,160 --> 00:05:39,160
+into one-second segments with a half-second stride.
+
+119
+00:05:39,260 --> 00:05:41,860
+In total, it gives nine overlapping segments.
+
+120
+00:05:42,160 --> 00:05:44,560
+Each segment goes to the same frozen Perch model.
+
+121
+00:05:44,860 --> 00:05:47,260
+This means every part of the recording gets examined.
+
+122
+00:05:47,560 --> 00:05:49,120
+We then pool the nine predictions
+
+123
+00:05:49,160 --> 00:05:51,260
+and combine them with the full Perch scores,
+
+124
+00:05:51,460 --> 00:05:54,260
+and then add the BirdNET classifier, which is a bird specialist.
+
+125
+00:05:54,960 --> 00:05:58,060
+Compared with the same system without the grid,
+
+126
+00:05:58,260 --> 00:06:00,660
+it adds +0.034 cmAP,
+
+127
+00:06:00,760 --> 00:06:02,860
+with a confidence interval entirely above zero.
+
+128
+00:06:02,960 --> 00:06:04,860
+And this became our final architecture.
+
+129
+00:06:05,551 --> 00:06:07,351
+Here is the final model against the benchmark.
+
+130
+00:06:07,551 --> 00:06:10,751
+cmAP goes from 0.581 to 0.650,
+
+131
+00:06:10,951 --> 00:06:12,851
+which is +0.069,
+
+132
+00:06:12,951 --> 00:06:15,051
+with a confidence interval well above zero.
+
+133
+00:06:15,251 --> 00:06:17,551
+On Jharkhand, the region we never trained on,
+
+134
+00:06:17,651 --> 00:06:19,251
+it gains 0.054.
+
+135
+00:06:19,451 --> 00:06:22,551
+Recall nearly doubles, from 0.31 to 0.57,
+
+136
+00:06:22,751 --> 00:06:25,351
+and F1 goes from 0.44 to 0.68.
+
+137
+00:06:25,751 --> 00:06:29,151
+The final model is best on every column except precision,
+
+138
+00:06:29,251 --> 00:06:31,751
+where learned fusion alone is just ahead.
+
+139
+00:06:32,951 --> 00:06:36,151
+To sum up: learned fusion and close-up views worked.
+
+140
+00:06:36,451 --> 00:06:38,851
+Detectors and source separation did not.
+
+141
+00:06:39,051 --> 00:06:42,151
+And we picked on validation, never on test.
+
+142
+00:06:42,951 --> 00:06:45,551
+Thank you for watching. We're happy to take questions.

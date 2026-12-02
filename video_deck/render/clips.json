@@ -1,0 +1,34 @@
+{
+ "clips": [
+  "../recordings/DL1.mov",
+  "../recordings/DL2.mov",
+  "../recordings/DL3.mov",
+  "../recordings/DL4.mov",
+  "../recordings/DL5.mov"
+ ],
+ "box": [
+  1432,
+  788,
+  448,
+  252
+ ],
+ "radius": 14,
+ "cropTop": 50,
+ "fadeOut": 0.6,
+ "gainDb": [
+  5.7,
+  5.8,
+  6.4,
+  9.3,
+  9.9
+ ],
+ "tags": [
+  "tags/tag1.png",
+  "tags/tag2.png",
+  "tags/tag3.png",
+  "tags/tag4.png",
+  "tags/tag5.png"
+ ],
+ "tagPad": 8,
+ "tagInset": 12
+}

@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAM India Video Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{
+  --bg:#FBFBFA; --card:#FFFFFF; --ink:#2F3437; --ink2:#111111; --mute:#787774; --line:#EAEAEA; --soft:#F7F6F3;
+  --red-bg:#FDEBEC; --red:#9F2F2D; --blue-bg:#E1F3FE; --blue:#1F6C9F; --green-bg:#EDF3EC; --green:#346538; --yel-bg:#FBF3DB; --yel:#956400;
+  --serif:'Newsreader','Lyon Text',Georgia,serif; --sans:'Geist','SF Pro Display','Helvetica Neue',sans-serif; --mono:'Geist Mono','SF Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#EDECE9;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--bg);padding:84px 120px 72px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 85% 8%,rgba(196,170,120,.07),transparent 70%)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;position:relative}
+.tag{font:500 18px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;border-radius:9999px}
+.t-intro{background:var(--blue-bg);color:var(--blue)} .t-data{background:var(--yel-bg);color:var(--yel)}
+.t-base{background:var(--red-bg);color:var(--red)} .t-inno{background:var(--green-bg);color:var(--green)}
+.pg{font:400 18px var(--mono);color:var(--mute)}
+h1{font:400 76px/1.06 var(--serif);letter-spacing:-.03em;color:var(--ink2);position:relative}
+h2{font:400 64px/1.08 var(--serif);letter-spacing:-.025em;color:var(--ink2);margin-bottom:14px;position:relative}
+.sub{font:400 30px/1.45 var(--sans);color:var(--mute);max-width:1500px;position:relative}
+.body{flex:1;display:flex;gap:48px;margin-top:40px;position:relative;min-height:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px 36px}
+.lbl{font:500 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.big{font:400 64px/1 var(--serif);letter-spacing:-.03em;color:var(--ink2)}
+.txt{font:400 28px/1.5 var(--sans)}
+.small{font:400 22px/1.5 var(--sans);color:var(--mute)}
+b,strong{font-weight:600;color:var(--ink2)}
+.eq{font:400 30px/1.6 var(--mono);color:var(--ink2);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:20px 26px}
+.eq .c{color:var(--mute);font-size:.8em}
+.eq.s{font-size:25px;line-height:1.7}
+.math{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 30px}
+.mrow{display:flex;align-items:center;gap:22px;padding:12px 0;border-bottom:1px solid var(--line)} .mrow:last-child{border:0}
+.mrow .chip{flex:none;width:170px;font:500 16px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.mrow .m{flex:1;color:var(--ink2)} .mrow .m .katex{font-size:38px}
+.mnote{font:400 20px/1.45 var(--sans);color:var(--mute);margin-top:4px}
+.tex .katex{font-size:34px} .tex.sm .katex{font-size:30px}
+table.tight td{font-size:27px;padding:13px 20px} table.tight th{padding:12px 20px;font-size:18px}
+td .small{font-size:18px;line-height:1.3}
+.cnt{font:400 18px var(--sans);color:var(--mute);margin-left:8px}
+table.t6 td{font-size:27px;padding:13px 18px} table.t6 th{padding:10px 18px}
+.math{display:flex;flex-direction:column;justify-content:space-between}
+.math .mrow{padding:16px 0}
+.bad{background:var(--red-bg);color:var(--red);font-weight:600;border-radius:6px;padding:2px 10px}
+.mel img{object-fit:fill;filter:none}
+.win{background:var(--green-bg);color:var(--green);font-weight:600;border-radius:6px;padding:2px 10px}
+.neg{color:var(--red)} .pos{color:var(--green)}
+ul.pts{list-style:none} ul.pts li{font:400 28px/1.45 var(--sans);padding:14px 0;border-bottom:1px solid var(--line)} ul.pts li:last-child{border:0}
+table{border-collapse:collapse;width:100%}
+th{font:500 20px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:right;padding:18px 22px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{font:400 32px var(--sans);text-align:right;padding:22px 22px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr.final td{background:#F9F9F8}
+.photo{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--soft);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) sepia(.06);display:block}
+.cap{font:400 21px/1.35 var(--sans);color:var(--mute);margin-top:12px}
+.cap i{font-style:italic}
+.credit{position:absolute;left:120px;right:120px;bottom:26px;font:400 14px var(--sans);color:#A3A29E}
+svg text{font-family:var(--sans)}
+.reveal{opacity:0;transform:translateY(12px)}
+.on .reveal{animation:in .6s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes in{to{opacity:1;transform:none}}
+#hint{position:fixed;right:16px;bottom:12px;font:12px var(--mono);color:#9a9994}
+@media print{html,body{overflow:visible;background:none}#viewport{position:static;display:block}#stage{transform:none!important;width:1920px;height:auto}
+ .slide{position:relative;display:flex!important;width:1920px;height:1080px;page-break-after:always}.reveal{opacity:1;transform:none;animation:none}#hint{display:none}
+ @page{size:1920px 1080px;margin:0}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide">
+  <div class="top"><span class="tag t-intro">Introduction</span><span class="pg">01</span></div>
+  <h1 class="reveal" style="font-size:104px;max-width:1500px;margin-top:20px">Which species are calling?</h1>
+  <p class="sub reveal" style="--i:1;margin-top:22px;font-size:34px">Naming every species in 5-second clips of Indian field recordings, using a frozen Perch 2.0 sound model and new ways to look at overlapping calls.</p>
+  <div class="body" style="gap:24px;margin-top:56px">
+    <div class="reveal" style="--i:2;flex:1;display:flex;flex-direction:column"><div class="photo" style="flex:1"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dancing_Streaked_Laughingthrush.jpg/960px-Dancing_Streaked_Laughingthrush.jpg" alt="Streaked laughingthrush"></div><div class="cap">Streaked laughingthrush · bird</div></div>
+    <div class="reveal" style="--i:3;flex:1;display:flex;flex-direction:column"><div class="photo" style="flex:1"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/White-cheeked_barbet_Christ_University_-_Birdwalk_%282%29.jpg/960px-White-cheeked_barbet_Christ_University_-_Birdwalk_%282%29.jpg" alt="White-cheeked barbet"></div><div class="cap">White-cheeked barbet · bird</div></div>
+    <div class="reveal" style="--i:4;flex:1;display:flex;flex-direction:column"><div class="photo" style="flex:1"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Indian_pitta_%28Pitta_brachyura%29_Photograph_by_Shantanu_Kuveskar.jpg" alt="Indian pitta"></div><div class="cap">Indian pitta · bird</div></div>
+    <div class="reveal" style="--i:5;flex:1;display:flex;flex-direction:column"><div class="photo" style="flex:1"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Raorchestes_beddomi.jpg/960px-Raorchestes_beddomi.jpg" alt="Beddome's bush frog"></div><div class="cap">Beddome's bush frog · frog</div></div>
+    <div class="reveal" style="--i:6;flex:1;display:flex;flex-direction:column"><div class="photo" style="flex:1"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Macaca_mulatta_%2822886604281%29.jpg/960px-Macaca_mulatta_%2822886604281%29.jpg" alt="Rhesus macaque"></div><div class="cap">Rhesus macaque · mammal</div></div>
+  </div>
+  <div class="credit">Photos: Wikimedia Commons. Mildeep, Rehman Abubakr, Shantanu Kuveskar, Davidvraju (CC BY-SA 4.0); Donald Hobern (CC BY 2.0). All five species are in our dataset.</div>
+</section>
+
+<!-- 2 TASK -->
+<section class="slide">
+  <div class="top"><span class="tag t-intro">Introduction</span><span class="pg">02</span></div>
+  <h2 class="reveal">Input: 5 s of audio. Output: which of 362 species are in it.</h2>
+  <p class="sub reveal" style="--i:1">A multi-label problem: a clip can hold zero, one or several species at once.</p>
+  <div class="body" style="align-items:center;gap:40px">
+    <div class="reveal" style="--i:2;flex:1.35">
+      <div class="lbl">Input · a real 5 s test clip from Kerala (log-mel, as Perch sees it)</div>
+      <div class="photo" style="height:330px"><img src="img/overlap_clip_mel.png" alt="Log-mel spectrogram of a 5 second test clip with three labelled species" style="object-fit:contain;background:#fff;filter:none"></div>
+    </div>
+    <svg class="reveal" style="--i:3;flex:none" width="120" height="60" viewBox="0 0 120 60"><path d="M4 30H104M90 14l18 16-18 16" fill="none" stroke="#2F3437" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="reveal card" style="--i:4;flex:.9">
+      <div class="lbl">Output · one score per species</div>
+      <ul class="pts">
+        <li style="display:flex;justify-content:space-between">Common tailorbird <span class="win">present</span></li>
+        <li style="display:flex;justify-content:space-between">Loten's sunbird <span class="win">present</span></li>
+        <li style="display:flex;justify-content:space-between">Black-hooded oriole <span class="win">present</span></li>
+        <li style="display:flex;justify-content:space-between;color:var(--mute)">359 other species <span>absent</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card reveal" style="--i:5;margin-top:36px;padding:22px 32px"><span class="txt"><b>Main metric, cmAP:</b> for each species, how well the clips that contain it are ranked above the clips that don't, averaged over species. We also report precision, recall and F1.</span></div>
+</section>
+
+<!-- 3 DATASET -->
+<section class="slide">
+  <div class="top"><span class="tag t-data">Dataset</span><span class="pg">03</span></div>
+  <h2 class="reveal">India Ecoacoustics Network recordings</h2>
+  <div class="body" style="flex-direction:column;gap:28px;margin-top:28px">
+    <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr 1.3fr;gap:24px">
+      <div class="card reveal" style="--i:1"><div class="lbl">Recordings</div><div class="big">1,703</div><div class="small">10-minute files · 22 states · 35 volunteers</div></div>
+      <div class="card reveal" style="--i:2"><div class="lbl">Labelled calls</div><div class="big">~36k</div><div class="small">time–frequency boxes</div></div>
+      <div class="card reveal" style="--i:3"><div class="lbl">Clips</div><div class="big">67.5k</div><div class="small">5 s windows</div></div>
+      <div class="card reveal" style="--i:4"><div class="lbl">Species</div><div class="big">362</div><div class="small">321 birds · 23 frogs · 16 mammals · 2 other</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0">
+      <div class="card reveal" style="--i:5">
+        <div class="lbl">What we noticed</div>
+        <ul class="pts">
+          <li><b>46%</b> of clips have no labelled call</li>
+          <li><b>Half</b> the species have fewer than 20 labelled calls</li>
+          <li><b>14%</b> of labelled clips hold 2+ species at once</li>
+          <li>Volunteers boxed only their target species, so labels are incomplete</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--i:6">
+        <div class="lbl">Splits · 5 s clips</div>
+        <table class="tight">
+          <tr><td>Train</td><td>56,028</td></tr>
+          <tr><td>Validation</td><td>7,972</td></tr>
+          <tr><td>Test</td><td>2,757</td></tr>
+          <tr><td>Jharkhand <span class="small">(unseen region)</span></td><td>791</td></tr>
+        </table>
+        <p class="small" style="margin-top:14px">Split <b>by volunteer</b>, so no recording site appears in two splits. Jharkhand is held out entirely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PERCH -->
+<section class="slide">
+  <div class="top"><span class="tag t-base">Baseline</span><span class="pg">04</span></div>
+  <h2 class="reveal">Closest state of the art: Google's Perch 2.0</h2>
+  <p class="sub reveal" style="--i:1">State of the art on the BirdSet and BEANS benchmarks. We use it <b>frozen</b>: no fine-tuning.</p>
+  <svg class="reveal" style="--i:2;margin-top:44px" width="1680" height="300" viewBox="0 0 1680 300">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2F3437"/></marker></defs>
+    <g font-size="26" fill="#2F3437">
+      <rect x="0" y="70" width="270" height="160" rx="12" fill="#fff" stroke="#EAEAEA"/>
+      <image href="img/wave_input.png" x="12" y="82" width="246" height="136" preserveAspectRatio="none"/>
+      <text x="135" y="270" text-anchor="middle" font-size="24" fill="#787774">5 s audio, 32 kHz</text>
+      <line x1="280" y1="150" x2="340" y2="150" stroke="#2F3437" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="350" y="70" width="270" height="160" rx="12" fill="#F7F6F3" stroke="#EAEAEA"/>
+      <image href="img/logmel_input.png" x="356" y="76" width="258" height="148" preserveAspectRatio="none"/>
+      <text x="485" y="270" text-anchor="middle" font-size="24" fill="#787774">log-mel 128 × 500</text>
+      <line x1="630" y1="150" x2="690" y2="150" stroke="#2F3437" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M700 60 L960 100 L960 200 L700 240 Z" fill="#E1F3FE" stroke="#1F6C9F" stroke-width="2"/>
+      <text x="830" y="145" text-anchor="middle" font-size="30" font-weight="600" fill="#1F6C9F">EfficientNet-B3</text>
+      <text x="830" y="180" text-anchor="middle" font-size="24" fill="#1F6C9F">12 M parameters</text>
+      <line x1="970" y1="150" x2="1030" y2="150" stroke="#2F3437" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="1040" y="40" width="44" height="220" rx="8" fill="#fff" stroke="#2F3437" stroke-width="2"/>
+      <text x="1062" y="290" text-anchor="middle" font-size="24" fill="#787774">embedding 1536</text>
+      <line x1="1094" y1="150" x2="1154" y2="150" stroke="#2F3437" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="1164" y="70" width="500" height="160" rx="12" fill="#fff" stroke="#EAEAEA"/>
+      <text x="1414" y="138" text-anchor="middle" font-size="30" font-weight="600">Linear classifier</text>
+      <text x="1414" y="178" text-anchor="middle" font-size="24" fill="#787774">14,795 classes (species + sound events)</text>
+    </g>
+  </svg>
+  <p class="small reveal" style="--i:3;margin-top:6px">Left: a real 5 s clip from our test set (Kerala) and the exact log-mel image Perch receives: 20 ms frames every 10 ms, 128 mel bands, 60 Hz–16 kHz.</p>
+  <div class="reveal" style="--i:4;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1fr;gap:20px;margin-top:30px">
+    <div class="card"><div class="lbl">Pretraining data</div><div class="big">1.54 M</div><div class="small">recordings · 14,795 classes</div></div>
+    <div class="card"><div class="lbl">Xeno-canto</div><div class="big" style="font-size:52px">896k</div><div class="small">bird recordings</div></div>
+    <div class="card"><div class="lbl">iNaturalist</div><div class="big" style="font-size:52px">572k</div><div class="small">all animal sounds</div></div>
+    <div class="card"><div class="lbl">Tierstimmen&shy;archiv</div><div class="big" style="font-size:52px">34k</div><div class="small">animal sound archive</div></div>
+    <div class="card"><div class="lbl">FSD50K</div><div class="big" style="font-size:52px">41k</div><div class="small">general sound events</div></div>
+  </div>
+  <div class="credit">van Merriënboer et al., "Perch 2.0: The Bittern Lesson for Bioacoustics", arXiv 2508.04665. Losses on the next slide.</div>
+</section>
+
+<!-- 5 THE BENCHMARK -->
+<section class="slide">
+  <div class="top"><span class="tag t-base">Baseline</span><span class="pg">05</span></div>
+  <h2 class="reveal">The benchmark: Perch 2.0, used as it is</h2>
+  <p class="sub reveal" style="--i:1">How it was trained, and how it scores on our data (the 341 of our 362 species it has outputs for).</p>
+  <div class="body" style="gap:40px;margin-top:34px">
+    <div class="math reveal" style="--i:2;flex:1.25">
+      <div class="lbl">Training losses</div>
+      <div class="mrow"><div class="chip">1 · Species</div><div><div class="m" data-tex="\mathcal{L}_{\text{species}} = -\sum_{j} \frac{y_j}{k}\,\log \operatorname{softmax}(z)_j"></div><div class="mnote">softmax cross-entropy; the <i>k</i> species in a clip share the target equally</div></div></div>
+      <div class="mrow"><div class="chip">2 · Self-distillation</div><div><div class="m" data-tex="\mathcal{L}_{\text{distill}} = -\sum_{j} \operatorname{sg}(q_j)\,\log \operatorname{softmax}(z)_j"></div><div class="mnote"><i>q</i>: a prototype classifier's prediction; sg = stop-gradient</div></div></div>
+      <div class="mrow"><div class="chip">3 · Source</div><div><div class="m" data-tex="\mathcal{L}_{\text{source}} = -\log \operatorname{softmax}(u)_{r}"></div><div class="mnote"><i>r</i>: which of 1.5 M recordings the clip came from (self-supervised)</div></div></div>
+      <div class="mrow"><div class="chip">Total</div><div><div class="m tex sm" data-tex="\mathcal{L} = \mathcal{L}_{\text{species}} + 0.11\,\mathcal{L}_{\text{source}} \;\;\longrightarrow\;\; \mathcal{L}_{\text{species}} + 4.22\,\mathcal{L}_{\text{distill}}"></div><div class="mnote">phase 1 → phase 2. The paper gives the losses in words; equations in our notation.</div></div></div>
+    </div>
+    <div class="card reveal" style="--i:3;flex:.85;display:flex;flex-direction:column">
+      <div class="lbl">Perch 2.0 on our data</div>
+      <table class="tight">
+        <tr><th></th><th>Test</th><th>Jharkhand</th></tr>
+        <tr><td>cmAP</td><td><b>0.581</b></td><td>0.418</td></tr>
+        <tr><td>Precision</td><td>0.78</td><td>0.50</td></tr>
+        <tr><td>Recall</td><td>0.31</td><td>0.34</td></tr>
+        <tr><td>F1</td><td>0.44</td><td>0.40</td></tr>
+      </table>
+      <p class="small" style="margin-top:14px">Validation cmAP 0.515. Precision, recall and F1 use one threshold set on validation.</p>
+      <p class="txt" style="margin-top:auto">Precise, but it misses about <b>7 in 10</b> species present. <b>This is the number to beat.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 FAILURE -->
+<section class="slide">
+  <div class="top"><span class="tag t-base">Baseline</span><span class="pg">06</span></div>
+  <h2 class="reveal">Where Perch fails</h2>
+  <p class="sub reveal" style="--i:1">Perch 2.0 alone on our test clips, broken down. <span class="bad" style="font-size:24px">Red</span> marks the weak spots.</p>
+  <div class="body" style="gap:32px;margin-top:26px">
+    <div class="card reveal" style="--i:2;flex:1.75;padding:16px 28px">
+      <table class="tight t6" style="margin-top:0">
+        <tr><th>Slice</th><th>cmAP</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+        <tr class="final"><td>All test clips <span class="cnt">2,756 clips</span></td><td>0.581</td><td>0.78</td><td>0.31</td><td>0.44</td></tr>
+        <tr><td>Unseen region (Jharkhand) <span class="cnt">773 clips</span></td><td><span class="bad">0.418</span></td><td><span class="bad">0.50</span></td><td>0.34</td><td>0.40</td></tr>
+        <tr><td>No overlap <span class="cnt">1,287 clips</span></td><td>—</td><td>0.78</td><td>0.23</td><td>0.36</td></tr>
+        <tr><td>Species overlap in time only <span class="cnt">83 clips</span></td><td>—</td><td>0.85</td><td><span class="bad">0.16</span></td><td><span class="bad">0.26</span></td></tr>
+        <tr><td>Overlap in time and frequency <span class="cnt">285 clips</span></td><td>—</td><td>0.96</td><td>0.48</td><td>0.64</td></tr>
+        <tr><td>Birds <span class="cnt">68 species</span></td><td>0.610</td><td>0.83</td><td>0.30</td><td>0.44</td></tr>
+        <tr><td>Frogs <span class="cnt">3 species</span></td><td><span class="bad">0.346</span></td><td><span class="bad">0.09</span></td><td><span class="bad">0.03</span></td><td><span class="bad">0.04</span></td></tr>
+        <tr><td>Mammals <span class="cnt">5 species</span></td><td><span class="bad">0.414</span></td><td>0.96</td><td>0.86</td><td>0.90</td></tr>
+        <tr><td>Rare species <span class="cnt">&lt; 20 labelled calls · 20 species</span></td><td>0.544</td><td>0.64</td><td><span class="bad">0.06</span></td><td><span class="bad">0.11</span></td></tr>
+      </table>
+    </div>
+    <div class="reveal" style="--i:3;flex:.8;display:flex;flex-direction:column;gap:20px">
+      <div class="card"><div class="lbl">Overlap</div><div class="txt">Recall falls to <b>0.16</b> when another species calls at the same time.</div></div>
+      <div class="card"><div class="lbl">Frogs and rare species</div><div class="txt">Almost never detected: recall <b>0.03</b> and <b>0.06</b>.</div></div>
+      <div class="card"><div class="lbl">New region</div><div class="txt">False alarms on empty clips: <b>30%</b> in Jharkhand vs 6.5% on test.</div></div>
+    </div>
+  </div>
+  <div class="credit">Precision, recall and F1 at one threshold set on validation. Overlap slices are clips, so cmAP is not defined there. Post hoc breakdown of saved Perch scores; nothing refitted.</div>
+</section>
+
+<!-- 7 LF-1 -->
+<section class="slide">
+  <div class="top"><span class="tag t-inno">Innovation 1</span><span class="pg">07</span></div>
+  <h2 class="reveal">Learned fusion: when to trust Perch, when to trust our head</h2>
+  <p class="sub reveal" style="--i:1">Perch knows birds worldwide. Our head (a logistic layer on Perch's embedding, trained on our data) knows Indian frogs and local calls. Learn, per species, how much to trust each.</p>
+  <div class="body" style="gap:44px">
+    <div style="flex:1.2;display:flex;flex-direction:column;gap:24px">
+      <svg class="reveal" style="--i:2" width="980" height="250" viewBox="0 0 980 250">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2F3437"/></marker></defs>
+        <g font-size="26">
+          <rect x="0" y="20" width="300" height="80" rx="10" fill="#E1F3FE" stroke="#1F6C9F"/><text x="150" y="70" text-anchor="middle" fill="#1F6C9F" font-weight="600">Perch logit P</text>
+          <rect x="0" y="150" width="300" height="80" rx="10" fill="#FBF3DB" stroke="#956400"/><text x="150" y="200" text-anchor="middle" fill="#956400" font-weight="600">Our head logit H</text>
+          <path d="M310 60 C380 60 380 125 440 125 M310 190 C380 190 380 125 440 125" fill="none" stroke="#2F3437" stroke-width="3" marker-end="url(#ar2)"/>
+          <rect x="450" y="75" width="270" height="100" rx="10" fill="#fff" stroke="#2F3437" stroke-width="2"/><text x="585" y="118" text-anchor="middle" font-weight="600" fill="#111">learned weights</text><text x="585" y="152" text-anchor="middle" font-size="22" fill="#787774">per species, ≥ 0</text>
+          <line x1="730" y1="125" x2="800" y2="125" stroke="#2F3437" stroke-width="3" marker-end="url(#ar2)"/>
+          <text x="815" y="134" font-weight="600" fill="#111">score s<tspan font-size="18" dy="6">j</tspan></text>
+        </g>
+      </svg>
+      <div class="math reveal" style="--i:3">
+        <div class="mrow"><div class="chip">Score</div><div><div class="m" data-tex="s_j = a_j P_j + c_j H_j + b_j, \quad a_j, c_j \ge 0"></div></div></div>
+        <div class="mrow"><div class="chip">Loss</div><div><div class="m tex sm" data-tex="\mathcal{L}_j = \mathrm{BCE}_w(s_j, y_j) + \lambda \,\lVert (a_j, c_j) - (a, c)_{\text{taxon}} \rVert^2"></div><div class="mnote">class-weighted binary cross-entropy; rare species borrow their taxon's weights; λ picked on validation</div></div></div>
+      </div>
+    </div>
+    <div class="card reveal" style="--i:4;flex:.8">
+      <div class="lbl">Test, 341 species</div>
+      <table>
+        <tr><th></th><th>Perch</th><th>LF-1</th></tr>
+        <tr><td>Precision</td><td>0.78</td><td><b>0.88</b></td></tr>
+        <tr><td>Recall</td><td>0.31</td><td><b>0.49</b></td></tr>
+        <tr><td>F1</td><td>0.44</td><td><b>0.63</b></td></tr>
+      </table>
+      <p class="small" style="margin-top:18px">Same precision or better, and it finds far more of the species present.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 CALL BRANCH -->
+<section class="slide">
+  <div class="top"><span class="tag t-inno">Innovation 2</span><span class="pg">08</span></div>
+  <h2 class="reveal">Look at each call on its own</h2>
+  <p class="sub reveal" style="--i:1">Give Perch a close-up of every call, with the rest of the clip turned down, then add those scores to the fusion.</p>
+  <svg class="reveal" style="--i:2;margin-top:36px" width="1680" height="390" viewBox="0 0 1680 390">
+    <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2F3437"/></marker></defs>
+    <g font-size="26">
+      <rect x="0" y="130" width="250" height="120" rx="12" fill="#fff" stroke="#EAEAEA"/><text x="125" y="200" text-anchor="middle" fill="#111" font-weight="600">5 s clip</text>
+      <path d="M260 190 C320 190 320 60 380 60" fill="none" stroke="#2F3437" stroke-width="3" marker-end="url(#ar3)"/>
+      <path d="M260 190 C320 190 320 300 380 300" fill="none" stroke="#2F3437" stroke-width="3" marker-end="url(#ar3)"/>
+      <rect x="390" y="20" width="560" height="80" rx="10" fill="#E1F3FE" stroke="#1F6C9F"/><text x="670" y="70" text-anchor="middle" fill="#1F6C9F" font-weight="600">Whole clip → Perch + our head</text>
+      <rect x="390" y="230" width="230" height="140" rx="10" fill="#EDF3EC" stroke="#346538"/><text x="505" y="290" text-anchor="middle" fill="#346538" font-weight="600">where are</text><text x="505" y="324" text-anchor="middle" fill="#346538" font-weight="600">the calls?</text>
+      <line x1="625" y1="300" x2="670" y2="300" stroke="#2F3437" stroke-width="3" marker-end="url(#ar3)"/>
+      <g><rect x="680" y="240" width="100" height="40" rx="6" fill="#fff" stroke="#346538"/><rect x="680" y="290" width="100" height="40" rx="6" fill="#fff" stroke="#346538"/><rect x="680" y="340" width="100" height="22" rx="6" fill="#fff" stroke="#346538" stroke-dasharray="4 4"/></g>
+      <text x="730" y="225" text-anchor="middle" font-size="22" fill="#787774">one view per call</text>
+      <line x1="790" y1="300" x2="830" y2="300" stroke="#2F3437" stroke-width="3" marker-end="url(#ar3)"/>
+      <rect x="840" y="260" width="110" height="80" rx="10" fill="#E1F3FE" stroke="#1F6C9F"/><text x="895" y="308" text-anchor="middle" fill="#1F6C9F" font-weight="600">Perch</text>
+      <line x1="955" y1="300" x2="995" y2="300" stroke="#2F3437" stroke-width="3" marker-end="url(#ar3)"/>
+      <rect x="1005" y="255" width="230" height="90" rx="10" fill="#fff" stroke="#2F3437" stroke-width="2"/><text x="1120" y="300" text-anchor="middle" fill="#111" font-weight="600">max &amp; mean</text><text x="1120" y="330" text-anchor="middle" font-size="22" fill="#787774">over calls</text>
+      <path d="M960 60 C1290 60 1290 180 1340 180 M1240 300 C1290 300 1290 200 1340 200" fill="none" stroke="#2F3437" stroke-width="3" marker-end="url(#ar3)"/>
+      <rect x="1350" y="135" width="320" height="110" rx="12" fill="#fff" stroke="#2F3437" stroke-width="2"/><text x="1510" y="182" text-anchor="middle" fill="#111" font-weight="600">learned fusion</text><text x="1510" y="218" text-anchor="middle" font-size="22" fill="#787774">→ 362 species scores</text>
+    </g>
+  </svg>
+  <div class="reveal" style="--i:3;display:flex;gap:24px;margin-top:30px">
+    <div class="card" style="flex:1.2"><div class="lbl">Proof of idea · calls marked by humans</div><div class="txt">Using the human-drawn call boxes for timing: <span class="win">+0.063 cmAP</span>, the biggest gain of the project.</div></div>
+    <div class="card" style="flex:1"><div class="lbl">The catch</div><div class="txt">At test time there are no human boxes. Something has to find the calls.</div></div>
+  </div>
+</section>
+
+<!-- 9 DETECTORS -->
+<section class="slide">
+  <div class="top"><span class="tag t-inno">Innovation 2 · what failed</span><span class="pg">09</span></div>
+  <h2 class="reveal">Six trained call detectors. No gain.</h2>
+  <p class="sub reveal" style="--i:1">YOLO, CRNN, RT-DETR, BirdNET as a detector, a learned combination, and CRNN with extra data.</p>
+  <div class="body" style="gap:40px;align-items:center">
+    <svg class="reveal card" style="--i:2;flex:none;padding:0" width="1100" height="560" viewBox="0 0 1100 560">
+      <g font-size="22" fill="#787774">
+        <line x1="110" y1="470" x2="1060" y2="470" stroke="#EAEAEA" stroke-width="2"/>
+        <line x1="110" y1="40" x2="110" y2="470" stroke="#EAEAEA" stroke-width="2"/>
+        <!-- y: gain -0.01..0.07 -> 470..70 ; scale 5000 px per unit: y = 420 - gain*5000  (0 at 420) -->
+        <line x1="110" y1="420" x2="1060" y2="420" stroke="#C9C7C1" stroke-width="2" stroke-dasharray="6 6"/>
+        <text x="96" y="428" text-anchor="end">0</text><text x="96" y="328" text-anchor="end">+0.02</text><text x="96" y="228" text-anchor="end">+0.04</text><text x="96" y="128" text-anchor="end">+0.06</text>
+        <line x1="110" y1="320" x2="1060" y2="320" stroke="#F1F0ED"/><line x1="110" y1="220" x2="1060" y2="220" stroke="#F1F0ED"/><line x1="110" y1="120" x2="1060" y2="120" stroke="#F1F0ED"/>
+        <!-- x: recall 0..1 -> 110..1010 -->
+        <text x="110" y="502" text-anchor="middle">0</text><text x="335" y="502" text-anchor="middle">0.25</text><text x="560" y="502" text-anchor="middle">0.5</text><text x="785" y="502" text-anchor="middle">0.75</text><text x="1010" y="502" text-anchor="middle">1.0</text>
+        <text x="585" y="542" text-anchor="middle" fill="#2F3437">share of human-labelled calls the detector finds (test recall)</text>
+        <text x="30" y="255" text-anchor="middle" fill="#2F3437" transform="rotate(-90 30 255)">gain in cmAP</text>
+      </g>
+      <g fill="#2F3437" stroke="#fff" stroke-width="3">
+        <circle cx="263" cy="435" r="11"/><circle cx="389" cy="385" r="11"/><circle cx="488" cy="440" r="11"/><circle cx="497" cy="410" r="11"/><circle cx="506" cy="395" r="11"/><circle cx="515" cy="395" r="11"/>
+        <circle cx="1010" cy="105" r="13" fill="#346538"/>
+      </g>
+      <g font-size="22" fill="#2F3437">
+        <text x="263" y="466" text-anchor="middle">RT-DETR</text>
+        <text x="389" y="366" text-anchor="middle">robust CRNN</text>
+        <text x="536" y="404">YOLO + CRNN · combiner · extra data</text>
+        <text x="488" y="474" text-anchor="middle">BirdNET</text>
+        <text x="1000" y="80" text-anchor="end" fill="#346538" font-weight="600">human call boxes  +0.063</text>
+      </g>
+    </svg>
+    <div class="reveal" style="--i:3;flex:1;display:flex;flex-direction:column;gap:24px">
+      <div class="card"><div class="lbl">Recall</div><div class="big">0.17 → 0.45</div></div>
+      <div class="card"><div class="lbl">Full-system gain</div><div class="big">≈ 0</div><div class="small">−0.004 to +0.007, none significant</div></div>
+      <p class="txt">Finding more calls did not help. <b>So recall was not the problem.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 WHY -->
+<section class="slide">
+  <div class="top"><span class="tag t-inno">Innovation 2 · what we learned</span><span class="pg">10</span></div>
+  <h2 class="reveal">Why: detectors find the calls Perch already hears</h2>
+  <p class="sub reveal" style="--i:1">We split the human-labelled calls into those a detector found and those it missed, and ran each set through the same system.</p>
+  <div class="body" style="gap:32px">
+    <div class="card reveal" style="--i:2;flex:1">
+      <div class="lbl">cmAP gain from the call branch</div>
+      <svg width="760" height="410" viewBox="0 0 760 410">
+        <line x1="40" y1="250" x2="740" y2="250" stroke="#C9C7C1" stroke-width="2" stroke-dasharray="6 6"/>
+        <path d="M120 250 V285 a4 4 0 0 0 4 4 H286 a4 4 0 0 0 4 -4 V250Z" fill="#9F2F2D"/>
+        <path d="M440 250 V27 a4 4 0 0 1 4 -4 H606 a4 4 0 0 1 4 4 V250Z" fill="#346538"/>
+        <g font-size="40" fill="#111" text-anchor="middle"><text x="205" y="230">−0.008</text><text x="525" y="70" fill="#fff">+0.046</text></g>
+        <g font-size="26" fill="#2F3437" text-anchor="middle"><text x="205" y="340">calls the detector</text><text x="205" y="372"><tspan font-weight="600">found</tspan></text><text x="525" y="340">calls the detector</text><text x="525" y="372"><tspan font-weight="600">missed</tspan></text></g>
+      </svg>
+    </div>
+    <div class="reveal" style="--i:3;flex:.85;display:flex;flex-direction:column;gap:24px">
+      <div class="card"><div class="lbl">Perch's confidence before the close-up</div>
+        <div style="display:flex;gap:40px;align-items:baseline;margin-top:8px"><div><div class="big">5.2</div><div class="small">found calls</div></div><div><div class="big">1.0</div><div class="small">missed calls</div></div></div>
+        <div class="small" style="margin-top:12px">median whole-clip logit for that species</div></div>
+      <div class="card"><div class="txt">Detectors pick <b>loud, clear calls</b>, which Perch already gets right. The value is in <b>faint and overlapping calls</b>, which detectors skip.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 GRID -->
+<section class="slide">
+  <div class="top"><span class="tag t-inno">Innovation 3</span><span class="pg">11</span></div>
+  <h2 class="reveal">Drop the detector: look everywhere</h2>
+  <p class="sub reveal" style="--i:1">Cut every clip into 1 s pieces every 0.5 s (9 per clip). Each piece gets the same close-up treatment. Nothing can be skipped.</p>
+  <div class="body" style="flex-direction:column;gap:28px;margin-top:30px">
+    <div class="reveal" style="--i:2;position:relative;height:300px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff">
+      <img src="img/clip_strip.png" alt="Spectrogram of the Kerala test clip" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;opacity:.6">
+      <svg style="position:absolute;inset:0" width="100%" height="100%" viewBox="0 0 1680 300" preserveAspectRatio="none">
+        <g fill="rgba(255,255,255,.55)" stroke-width="4">
+          <rect x="4" y="10" width="328" height="34" rx="6" stroke="#346538"/><rect x="172" y="52" width="328" height="34" rx="6" stroke="#1F6C9F"/>
+          <rect x="340" y="10" width="328" height="34" rx="6" stroke="#346538"/><rect x="508" y="52" width="328" height="34" rx="6" stroke="#1F6C9F"/>
+          <rect x="676" y="10" width="328" height="34" rx="6" stroke="#346538"/><rect x="844" y="52" width="328" height="34" rx="6" stroke="#1F6C9F"/>
+          <rect x="1012" y="10" width="328" height="34" rx="6" stroke="#346538"/><rect x="1180" y="52" width="328" height="34" rx="6" stroke="#1F6C9F"/>
+          <rect x="1348" y="10" width="328" height="34" rx="6" stroke="#346538"/>
+        </g>
+        <g font-size="22" fill="#2F3437" font-family="Geist Mono, monospace"><text x="10" y="290">0 s</text><text x="1670" y="290" text-anchor="end">5 s</text></g>
+      </svg>
+    </div>
+    <div style="display:flex;gap:28px">
+      <div class="math reveal" style="--i:3;flex:1.4">
+        <div class="m tex sm" style="padding:8px 0" data-tex="s_j = a P_j + c H_j + d \max_k G_{jk} + e \,\operatorname{mean}_k G_{jk} + f B_j + b"></div>
+        <div class="mnote">P: Perch · H: our head · G<sub>k</sub>: Perch on grid piece k · B: BirdNET · weights ≥ 0 per species, same loss as Innovation 1</div>
+      </div>
+      <div class="card reveal" style="--i:4;flex:1"><div class="lbl">Grid vs same system without it</div><div class="big pos">+0.034</div><div class="small">95% CI [+0.011, +0.045] · first call branch without human timing to pass our rule</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 RESULTS -->
+<section class="slide">
+  <div class="top"><span class="tag t-inno">Results</span><span class="pg">12</span></div>
+  <h2 class="reveal">Final model vs the benchmark</h2>
+  <p class="sub reveal" style="--i:1">Test set, the 341 species Perch can score. Jharkhand = region never seen in training.</p>
+  <div class="card reveal" style="--i:2;margin-top:34px;padding:12px 36px">
+    <table>
+      <tr><th></th><th>cmAP</th><th>Jharkhand cmAP</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
+      <tr><td>Our head alone</td><td>0.398</td><td>0.289</td><td>0.59</td><td>0.41</td><td>0.48</td></tr>
+      <tr><td>Perch 2.0 alone <span class="small">benchmark</span></td><td>0.581</td><td>0.418</td><td>0.78</td><td>0.31</td><td>0.44</td></tr>
+      <tr><td>+ learned fusion (LF-1)</td><td>0.609</td><td>0.422</td><td><span class="win">0.88</span></td><td>0.49</td><td>0.63</td></tr>
+      <tr class="final"><td><b>Final: + 1 s grid + BirdNET</b></td><td><span class="win">0.650</span></td><td><span class="win">0.472</span></td><td>0.86</td><td><span class="win">0.57</span></td><td><span class="win">0.68</span></td></tr>
+    </table>
+  </div>
+  <div class="reveal" style="--i:3;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:28px">
+    <div class="card"><div class="lbl">cmAP vs Perch</div><div class="big pos">+0.069</div><div class="small">95% CI [+0.027, +0.082]</div></div>
+    <div class="card"><div class="lbl">Unseen region vs Perch</div><div class="big pos">+0.054</div><div class="small">95% CI [+0.015, +0.086]</div></div>
+    <div class="card"><div class="lbl">Species found (recall)</div><div class="big">0.31 → 0.57</div><div class="small">at higher precision</div></div>
+  </div>
+</section>
+
+<!-- 13 TAKEAWAYS -->
+<section class="slide">
+  <div class="top"><span class="tag t-inno">Summary</span><span class="pg">13</span></div>
+  <h2 class="reveal">What we learned</h2>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:start;flex:none">
+    <div class="card reveal" style="--i:1"><div class="lbl" style="color:var(--green)">Worked</div><ul class="pts">
+      <li>Learned per-species fusion</li><li>Close-up views of calls</li><li>A fixed 1 s grid instead of a detector</li></ul></div>
+    <div class="card reveal" style="--i:2"><div class="lbl" style="color:var(--red)">Tried, not kept</div><ul class="pts">
+      <li>Mixing augmentation</li><li>Six trained call detectors</li><li>Source separation (MixIT)</li><li>Multi-scale grid, trained crop head</li></ul></div>
+    <div class="card reveal" style="--i:3"><div class="lbl" style="color:var(--blue)">Next</div><ul class="pts">
+      <li>A detector trained to find what Perch is <b>unsure</b> about</li><li>Labelled data from more sites</li></ul></div>
+  </div>
+  <p class="txt reveal" style="--i:4;margin-top:48px">Every decision rule was written down before its result; the final model was picked on validation, never on test.</p>
+</section>
+
+</div></div>
+<div id="hint">← → to move</div>
+<script>
+const S=[...document.querySelectorAll('.slide')],st=document.getElementById('stage');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k})`}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
+addEventListener('click',e=>{show(e.clientX>innerWidth/2?i+1:i-1)});
+addEventListener('resize',fit);addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
+fit();show(i);
+function tex(){if(!window.katex)return setTimeout(tex,60);document.querySelectorAll('[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:false,throwOnError:false}))}
+addEventListener('DOMContentLoaded',tex);
+</script>
+</body>
+</html>

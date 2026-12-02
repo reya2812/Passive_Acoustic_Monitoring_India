@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAM India Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<style>
+:root{
+  --bg:#F7F6F3;--card:#FFFFFF;--ink:#2F3437;--mut:#787774;--faint:#B9B7B1;--line:#E6E4DF;
+  --blue:#1F6C9F;--blueb:#E1F3FE;--red:#9F2F2D;--redb:#FDEBEC;--green:#346538;--greenb:#EDF3EC;--yel:#956400;--yelb:#FBF3DB;
+  --sans:'Geist','Helvetica Neue',sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'Geist Mono','SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1b1a;overflow:hidden}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;background:var(--bg);overflow:hidden;color:var(--ink);font-family:var(--sans);font-size:28px;line-height:1.35;flex:none}
+.abs{position:absolute}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.serif{font-family:var(--serif);font-weight:400}
+.mono{font-family:var(--mono)}
+.mut{color:var(--mut)}
+.kick{position:absolute;left:120px;top:78px;font:500 21px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.h{position:absolute;left:120px;top:112px;width:1680px;font:400 72px/1.06 var(--serif);letter-spacing:-.02em}
+.sub{position:absolute;left:122px;top:196px;width:1600px;font-size:28px;color:var(--mut)}
+.card{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ch{display:inline-block;white-space:pre}
+.tag{display:inline-block;font:500 17px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.t-blue{background:var(--blueb);color:var(--blue)}.t-red{background:var(--redb);color:var(--red)}
+.t-green{background:var(--greenb);color:var(--green)}.t-yel{background:var(--yelb);color:var(--yel)}.t-grey{background:#EFEEEA;color:var(--mut)}
+.big{font:400 110px/1 var(--serif);letter-spacing:-.02em}
+.lbl{font:500 18px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.yel{color:var(--yel)}
+.bar{position:absolute;transform-origin:left center;border-radius:0 4px 4px 0}
+.vbar{position:absolute;transform-origin:center bottom;border-radius:4px 4px 0 0}
+.chip{position:absolute;padding:14px 22px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:24px;white-space:nowrap}
+.arrow{stroke:var(--faint);stroke-width:2.5;fill:none}
+.katex{font-size:1em}
+.eq{font-size:36px}
+.blob{position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
+#chrome{position:absolute;left:120px;right:120px;top:20px;height:30px;display:flex;gap:14px;opacity:0}
+#chrome .seg{flex:1;position:relative}
+#chrome .seg span{font:500 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+#chrome .seg i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line);border-radius:2px}
+#chrome .seg b{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);border-radius:2px;transform-origin:left;transform:scaleX(0)}
+#brand{position:absolute;right:120px;top:78px;font:500 17px var(--mono);letter-spacing:.14em;color:var(--faint);text-transform:uppercase;opacity:0}
+/* subtitles: one line, bottom strip left of the face cam, below all slide content (made by render/subs.py) */
+#caps{position:absolute;left:120px;width:1272px;bottom:14px;height:60px;pointer-events:none;z-index:4}
+#caps .cap{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;visibility:hidden}
+#caps .cap span{display:inline-block;padding:6px 18px 7px;border-radius:8px;background:rgba(47,52,55,.9);color:#FAFAF8;font:500 25px/1.3 var(--sans);letter-spacing:.005em;white-space:nowrap}
+body.nosubs #caps{display:none}
+/* player UI (hidden when rendering) */
+#ui{position:fixed;left:0;right:0;bottom:0;padding:14px 22px;display:flex;gap:16px;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font:500 14px var(--mono);transition:opacity .3s}
+#ui button{background:#fff;color:#111;border:0;border-radius:6px;padding:7px 14px;font:600 14px var(--mono);cursor:pointer}
+#ui input{flex:1;accent-color:#fff}
+body.idle #ui{opacity:0}
+body.render #ui{display:none}
+/* face-cam corner: 448x252, 40px from the right and bottom edges. Guide shows in the player only (press c) */
+#cam{position:absolute;right:40px;bottom:40px;width:448px;height:252px;border:2px dashed #C9C7C1;border-radius:14px;display:grid;place-items:center;font:500 16px var(--mono);letter-spacing:.14em;color:#B9B7B1;z-index:5}
+body.render #cam,body.nocam #cam{display:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="blob" id="blobA" style="left:-200px;top:-260px;width:900px;height:900px;background:radial-gradient(circle,rgba(230,205,160,.45),transparent 65%)"></div>
+  <div class="blob" id="blobB" style="left:1300px;top:600px;width:900px;height:900px;background:radial-gradient(circle,rgba(180,205,225,.40),transparent 65%)"></div>
+
+  <!-- ============ 1 · TITLE ============ -->
+  <section class="scene" id="s1">
+    <svg class="abs" width="1920" height="1080" style="left:0;top:0"><path id="s1wave" pathLength="1" fill="none" stroke="#D8D3C8" stroke-width="2.2"/></svg>
+    <div class="abs" style="left:0;right:0;top:214px;height:262px;overflow:hidden;text-align:center"><div class="serif" id="s1title" style="font-size:236px;line-height:1.1;letter-spacing:-.03em">PAM India</div></div>
+    <div class="abs" id="s1full" style="left:0;right:0;top:490px;text-align:center;font-size:44px;font-weight:300;letter-spacing:.01em;white-space:nowrap"><b style="font-weight:600">P</b>assive <b style="font-weight:600">A</b>coustic <b style="font-weight:600">M</b>onitoring</div>
+    <div class="abs" id="s1rule" style="left:910px;top:578px;width:100px;height:2px;background:var(--ink)"></div>
+    <div class="abs mono" id="s1kick" style="left:0;right:0;top:604px;text-align:center;font-size:24px;letter-spacing:.32em;color:var(--mut)">DEEP LEARNING PROJECT</div>
+    <div class="abs" id="s1names" style="left:0;right:0;top:694px;display:flex;justify-content:center;gap:52px;font-size:31px">
+      <span>Aditya Arora</span><span>Reya Saigal</span><span>Rohan Goyal</span><span>Vir Dang</span><span>Vedant Kapoor</span>
+    </div>
+    <div class="abs" style="left:0;right:0;top:790px;text-align:center"><span class="tag t-grey" id="s1group" style="font-size:22px;padding:10px 24px">Group 33</span></div>
+  </section>
+
+  <!-- ============ 2 · TASK ============ -->
+  <section class="scene" id="s2">
+    <div class="kick">01 · Introduction</div>
+    <div class="h" id="s2h">Input: 5 seconds of audio. Output: which of 362 species?</div>
+    <div class="card" id="s2clip" style="left:120px;top:270px;width:1040px;height:500px;padding:20px">
+      <div class="lbl" id="s2l1">A real 5 s test clip from Kerala</div>
+      <svg class="abs" width="1000" height="110" style="left:20px;top:56px"><path id="s2wave" pathLength="1" fill="none" stroke="#9A978F" stroke-width="1.6"/></svg>
+      <div class="abs" id="s2melbox" style="left:20px;top:176px;width:1000px;height:300px;overflow:hidden;border-radius:6px">
+        <img id="s2mel" src="img/v_clip_mel.png" style="width:1000px;height:300px;display:block">
+        <svg class="abs" id="s2boxes" width="1000" height="300" style="left:0;top:0"></svg>
+        <div class="abs" id="s2play" style="left:0;top:0;width:3px;height:300px;background:var(--ink)"></div>
+      </div>
+      <div class="abs lbl" id="s2l2" style="left:20px;top:148px;font-size:14px">as a mel spectrogram · time → · pitch ↑</div>
+    </div>
+    <svg class="abs" width="120" height="40" style="left:1172px;top:500px"><path id="s2arrow" class="arrow" pathLength="1" d="M4 20 H104 M92 8 L106 20 L92 32"/></svg>
+    <div class="abs" id="s2out" style="left:1310px;top:270px;width:500px">
+      <div class="lbl">One yes / no per species</div>
+      <div id="s2dots" style="position:relative;margin-top:16px;width:500px;height:286px"></div>
+      <div id="s2names" style="margin-top:6px;font-size:23px;line-height:1.45"></div>
+    </div>
+    <div class="abs" id="s2metric" style="left:120px;top:870px;width:1270px;display:flex;gap:28px;align-items:baseline">
+      <span class="tag t-blue">Main metric · cmAP</span>
+      <span style="font-size:28px">For each species: are the clips that contain it ranked above the clips that don't? Averaged over species.</span>
+    </div>
+  </section>
+
+  <!-- ============ 3 · DATASET ============ -->
+  <section class="scene" id="s3">
+    <div class="kick">02 · Dataset</div>
+    <div class="h">India Ecoacoustics Network</div>
+    <div id="s3particles" class="abs" style="left:0;top:0;width:1920px;height:1080px"></div>
+    <div id="s3stats"></div>
+    <div id="s3strip" class="abs" style="left:120px;top:530px;width:1680px"></div>
+    <div id="s3facts" class="abs" style="left:120px;top:526px;width:1680px;height:232px"></div>
+    <div id="s3split" class="abs" style="left:120px;top:850px;width:1270px;height:150px"></div>
+  </section>
+
+  <!-- ============ 4 · PERCH FLOW ============ -->
+  <section class="scene" id="s4">
+    <div class="kick">03 · Baseline</div>
+    <div class="h">The closest state of the art: Google's Perch 2.0</div>
+    <div class="sub">State of the art on the BirdSet and BEANS benchmarks. We keep it frozen.</div>
+    <div id="s4flow" class="abs" style="left:0;top:300px;width:1920px;height:360px"></div>
+    <div id="s4pre" class="abs" style="left:120px;top:690px;width:1680px;height:320px"></div>
+  </section>
+
+  <!-- ============ 5 · LOSSES + BENCHMARK ============ -->
+  <section class="scene" id="s5">
+    <div class="kick">03 · Baseline</div>
+    <div class="h">How Perch was trained, and how it scores on our data</div>
+    <div id="s5loss" class="abs" style="left:120px;top:236px;width:1680px"></div>
+    <div id="s5bench" class="card" style="left:120px;top:600px;width:1270px;height:404px;padding:28px 36px"></div>
+  </section>
+
+  <!-- ============ 6 · FAILURES ============ -->
+  <section class="scene" id="s6">
+    <div class="kick">03 · Baseline</div>
+    <div class="h">Where Perch fails</div>
+    <div class="sub">Recall of Perch 2.0 on slices of our test set. Red marks the weak spots.</div>
+    <div id="s6chart" class="abs" style="left:120px;top:290px;width:1080px;height:640px"></div>
+    <div id="s6cards" class="abs" style="left:1270px;top:134px;width:530px;height:630px"></div>
+    <div id="s6next" class="abs" style="left:120px;top:960px;font-size:30px">Our innovations target these three gaps <span class="mut">→</span></div>
+  </section>
+
+  <!-- ============ 7 · LEARNED FUSION ============ -->
+  <section class="scene" id="s7">
+    <div class="kick">04 · Innovation 1</div>
+    <div class="h">Learned fusion: when to trust Perch, when to trust our head</div>
+    <div id="s7diag" class="abs" style="left:0;top:260px;width:1920px;height:400px"></div>
+    <div id="s7eq" class="abs" style="left:120px;top:690px;width:1000px"></div>
+    <div id="s7res" class="abs" style="left:1250px;top:260px;width:560px;height:380px"></div>
+  </section>
+
+  <!-- ============ 8 · CLOSE-UPS ============ -->
+  <section class="scene" id="s8">
+    <div class="kick">05 · Innovation 2</div>
+    <div class="h">Look at each call on its own</div>
+    <div class="sub">Give Perch a close-up of every call, with the rest of the clip turned down.</div>
+    <div id="s8main" class="abs" style="left:0;top:270px;width:1920px;height:780px"></div>
+  </section>
+
+  <!-- ============ 9 · DETECTORS ============ -->
+  <section class="scene" id="s9">
+    <div class="kick">05 · Innovation 2 · what failed</div>
+    <div class="h">Six trained call detectors. No gain.</div>
+    <div id="s9chart" class="abs" style="left:100px;top:250px;width:1160px;height:720px"></div>
+    <div id="s9side" class="abs" style="left:1330px;top:200px;width:470px;height:560px"></div>
+  </section>
+
+  <!-- ============ 10 · WHY ============ -->
+  <section class="scene" id="s10">
+    <div class="kick">05 · Innovation 2 · what we learned</div>
+    <div class="h">Why: detectors find the calls Perch already hears</div>
+    <div class="sub">Human-labelled calls, split into those a detector found and those it missed.</div>
+    <div id="s10main" class="abs" style="left:0;top:262px;width:1920px;height:760px"></div>
+  </section>
+
+  <!-- ============ 11 · GRID ============ -->
+  <section class="scene" id="s11">
+    <div class="kick">06 · Innovation 3</div>
+    <div class="h">Drop the detector: look everywhere</div>
+    <div class="sub">Cut every clip into 1 s pieces every 0.5 s. Each piece gets the same close-up.</div>
+    <div id="s11main" class="abs" style="left:0;top:270px;width:1920px;height:780px"></div>
+  </section>
+
+  <!-- ============ 12 · RESULTS ============ -->
+  <section class="scene" id="s12">
+    <div class="kick">07 · Results</div>
+    <div class="h">Final model vs the benchmark</div>
+    <div class="sub">Test set, the 341 species Perch can score. Jharkhand is the region never seen in training.</div>
+    <div id="s12main" class="abs" style="left:0;top:270px;width:1920px;height:780px"></div>
+  </section>
+
+  <!-- ============ 13 · SUMMARY + CLOSE ============ -->
+  <section class="scene" id="s13">
+    <div class="kick">08 · Summary</div>
+    <div class="h">What we learned</div>
+    <div id="s13main" class="abs" style="left:120px;top:280px;width:1680px;height:600px"></div>
+  </section>
+  <section class="scene" id="s14">
+    <div class="abs" style="left:0;right:0;top:290px;height:250px;overflow:hidden;text-align:center"><div class="serif" id="s14t" style="font-size:200px;line-height:1.2;letter-spacing:-.03em">Thank you</div></div>
+    <div class="abs" id="s14n" style="left:0;right:0;top:600px;display:flex;justify-content:center;gap:52px;font-size:31px">
+      <span>Aditya Arora</span><span>Reya Saigal</span><span>Rohan Goyal</span><span>Vir Dang</span><span>Vedant Kapoor</span>
+    </div>
+    <div class="abs" style="left:0;right:0;top:690px;text-align:center"><span class="tag t-grey" id="s14g" style="font-size:22px;padding:10px 24px">Group 33 · PAM India</span></div>
+    <div class="abs mono" id="s14c" style="left:500px;width:900px;top:940px;text-align:center;font-size:16px;line-height:1.5;color:var(--faint)">Bird photos: Wikimedia Commons (Mildeep, Rehman Abubakr, Shantanu Kuveskar, Davidvraju, CC BY-SA 4.0; Donald Hobern, CC BY 2.0)</div>
+  </section>
+
+  <div id="brand">PAM India · Group 33</div>
+  <div id="cam">FACE CAM</div>
+  <div id="caps"></div>
+  <div id="chrome">
+    <div class="seg"><span>Introduction</span><i></i><b></b></div>
+    <div class="seg" style="flex:1.4"><span>Dataset</span><i></i><b></b></div>
+    <div class="seg" style="flex:3.5"><span>Baseline</span><i></i><b></b></div>
+    <div class="seg" style="flex:9"><span>Innovations</span><i></i><b></b></div>
+  </div>
+</div></div>
+
+<div id="ui">
+  <button id="pp">Play</button>
+  <span id="tm">0:00 / 6:50</span>
+  <input id="scrub" type="range" min="0" max="420" step="0.01" value="0">
+  <button id="fs">Full screen</button>
+</div>
+
+<script>
+gsap.registerPlugin(MotionPathPlugin);
+const CLIP = {"boxes":[{"name":"Common tailorbird","t0":0.0,"t1":1.0,"y0":0.45299709510235886,"y1":0.6513259566827111},{"name":"Loten's sunbird","t0":0.90708,"t1":1.0,"y0":0.6263141670601542,"y1":0.7960741799099477},{"name":"Black-hooded oriole","t0":0.09708,"t1":0.20792000000000002,"y0":0.26523912932240257,"y1":0.4690425879660097}],"env":[[-0.141,0.153],[-0.123,0.108],[-0.085,0.085],[-0.086,0.08],[-0.079,0.072],[-0.095,0.073],[-0.114,0.122],[-0.105,0.131],[-0.072,0.096],[-0.087,0.108],[-0.113,0.061],[-0.09,0.105],[-0.142,0.124],[-0.123,0.111],[-0.108,0.108],[-0.07,0.087],[-0.126,0.133],[-0.136,0.101],[-0.142,0.13],[-0.126,0.129],[-0.127,0.08],[-0.159,0.143],[-0.134,0.131],[-0.125,0.149],[-0.128,0.116],[-0.107,0.127],[-0.093,0.08],[-0.101,0.097],[-0.116,0.092],[-0.089,0.114],[-0.106,0.144],[-0.167,0.127],[-0.114,0.126],[-0.099,0.141],[-0.115,0.108],[-0.133,0.105],[-0.093,0.136],[-0.106,0.102],[-0.155,0.09],[-0.115,0.101],[-0.115,0.115],[-0.135,0.099],[-0.122,0.08],[-0.09,0.116],[-0.099,0.081],[-0.083,0.085],[-0.09,0.105],[-0.13,0.131],[-0.137,0.139],[-0.23,0.184],[-0.142,0.162],[-0.166,0.115],[-0.152,0.149],[-0.19,0.195],[-0.244,0.195],[-0.21,0.207],[-0.207,0.177],[-0.231,0.242],[-0.165,0.196],[-0.197,0.209],[-0.161,0.146],[-0.163,0.169],[-0.171,0.171],[-0.162,0.15],[-0.188,0.187],[-0.131,0.077],[-0.129,0.125],[-0.158,0.091],[-0.911,1.0],[-0.107,0.099],[-0.213,0.146],[-0.089,0.08],[-0.118,0.086],[-0.103,0.111],[-0.105,0.124],[-0.112,0.076],[-0.064,0.081],[-0.069,0.065],[-0.117,0.126],[-0.081,0.072],[-0.1,0.107],[-0.106,0.077],[-0.158,0.126],[-0.163,0.217],[-0.171,0.155],[-0.157,0.118],[-0.128,0.116],[-0.138,0.13],[-0.112,0.145],[-0.116,0.111],[-0.125,0.114],[-0.102,0.1],[-0.103,0.119],[-0.153,0.082],[-0.125,0.121],[-0.201,0.117],[-0.107,0.134],[-0.109,0.142],[-0.108,0.105],[-0.104,0.127],[-0.137,0.129],[-0.175,0.118],[-0.141,0.105],[-0.109,0.101],[-0.174,0.186],[-0.208,0.181],[-0.177,0.147],[-0.17,0.158],[-0.148,0.185],[-0.126,0.141],[-0.159,0.11],[-0.139,0.108],[-0.147,0.112],[-0.118,0.102],[-0.144,0.096],[-0.121,0.095],[-0.097,0.133],[-0.13,0.122],[-0.11,0.1],[-0.133,0.103],[-0.106,0.084],[-0.126,0.089],[-0.122,0.161],[-0.146,0.1],[-0.132,0.098],[-0.177,0.16],[-0.185,0.167],[-0.131,0.152],[-0.159,0.166],[-0.136,0.145],[-0.107,0.155],[-0.162,0.123],[-0.111,0.106],[-0.131,0.126],[-0.129,0.103],[-0.13,0.118],[-0.126,0.073],[-0.112,0.106],[-0.109,0.096],[-0.073,0.058],[-0.086,0.096],[-0.107,0.113],[-0.151,0.103],[-0.128,0.118],[-0.103,0.144],[-0.159,0.118],[-0.139,0.105],[-0.149,0.134],[-0.157,0.163],[-0.101,0.135],[-0.143,0.114],[-0.113,0.117],[-0.087,0.077],[-0.103,0.119],[-0.105,0.12],[-0.09,0.13],[-0.149,0.148],[-0.122,0.156],[-0.134,0.127],[-0.097,0.08],[-0.122,0.085],[-0.121,0.095],[-0.111,0.098],[-0.098,0.098],[-0.142,0.121],[-0.129,0.112],[-0.138,0.179],[-0.16,0.159],[-0.145,0.153],[-0.131,0.198],[-0.141,0.186],[-0.137,0.164],[-0.134,0.131],[-0.128,0.104],[-0.107,0.103],[-0.11,0.112],[-0.111,0.089],[-0.089,0.108],[-0.125,0.075],[-0.1,0.097],[-0.165,0.108],[-0.141,0.111],[-0.119,0.071],[-0.126,0.126],[-0.118,0.073],[-0.105,0.103],[-0.142,0.148],[-0.162,0.138],[-0.124,0.096],[-0.127,0.123],[-0.147,0.123],[-0.173,0.161],[-0.129,0.168],[-0.156,0.14],[-0.155,0.108],[-0.113,0.086],[-0.094,0.137],[-0.108,0.097],[-0.084,0.08],[-0.114,0.09],[-0.09,0.081],[-0.08,0.075],[-0.116,0.103],[-0.118,0.109],[-0.15,0.068],[-0.15,0.145],[-0.135,0.128],[-0.11,0.12],[-0.119,0.15],[-0.117,0.127],[-0.163,0.113],[-0.136,0.119],[-0.147,0.106],[-0.14,0.131],[-0.118,0.112],[-0.121,0.111],[-0.107,0.092],[-0.124,0.112],[-0.109,0.063],[-0.117,0.077],[-0.141,0.121],[-0.099,0.103],[-0.085,0.058],[-0.085,0.053],[-0.076,0.064],[-0.083,0.072],[-0.119,0.084],[-0.091,0.086],[-0.098,0.072],[-0.119,0.109],[-0.133,0.111],[-0.125,0.122],[-0.086,0.128],[-0.114,0.079],[-0.109,0.107],[-0.112,0.119],[-0.163,0.122],[-0.122,0.108],[-0.131,0.083],[-0.091,0.072],[-0.122,0.108],[-0.111,0.111],[-0.14,0.108],[-0.123,0.129],[-0.082,0.075],[-0.077,0.101],[-0.085,0.089],[-0.102,0.081],[-0.079,0.075],[-0.085,0.082],[-0.1,0.077],[-0.126,0.09],[-0.094,0.092],[-0.124,0.072],[-0.088,0.087],[-0.106,0.092],[-0.127,0.103],[-0.108,0.133],[-0.106,0.11],[-0.214,0.096],[-0.134,0.095],[-0.112,0.102],[-0.12,0.098],[-0.102,0.087],[-0.077,0.101],[-0.121,0.095],[-0.119,0.071],[-0.147,0.119],[-0.136,0.118],[-0.111,0.1],[-0.098,0.078],[-0.099,0.123],[-0.096,0.069],[-0.101,0.091],[-0.082,0.069],[-0.117,0.118],[-0.102,0.105],[-0.112,0.112],[-0.144,0.095],[-0.165,0.101],[-0.13,0.093],[-0.127,0.114],[-0.161,0.095],[-0.095,0.095],[-0.134,0.11],[-0.077,0.087],[-0.138,0.082],[-0.108,0.077],[-0.099,0.104],[-0.089,0.114],[-0.098,0.078],[-0.073,0.099],[-0.105,0.093],[-0.135,0.115],[-0.105,0.077],[-0.078,0.086],[-0.118,0.105],[-0.095,0.069],[-0.146,0.089],[-0.11,0.144],[-0.142,0.128],[-0.15,0.118],[-0.172,0.14],[-0.162,0.119],[-0.169,0.123],[-0.174,0.146],[-0.096,0.121],[-0.11,0.117],[-0.136,0.1],[-0.122,0.11],[-0.151,0.133],[-0.287,0.179],[-0.174,0.238],[-0.635,0.592],[-0.421,0.193],[-0.105,0.102],[-0.124,0.102],[-0.123,0.115],[-0.141,0.132],[-0.101,0.119],[-0.095,0.08],[-0.2,0.176],[-0.178,0.105],[-0.1,0.071],[-0.148,0.094],[-0.188,0.152],[-0.143,0.097],[-0.122,0.124],[-0.122,0.144],[-0.107,0.137],[-0.075,0.089],[-0.134,0.13],[-0.102,0.085],[-0.105,0.094],[-0.099,0.058],[-0.083,0.052],[-0.087,0.125],[-0.117,0.125],[-0.116,0.091],[-0.098,0.094],[-0.098,0.09],[-0.105,0.105],[-0.107,0.102],[-0.089,0.063],[-0.095,0.077],[-0.089,0.082],[-0.12,0.164],[-0.09,0.092],[-0.096,0.128],[-0.146,0.1],[-0.134,0.098],[-0.149,0.159],[-0.112,0.108],[-0.155,0.094],[-0.106,0.071],[-0.102,0.074],[-0.088,0.067],[-0.08,0.09],[-0.105,0.083],[-0.25,0.281],[-0.116,0.083],[-0.081,0.091],[-0.13,0.08],[-0.1,0.103],[-0.098,0.091],[-0.143,0.11],[-0.156,0.128],[-0.135,0.089],[-0.112,0.126],[-0.167,0.154],[-0.236,0.203],[-0.237,0.23],[-0.197,0.167],[-0.151,0.183],[-0.196,0.159],[-0.163,0.159],[-0.171,0.144],[-0.185,0.168],[-0.199,0.22],[-0.229,0.215],[-0.226,0.165],[-0.166,0.196],[-0.2,0.199],[-0.172,0.138],[-0.15,0.112],[-0.128,0.108],[-0.137,0.119],[-0.127,0.079],[-0.127,0.122],[-0.155,0.134],[-0.126,0.106],[-0.137,0.072],[-0.1,0.109],[-0.133,0.135],[-0.182,0.124],[-0.155,0.205],[-0.159,0.152],[-0.143,0.124],[-0.15,0.137],[-0.244,0.161]]};
+const $ = id => document.getElementById(id);
+const qa = (s, r = document) => [...r.querySelectorAll(s)];
+const T = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+
+/* ================= RETIME TO OUR RECORDINGS =================
+   The cues below were first written for a 7:00 cut ("old" times). Each anchor ties an old time to the
+   moment it is spoken: [old time, recording 1-5, seconds into that recording]. Every tween's START is
+   moved through M(); durations and staggers stay in real seconds, so motion keeps its speed. */
+const CLIPS = [64.986, 94.075, 111.899, 93.991, 41.713];           // DL1, DL2, DL3(new), DL4(new), DL5 lengths in seconds
+const OFF = CLIPS.reduce((a, d, i) => (a.push(a[i] + d), a), [0]);  // where each recording starts
+const TAIL = 3;                                                       // hold on "Thank you" after the last word
+const DUR = OFF[5] + TAIL;
+const ANCH = [
+  /* 1 title  */ [0,1,0],[0.6,1,0.5],[1.8,1,4.0],[3.0,1,5.6],[4.2,1,6.5],[6.6,1,7.8],[10.6,1,9.2],[12,1,10.0],
+  /* 2 task   */ [12.6,1,10.3],[13,1,10.8],[14.2,1,13.4],[17,1,18.9],[18.6,1,20.4],[19.1,1,20.8],[21.3,1,22.6],[23,1,23.9],[24.2,1,24.5],[30,1,26.9],
+  /* 3 data   */ [31,1,29.6],[32.3,1,34.6],[33.6,1,36.8],[34.9,1,38.9],[36.4,1,40.6],[36.8,1,41.0],[43.6,1,44.6],[44.2,1,46.6],[44.9,1,50.0],[45.6,1,53.4],[46.4,1,56.4],[52,1,59.8],[52.4,1,60.2],[55.5,1,62.4],[60,2,0],
+  /* 4 perch  */ [61,2,5.0],[64.5,2,7.0],[69.5,2,11.6],[74.5,2,14.8],[78.5,2,18.4],[81.5,2,20.6],[84,2,22.7],[85,2,25.3],[93.5,2,28.4],[100,2,30.4],
+  /* 5 losses */ [101,2,32.6],[106.2,2,35.8],[111.4,2,39.7],[116.6,2,45.7],[122,2,47.9],[123.2,2,52.2],[125,2,54.1],[128,2,57.2],[129.6,2,58.4],[133.5,2,60.2],[140,2,62.2],
+  /* 6 fails  */ [140.8,2,63.4],[146.5,2,67.6],[150,2,68.6],[157,2,74.4],[164,2,80.7],[172,2,89.8],[180,3,0],
+  /* 7 fusion */ [180.8,3,3.0],[182.6,3,4.8],[185,3,9.4],[186.2,3,10.9],[187.3,3,11.9],[192,3,12.6],[193.5,3,17.6],[195,3,21.1],[196.5,3,24.7],[201.6,3,29.4],[202.6,3,33.6],[207.2,3,43.0],[208,3,43.4],[220,3,52.0],
+  /* 8 calls  */ [220.6,3,52.6],[222,3,57.0],[222.8,3,58.5],[224,3,66.0],[227.1,3,68.8],[227.6,3,69.2],[229,3,73.9],[231,3,77.0],[233,3,80.6],[234,3,82.6],[235,3,86.8],[235.5,3,87.9],[236,3,89.0],[236.4,3,91.9],[240,3,95.8],[243,3,102.2],[245.5,3,105.2],[246,3,105.6],[248,3,109.0],[255,4,0],
+  /* 9 detect */ [256.5,4,3.3],[258,4,3.5],[261.5,4,7.0],[262.4,4,9.0],[262.9,4,10.2],[263.5,4,14.4],[265.5,4,17.6],[268,4,18.8],[269.4,4,19.6],[275,4,20.2],[285,4,24.2],
+  /* 10 why   */ [285.8,4,26.0],[289,4,31.4],[292,4,32.9],[293,4,33.8],[295.5,4,36.3],[301,4,39.6],[301.6,4,42.0],[302.4,4,43.0],[309,4,44.6],[312,4,49.2],[320,4,53.6],
+  /* 11 grid  */ [320.6,4,54.2],[322.8,4,61.8],[323,4,63.0],[330.2,4,68.6],[330.4,4,68.9],[331.4,4,71.4],[333,4,74.0],[334.5,4,77.0],[337.5,4,80.5],[345,4,83.8],[345.4,4,84.2],[345.8,4,86.6],[347,4,90.0],[360,5,0],
+  /* 12 res   */ [360.6,5,0.6],[366,5,4.2],[371,5,5.8],[377,5,11.2],[385,5,14.5],[385.6,5,15.6],[400,5,27.4],
+  /* 13 sum   */ [400.4,5,28.2],[402,5,31.6],[403.6,5,33.0],[406.5,5,34.3],[413,5,37.6],
+  /* 14 end   */ [413.2,5,38.0],[414.6,5,39.6],[415.8,5,40.8]
+].map(([o, c, s]) => [o, OFF[c - 1] + s]).concat([[420, DUR]]);
+function M(t) {
+  if (t <= ANCH[0][0]) return t;
+  for (let i = 1; i < ANCH.length; i++) {
+    const [o0, n0] = ANCH[i - 1], [o1, n1] = ANCH[i];
+    if (t <= o1) return n0 + (t - o0) / (o1 - o0) * (n1 - n0);
+  }
+  return ANCH.at(-1)[1] + (t - ANCH.at(-1)[0]);
+}
+function Minv(n) {   /* spoken time → old cue time (inverse of M), so a cue can be pinned to a word in a recording */
+  if (n <= ANCH[0][1]) return n;
+  for (let i = 1; i < ANCH.length; i++) {
+    const [o0, n0] = ANCH[i - 1], [o1, n1] = ANCH[i];
+    if (n <= n1) return o0 + (n - n0) / (n1 - n0) * (o1 - o0);
+  }
+  return ANCH.at(-1)[0] + (n - ANCH.at(-1)[1]);
+}
+const Traw = { to: T.to.bind(T), fromTo: T.fromTo.bind(T) };
+T.to = (tg, v, pos) => Traw.to(tg, v, typeof pos === 'number' ? M(pos) : pos);
+T.fromTo = (tg, a, b, pos) => Traw.fromTo(tg, a, b, typeof pos === 'number' ? M(pos) : pos);
+
+/* seeded random so every render is identical */
+let seed = 7; const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+/* ---------- helpers ---------- */
+function el(tag, attrs = {}, parent, html) {
+  const svg = ['svg','path','rect','circle','line','text','g','polyline'].includes(tag);
+  const e = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'style' && !svg) e.style.cssText = v; else if (k === 'cls') e.setAttribute('class', v); else e.setAttribute(k, v);
+  }
+  if (html !== undefined) e.innerHTML = html;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const div = (p, style, html, cls) => el('div', { style: 'position:absolute;' + style, ...(cls ? { cls } : {}) }, p, html);
+function tex(e) { qa('[data-tex]', e).forEach(n => katex.render(n.dataset.tex, n, { throwOnError: false })); }
+
+const C = [];
+function counter(node, to, t, { from = 0, dec = 0, pre = '', suf = '', d = 1.6, ease = 'power2.out' } = {}) {
+  const o = { v: from };
+  const fmt = v => pre + Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+  C.push({ node, o, fmt }); node.textContent = fmt(from);
+  T.to(o, { v: to, duration: d, ease }, t);
+}
+function paint() { for (const c of C) c.node.textContent = c.fmt(c.o.v); }
+
+function show(t, targets, { d = .8, y = 26, x = 0, s = 1, stagger = 0, ease = 'power3.out', r = 0 } = {}) {
+  T.fromTo(targets, { autoAlpha: 0, y, x, scale: s, rotation: r }, { autoAlpha: 1, y: 0, x: 0, scale: 1, rotation: 0, duration: d, stagger, ease }, t);
+}
+function hide(t, targets, { d = .5, y = -16, stagger = 0 } = {}) { T.to(targets, { autoAlpha: 0, y, duration: d, stagger, ease: 'power2.in' }, t); }
+function draw(t, targets, d = 1.2, ease = 'power1.inOut', stagger = 0) {
+  T.fromTo(targets, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease, stagger }, t);
+}
+function grow(t, targets, { d = 1, stagger = .12, ease = 'power3.out', axis = 'x' } = {}) {
+  const k = axis === 'x' ? 'scaleX' : 'scaleY';
+  T.fromTo(targets, { [k]: 0 }, { [k]: 1, duration: d, stagger, ease }, t);
+}
+function splitChars(node) {
+  const txt = node.textContent; node.textContent = '';
+  return [...txt].map(ch => el('span', { cls: 'ch' }, node, ch === ' ' ? '\u00A0' : ch));
+}
+/* clean title reveal: letters rise out of a mask, no rotation or bounce */
+function riseIn(t, chars, { d = 1.2, stagger = .05, ease = 'expo.out' } = {}) {
+  T.fromTo(chars, { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: d, stagger, ease }, t);
+}
+function riseOut(t, chars, { d = .7, stagger = .03 } = {}) {
+  T.to(chars, { yPercent: -110, autoAlpha: 0, duration: d, stagger, ease: 'power3.in' }, t);
+}
+function scene(id, t0, t1, { inY = 50, outY = -26 } = {}) {   /* small exit drift: headings stay clear of the top bar */
+  T.fromTo($(id), { autoAlpha: 0, y: inY }, { autoAlpha: 1, y: 0, duration: .9, ease: 'power3.out' }, t0);
+  Traw.to($(id), { autoAlpha: 0, y: outY, duration: .6, ease: 'power2.in' }, M(t1) - .6);
+}
+function arrowSvg(p, x, y, w, { vertical = false } = {}) {
+  const s = el('svg', { width: vertical ? 40 : w, height: vertical ? w : 40, style: `position:absolute;left:${x}px;top:${y}px;overflow:visible` }, p);
+  const d = vertical ? `M20 2 V${w - 4} M8 ${w - 16} L20 ${w - 2} L32 ${w - 16}` : `M2 20 H${w - 4} M${w - 16} 8 L${w - 2} 20 L${w - 16} 32`;
+  return el('path', { d, cls: 'arrow', pathLength: 1 }, s);
+}
+function wavePath(W, H, cy, A, env) {
+  let d = '';
+  env.forEach(([lo, hi], i) => { const x = (i / (env.length - 1) * W).toFixed(1); d += (i ? 'L' : 'M') + x + ' ' + (cy - hi * A).toFixed(1) + 'L' + x + ' ' + (cy - lo * A).toFixed(1); });
+  return d;
+}
+function boxRect(b, W, H) { return { x: b.t0 * W, y: (1 - b.y1) * H, w: (b.t1 - b.t0) * W, h: (b.y1 - b.y0) * H }; }
+const BOXC = ['#1F6C9F', '#9F2F2D', '#346538'];
+
+/* ================= SCENE TIMES ================= */
+const S = { s1: [0, 12], s2: [12, 30], s3: [30, 60], s4: [60, 100], s5: [100, 140], s6: [140, 180], s7: [180, 220],
+  s8: [220, 255], s9: [255, 285], s10: [285, 320], s11: [320, 360], s12: [360, 400], s13: [400, 413], s14: [413, 420] };
+
+/* ---------- ambient + chrome ---------- */
+T.fromTo('#blobA', { x: 0, y: 0 }, { x: 500, y: 260, duration: DUR, ease: 'sine.inOut' }, 0);
+T.fromTo('#blobB', { x: 0, y: 0 }, { x: -700, y: -380, duration: DUR, ease: 'sine.inOut' }, 0);
+T.fromTo(['#chrome', '#brand'], { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 12.6);
+T.to(['#chrome', '#brand'], { autoAlpha: 0, duration: .6 }, 412.4);
+[[0, 30], [30, 60], [60, 180], [180, 400]].forEach(([a, b], i) =>
+  T.fromTo(qa('#chrome .seg b')[i], { scaleX: 0 }, { scaleX: 1, duration: M(b) - M(a), ease: 'none' }, a));
+
+/* ================= 1 · TITLE ================= */
+(() => {
+  const [t0, t1] = S.s1; scene('s1', t0, t1, { inY: 0, outY: -20 });
+  $('s1wave').setAttribute('d', wavePath(1920, 1080, 345, 120, CLIP.env));
+  draw(.2, '#s1wave', 3.4, 'power2.inOut');
+  T.to('#s1wave', { opacity: .3, duration: 2.5, ease: 'power1.inOut' }, 3.6);
+  const tc = splitChars($('s1title'));
+  riseIn(.6, tc, { d: 1.4, stagger: .06 });
+  T.fromTo('#s1full', { autoAlpha: 0, letterSpacing: '10px' }, { autoAlpha: 1, letterSpacing: '0.4px', duration: 1.8, ease: 'expo.out' }, 1.8);
+  T.fromTo('#s1rule', { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'power3.inOut' }, 2.6);
+  show(3.0, '#s1kick', { d: 1, y: 10, ease: 'power2.out' });
+  show(4.2, qa('#s1names span'), { d: .8, y: 14, stagger: .18, ease: 'power2.out' });
+  show(6.6, '#s1group', { d: .8, y: 8, ease: 'power2.out' });
+  riseOut(10.6, tc);
+  hide(10.8, ['#s1full', '#s1rule', '#s1kick', '#s1names', '#s1group'], { d: .6, y: -12, stagger: .05 });
+})();
+
+/* ================= 2 · TASK ================= */
+(() => {
+  const [t0, t1] = S.s2; scene('s2', t0, t1);
+  $('s2wave').setAttribute('d', wavePath(1000, 110, 55, 50, CLIP.env));
+  show(12.6, '#s2clip', { d: .8, y: 30 });
+  draw(13.0, '#s2wave', 2.2, 'none');
+  T.fromTo('#s2mel', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 2.4, ease: 'none' }, 14.2);
+  T.fromTo('#s2play', { x: 0, autoAlpha: 1 }, { x: 1000, duration: 2.4, ease: 'none' }, 14.2);
+  T.to('#s2play', { autoAlpha: 0, duration: .3 }, 16.6);
+  show(14.2, '#s2l2', { d: .6, y: 8 });
+  const sv = $('s2boxes');
+  const labels = [];
+  CLIP.boxes.forEach((b, i) => {
+    const r = boxRect(b, 1000, 300);
+    const p = el('path', { d: `M${r.x + 2} ${r.y} h${r.w - 4} v${r.h} h${-(r.w - 4)} Z`, fill: 'none', stroke: BOXC[i], 'stroke-width': 3.5, pathLength: 1, rx: 4 }, sv);
+    draw(17 + i * .6, p, .9, 'power2.out');
+  });
+  /* output dots */
+  const g = $('s2dots'); const cols = 25, pitch = 19;
+  const hits = { 40: 0, 151: 1, 268: 2 };
+  const dots = [];
+  for (let i = 0; i < 362; i++) {
+    const d = div(g, `left:${(i % cols) * pitch}px;top:${Math.floor(i / cols) * pitch}px;width:14px;height:14px;border-radius:4px;background:#E3E1DC`);
+    dots.push(d);
+  }
+  arrowSvg($('s2'), 1172, 500, 110);
+  draw(18.6, '#s2arrow', .6);
+  show(19, '#s2out > .lbl', { d: .5, y: 10 });
+  T.fromTo(dots, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .4, stagger: { each: .004, from: 'random' }, ease: 'back.out(2)' }, 19.1);
+  const nm = $('s2names');
+  CLIP.boxes.forEach((b, i) => {
+    const k = Object.keys(hits).find(k => hits[k] === i);
+    T.to(dots[k], { backgroundColor: BOXC[i], scale: 1.5, duration: .5, ease: 'back.out(3)' }, 21.3 + i * .5);
+    const row = el('div', {}, nm, `<span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${BOXC[i]};margin-right:12px"></span>${b.name} <span class="mut">· present</span>`);
+    show(21.3 + i * .5, row, { d: .5, x: -20, y: 0 });
+  });
+  const rest = el('div', { cls: 'mut' }, nm, '359 other species · absent');
+  show(23, rest, { d: .5, x: -20, y: 0 });
+  show(24.2, qa('#s2metric > *'), { d: .7, y: 20, stagger: .25 });
+})();
+
+/* ================= 3 · DATASET ================= */
+(() => {
+  const [t0, t1] = S.s3; scene('s3', t0, t1);
+  const st = $('s3stats');
+  const stats = [
+    { n: 1703, dec: 0, suf: '', lab: 'Recordings', sub: '10 minutes each · 22 states · 35 volunteers' },
+    { n: 36, dec: 0, suf: 'k', lab: 'Labelled calls', sub: 'boxes drawn by volunteers', pre: '~' },
+    { n: 67.5, dec: 1, suf: 'k', lab: '5-second clips', sub: 'cut from the recordings' },
+    { n: 362, dec: 0, suf: '', lab: 'Species', sub: '321 birds · 23 frogs · 16 mammals · 2 other' }];
+  stats.forEach((s, i) => {
+    const x = 120 + i * 430;
+    const c = div(st, `left:${x}px;top:258px;width:400px;height:250px;padding:26px 30px`, '', 'card');
+    el('div', { cls: 'lbl' }, c, s.lab);
+    const big = el('div', { cls: 'big', style: 'margin-top:14px;font-size:104px' }, c);
+    el('div', { cls: 'mut', style: 'font-size:21px;margin-top:10px' }, c, s.sub);
+    const t = 31 + i * 1.3;
+    show(t, c, { d: .7, y: 30 });
+    counter(big, s.n, t + .2, { dec: s.dec, suf: s.suf, pre: s.pre || '', d: 1.8 });
+    /* numbers bursting out of the centre into the card */
+    const P = $('s3particles');
+    for (let k = 0; k < 14; k++) {
+      const dg = div(P, `left:960px;top:640px;font:500 ${18 + R() * 20}px var(--mono);color:${['#2F3437', '#9A978F', '#1F6C9F', '#346538'][k % 4]}`, String(Math.floor(R() * 10)));
+      const tx = x + 60 + R() * 280 - 960, ty = 330 + R() * 80 - 640;
+      T.fromTo(dg, { x: (R() - .5) * 120, y: (R() - .5) * 120, autoAlpha: 0, scale: .4 },
+        { keyframes: [{ autoAlpha: 1, scale: 1.4, x: (R() - .5) * 700, y: (R() - .5) * 360 - 60, duration: .5, ease: 'power2.out' }, { x: tx, y: ty, scale: .3, autoAlpha: 0, duration: .7, ease: 'power2.in' }] }, t - .3 + k * .03);
+    }
+  });
+  /* species strip: photo + real call */
+  const sp = [
+    ['Streaked laughingthrush', 'bird', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dancing_Streaked_Laughingthrush.jpg/960px-Dancing_Streaked_Laughingthrush.jpg', 'mel_streaked'],
+    ['White-cheeked barbet', 'bird', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/White-cheeked_barbet_Christ_University_-_Birdwalk_%282%29.jpg/960px-White-cheeked_barbet_Christ_University_-_Birdwalk_%282%29.jpg', 'mel_barbet'],
+    ['Indian pitta', 'bird', 'https://upload.wikimedia.org/wikipedia/commons/e/ef/Indian_pitta_%28Pitta_brachyura%29_Photograph_by_Shantanu_Kuveskar.jpg', 'mel_pitta'],
+    ["Beddome's bush frog", 'frog', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Raorchestes_beddomi.jpg/960px-Raorchestes_beddomi.jpg', 'mel_frog'],
+    ['Rhesus macaque', 'mammal', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Macaca_mulatta_%2822886604281%29.jpg/960px-Macaca_mulatta_%2822886604281%29.jpg', 'mel_macaque']];
+  const strip = $('s3strip');
+  const hd = el('div', { cls: 'lbl', style: 'position:absolute;left:0;top:0' }, strip, 'Five of our species · photo and a real call from our recordings');
+  show(36.4, hd, { d: .5, y: 10 });
+  const tiles = sp.map(([n, tx, ph, mel], i) => {
+    const c = div(strip, `left:${i * 258}px;top:40px;width:240px;height:290px;overflow:hidden`, '', 'card');
+    el('img', { src: ph, style: 'width:240px;height:128px;object-fit:cover;display:block' }, c);
+    el('img', { src: `img/${mel}.png`, style: 'width:240px;height:88px;object-fit:cover;display:block' }, c);
+    el('div', { style: 'padding:8px 14px;font-size:20px;line-height:1.25' }, c, `${n} <span class="mut" style="font-size:17px">· ${tx}</span>`);
+    return c;
+  });
+  show(36.8, tiles, { d: .8, y: 60, stagger: .3, s: .92 });
+  hide(43.6, [hd, ...tiles], { d: .5, y: 30, stagger: .05 });
+  /* four facts */
+  const F = $('s3facts');
+  const fx = i => `left:${i * 430}px;top:0;width:400px;height:232px;padding:20px 28px`;
+  const f1 = div(F, fx(0), '', 'card'), f2 = div(F, fx(1), '', 'card'), f3 = div(F, fx(2), '', 'card'), f4 = div(F, fx(3), '', 'card');
+  // 1: waffle 46 empty
+  const wf = el('div', { style: 'position:relative;height:100px' }, f1); const cells = [];
+  for (let i = 0; i < 100; i++) cells.push(div(wf, `left:${(i % 20) * 17}px;top:${Math.floor(i / 20) * 17 + 2}px;width:13px;height:13px;border-radius:3px;background:${i < 46 ? 'transparent' : '#9A978F'};border:1.5px solid ${i < 46 ? '#C9C7C1' : '#9A978F'}`));
+  el('div', { style: 'font-size:25px' }, f1, '<b style="font-weight:600">46%</b> of clips have no labelled call');
+  // 2: half species rare
+  const sb = el('div', { style: 'position:relative;height:100px' }, f2);
+  const sbA = div(sb, 'left:0;top:8px;width:170px;height:54px;background:var(--yel);border-radius:6px 0 0 6px;transform-origin:left');
+  const sbB = div(sb, 'left:174px;top:8px;width:170px;height:54px;background:#D8D5CE;border-radius:0 6px 6px 0;transform-origin:left');
+  div(sb, 'left:0;top:70px;font:500 15px var(--mono);color:var(--yel)', '&lt; 20 calls'); div(sb, 'left:174px;top:70px;font:500 15px var(--mono);color:var(--mut)', '20 or more');
+  el('div', { style: 'font-size:25px' }, f2, '<b style="font-weight:600">Half</b> the species have fewer than 20 labelled calls');
+  // 3: 1 in 7 overlap
+  const ov = el('div', { style: 'position:relative;height:100px' }, f3); const ovc = [];
+  for (let i = 0; i < 7; i++) {
+    const c = div(ov, `left:${i * 49}px;top:6px;width:40px;height:84px;border-radius:6px;background:#EFEEEA;overflow:hidden`);
+    if (i === 3) ['#1F6C9F', '#9F2F2D', '#346538'].forEach((col, k) => div(c, `left:4px;right:4px;top:${8 + k * 25}px;height:18px;border-radius:3px;background:${col}`));
+    else div(c, `left:4px;right:4px;top:33px;height:18px;border-radius:3px;background:#9A978F`);
+    ovc.push(c);
+  }
+  el('div', { style: 'font-size:25px' }, f3, '<b style="font-weight:600">1 in 7</b> labelled clips holds 2 or more species');
+  // 4: incomplete labels
+  const il = el('svg', { width: 344, height: 100, style: 'display:block' }, f4);
+  el('rect', { x: 10, y: 6, width: 120, height: 84, rx: 6, fill: 'none', stroke: '#346538', 'stroke-width': 3 }, il);
+  const dash = el('path', { d: 'M170 6 h120 v84 h-120 Z', fill: 'none', stroke: '#C9C7C1', 'stroke-width': 3, 'stroke-dasharray': '8 8' }, il);
+  el('text', { x: 230, y: 60, 'text-anchor': 'middle', 'font-size': 34, fill: '#9F2F2D', 'font-family': 'Geist' }, il, '?');
+  el('div', { style: 'font-size:25px' }, f4, 'Labels are <b style="font-weight:600">incomplete</b>: volunteers boxed only their target species');
+  [f1, f2, f3, f4].forEach((f, i) => show([44.2, 44.9, 45.6, 46.4][i], f, { d: .7, y: 40 }));
+  T.fromTo(cells.slice(0, 46), { scale: 1.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .3, stagger: .012, ease: 'back.out(2)' }, 44.4);
+  grow(45.0, [sbA, sbB], { d: .8, stagger: .3 });
+  show(45.7, ovc, { d: .4, y: 20, stagger: .08 });
+  T.to(ovc[3], { y: -14, scale: 1.12, duration: .4, ease: 'back.out(3)' }, 45.9);
+  T.fromTo(dash, { opacity: 0 }, { opacity: 1, duration: .3, repeat: 3, yoyo: true }, 46.6);
+  /* splits */
+  const SP = $('s3split');
+  const total = 67548, W = 1270;
+  const parts = [['Train', 56028, '#2F3437'], ['Validation', 7972, '#787774'], ['Test', 2757, '#1F6C9F'], ['Jharkhand · unseen region', 791, '#9F2F2D']];
+  el('div', { cls: 'lbl', style: 'position:absolute;left:0;top:0' }, SP, 'Splits · 5 s clips · split by volunteer, so no site appears twice');
+  let x = 0; const segs = [], labs = [];
+  parts.forEach(([n, v, col], i) => {
+    const w = v / total * W - 3;
+    segs.push(div(SP, `left:${x}px;top:36px;width:${Math.max(w, 6)}px;height:46px;background:${col};transform-origin:left;border-radius:${i === 0 ? '6px 0 0 6px' : i === 3 ? '0 6px 6px 0' : '0'}`));
+    labs.push(div(SP, `left:${[0, 250, 540, 740][i]}px;top:96px;font-size:22px;white-space:nowrap`, `<span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${col};margin-right:10px"></span>${n} <b class="mono" style="font-weight:500">${v.toLocaleString('en-US')}</b>`));
+    x += w + 3;
+  });
+  show(52, SP.firstChild, { d: .5, y: 10 });
+  grow(52.4, segs, { d: 1, stagger: .5, ease: 'power2.out' });
+  show(52.9, labs, { d: .5, y: 10, stagger: .5 });
+  T.to(segs[3], { scaleY: 1.5, duration: .4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 55.5);
+})();
+
+/* ================= 4 · PERCH FLOW ================= */
+(() => {
+  const [t0, t1] = S.s4; scene('s4', t0, t1);
+  const F = $('s4flow');
+  const nodes = [];
+  const node = (x, w, title, sub) => {
+    const c = div(F, `left:${x}px;top:0;width:${w}px;height:250px;overflow:hidden`, '', 'card');
+    const cap = div(F, `left:${x}px;top:266px;width:${w + 30}px`, `<div style="font-size:25px;font-weight:500">${title}</div><div class="mut" style="font-size:20px">${sub}</div>`);
+    nodes.push([c, cap]); return c;
+  };
+  const n1 = node(120, 270, '5 s of audio', '32 kHz sample rate');
+  const w1 = el('svg', { width: 270, height: 250 }, n1); const wp = el('path', { d: wavePath(240, 250, 125, 95, CLIP.env), fill: 'none', stroke: '#2F3437', 'stroke-width': 1.2, pathLength: 1, transform: 'translate(15 0)' }, w1);
+  const n2 = node(460, 330, 'Log-mel spectrogram', '128 bands × 500 time steps');
+  el('img', { src: 'img/v_clip_mel.png', style: 'width:100%;height:100%;object-fit:cover;display:block' }, n2);
+  const n3 = node(860, 290, 'EfficientNet-B3', '12 M parameters, frozen');
+  const s3 = el('svg', { width: 290, height: 250 }, n3); const layers = [];
+  for (let i = 0; i < 7; i++) { const h = 190 - i * 22, x = 34 + i * 33; layers.push(el('rect', { x, y: 125 - h / 2, width: 22, height: h, rx: 4, fill: i % 2 ? '#C9D9E6' : '#1F6C9F', opacity: .9 }, s3)); }
+  const n4 = node(1220, 200, 'Embedding', '1,536 numbers');
+  const cells = [];
+  for (let i = 0; i < 30; i++) cells.push(div(n4, `left:${40 + (i % 3) * 42}px;top:${18 + Math.floor(i / 3) * 22}px;width:36px;height:16px;border-radius:3px;background:#1F6C9F`));
+  const n5 = node(1490, 310, 'Linear classifier', '14,795 classes worldwide');
+  const s5 = el('svg', { width: 310, height: 250 }, n5); const spikes = [];
+  for (let i = 0; i < 46; i++) { const h = 8 + Math.pow(R(), 5) * 180; spikes.push(el('rect', { x: 16 + i * 6.1, y: 225 - h, width: 4, height: h, rx: 1.5, fill: i === 31 ? '#346538' : '#9A978F', style: 'transform-origin:center bottom;transform-box:fill-box' }, s5)); }
+  const arrows = [[392, 66], [792, 66], [1152, 66], [1422, 66]].map(([x, w]) => arrowSvg(F, x, 105, w));
+  const tt = [61, 64.5, 69.5, 74.5, 78.5];
+  nodes.forEach(([c, cap], i) => { show(tt[i], c, { d: .8, y: 30, s: .94 }); show(tt[i] + .3, cap, { d: .6, y: 14 }); if (i) draw(tt[i] - .4, arrows[i - 1], .5); });
+  draw(61.4, wp, 2, 'none');
+  T.fromTo(n2.firstChild, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'power1.inOut' }, 65);
+  T.fromTo(layers, { scaleY: 0, transformOrigin: '50% 50%' }, { scaleY: 1, duration: .6, stagger: .15, ease: 'back.out(2)' }, 70);
+  T.to(layers, { opacity: .45, duration: .25, stagger: .1, yoyo: true, repeat: 1 }, 71.8);
+  T.fromTo(cells, { autoAlpha: 0 }, { autoAlpha: i => .15 + R() * .85, duration: .25, stagger: { each: .04, from: 'random' } }, 75);
+  T.fromTo(spikes, { scaleY: 0 }, { scaleY: 1, duration: .6, stagger: .02, ease: 'back.out(1.6)' }, 79);
+  /* a pulse travelling along the whole flow */
+  const pulse = div(F, 'left:0;top:117px;width:16px;height:16px;border-radius:50%;background:#346538;box-shadow:0 0 0 6px rgba(52,101,56,.15)');
+  T.fromTo(pulse, { x: 300, autoAlpha: 0 }, { keyframes: [{ autoAlpha: 1, duration: .2 }, { x: 1800, duration: 3.2, ease: 'power1.inOut' }, { autoAlpha: 0, duration: .2 }] }, 81.5);
+  /* pretraining */
+  const P = $('s4pre');
+  const head = div(P, 'left:0;top:0;width:700px', '<div class="lbl">Pretrained on</div><div style="display:flex;align-items:baseline;gap:16px"><span class="big" id="s4tot" style="font-size:96px">0</span><span style="font-size:30px">recordings</span></div>');
+  show(84, head, { d: .7, y: 20 });
+  counter($('s4tot'), 1.54, 84.2, { dec: 2, suf: ' M', d: 2 });
+  const data = [['Xeno-canto', 896, 'bird recordings'], ['iNaturalist', 572, 'all animal sounds'], ['FSD50K', 41, 'general sound events'], ['Tierstimmenarchiv', 34, 'animal sound archive']];
+  const bx = [560, 780, 990, 1180];
+  data.forEach(([n, k, sub], i) => {
+    const r = 3.6 * Math.sqrt(k), cx = bx[i], cy = 140;
+    const c = div(P, `left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:${i < 2 ? '#E1F3FE' : '#EFEEEA'};border:1.5px solid ${i < 2 ? '#9CC5E0' : '#D8D5CE'}`);
+    const lab = div(P, `left:${cx - 100}px;top:${i < 2 ? cy - 26 : i === 2 ? cy - r - 64 : cy + 40}px;width:200px;text-align:center`, `<div style="font-size:${i < 2 ? 25 : 21}px;font-weight:500">${n}</div><div class="mono" style="font-size:17px;color:${i < 2 ? 'var(--blue)' : 'var(--mut)'}">${k}k · ${sub}</div>`);
+    T.fromTo(c, { scale: 0 }, { scale: 1, duration: .9, ease: 'elastic.out(1,.6)' }, 85 + i * .8);
+    show(85.3 + i * .8, lab, { d: .5, y: 10 });
+  });
+  const fr = div(P, 'left:0;top:168px;width:150px;text-align:center', '<svg width="60" height="70" viewBox="0 0 60 70"><rect x="6" y="30" width="48" height="36" rx="6" fill="#2F3437"/><path d="M16 30 V20 a14 14 0 0 1 28 0 V30" fill="none" stroke="#2F3437" stroke-width="6"/></svg><div class="lbl" style="margin-top:8px;color:var(--ink)">Frozen</div><div class="mut" style="font-size:19px">no fine-tuning</div>');
+  show(93.5, fr, { d: .8, s: .5, y: 0, ease: 'back.out(2.4)' });
+})();
+
+/* ================= 5 · LOSSES + BENCHMARK ================= */
+(() => {
+  const [t0, t1] = S.s5; scene('s5', t0, t1);
+  const L = $('s5loss');
+  const rows = [
+    ['1 · Species', String.raw`\mathcal{L}_{\text{species}} = -\sum_{j} \frac{y_j}{k}\,\log \operatorname{softmax}(z)_j`, 'softmax cross-entropy; the k species in a clip share the target equally'],
+    ['2 · Self-distillation', String.raw`\mathcal{L}_{\text{distill}} = -\sum_{j} \operatorname{sg}(q_j)\,\log \operatorname{softmax}(z)_j`, 'a prototype classifier (q) teaches the linear one; sg = stop-gradient'],
+    ['3 · Source', String.raw`\mathcal{L}_{\text{source}} = -\log \operatorname{softmax}(u)_{r}`, 'self-supervised: which of 1.5 M recordings did the clip come from?'],
+    ['Total · two phases', String.raw`\mathcal{L}_{\text{species}} + 0.11\,\mathcal{L}_{\text{source}} \;\longrightarrow\; \mathcal{L}_{\text{species}} + 4.22\,\mathcal{L}_{\text{distill}}`, 'equations in our notation; the paper gives them in words']];
+  rows.forEach(([lab, tx, note], i) => {
+    const r = el('div', { style: `position:absolute;left:${(i % 2) * 860}px;top:${Math.floor(i / 2) * 176}px;width:820px;padding-bottom:16px;border-bottom:1px solid var(--line)` }, L,
+      `<div class="lbl" style="color:${i === 3 ? 'var(--ink)' : 'var(--mut)'}">${lab}</div><div class="eq" style="margin:10px 0 6px;font-size:${i === 3 ? 32 : 36}px" data-tex="${tx.replace(/"/g, '&quot;')}"></div><div class="mut" style="font-size:20px">${note}</div>`);
+    show(101 + i * 5.2, r, { d: .9, x: -40, y: 0 });
+  });
+  tex(L);
+  const B = $('s5bench');
+  B.innerHTML = `<div style="display:flex;gap:56px">
+   <div style="width:520px;flex:none"><div class="lbl">Perch 2.0 alone · our test set · 341 species</div>
+   <div style="display:flex;align-items:flex-end;gap:40px;margin-top:14px">
+     <div><div id="s5c" class="big" style="font-size:170px">0.000</div><div class="mut" style="font-size:22px">test cmAP</div></div>
+     <div style="padding-bottom:36px"><div id="s5j" class="serif" style="font-size:70px;line-height:1">0.000</div><div class="mut" style="font-size:20px">Jharkhand cmAP</div></div>
+   </div>
+   <svg id="s5ul" width="330" height="20" style="display:block;margin-top:-2px"><path d="M4 12 Q160 2 320 10" pathLength="1" fill="none" stroke="#346538" stroke-width="5" stroke-linecap="round"/></svg></div>
+   <div style="flex:1">
+   <div id="s5prf" style="display:flex;gap:48px;margin-top:4px"></div>
+   <div id="s5dots" style="display:flex;gap:14px;margin-top:24px"></div>
+   <div id="s5miss" style="font-size:27px;margin-top:14px">Precise, but it <b style="font-weight:600" class="red">misses about 7 in 10</b> of the species present.</div>
+   <div id="s5beat" class="green" style="font:400 44px var(--serif);margin-top:10px">This is the number to beat.</div></div></div>`;
+  show(122, B, { d: .9, y: 8 });   /* short rise: the card ends 17 px above the subtitles */
+  counter($('s5c'), .581, 122.5, { dec: 3, d: 2.2 });
+  counter($('s5j'), .418, 123.2, { dec: 3, d: 2 });
+  const prf = $('s5prf');
+  [['Precision', .78, ''], ['Recall', .31, 'red'], ['F1', .44, '']].forEach(([n, v, c], i) => {
+    const d = el('div', {}, prf, `<div class="lbl">${n}</div><div class="serif ${c}" style="font-size:64px;line-height:1.1">0.00</div>`);
+    show(125 + i * .5, d, { d: .6, y: 16 }); counter(d.lastChild, v, 125.2 + i * .5, { dec: 2, d: 1.4 });
+  });
+  const dots = [];
+  for (let i = 0; i < 10; i++) dots.push(el('div', { style: `width:44px;height:44px;border-radius:50%;${i < 3 ? 'background:#346538' : 'border:3px solid #9F2F2D;background:#FDEBEC'}` }, $('s5dots')));
+  show(128, dots, { d: .45, s: 0, y: 0, stagger: .12, ease: 'back.out(2.5)' });
+  show(129.6, '#s5miss', { d: .6, y: 14 });
+  show(133.5, '#s5beat', { d: .8, y: 20 });
+  draw(133.8, '#s5ul path', .9, 'power2.out');
+})();
+
+/* ================= 6 · FAILURES ================= */
+(() => {
+  const [t0, t1] = S.s6; scene('s6', t0, t1);
+  const Cc = $('s6chart');
+  const rows = [['All test clips', .31], ['No overlap', .23], ['Overlap in time only', .16, 1], ['Overlap in time and frequency', .48], ['Birds · 68 species', .30], ['Frogs · 3 species', .03, 1], ['Mammals · 5 species', .86], ['Rare species · < 20 calls', .06, 1], ['Jharkhand · unseen region', .34]];
+  const BW = 620, X0 = 400;
+  const axis = div(Cc, `left:${X0}px;top:-6px;width:${BW}px;height:600px;border-left:2px solid var(--line)`);
+  [0, .25, .5, .75, 1].forEach(v => div(axis, `left:${v * BW - 20}px;top:600px;width:40px;text-align:center;font:400 16px var(--mono);color:var(--faint)`, v));
+  const bars = [], vals = [], labs = [];
+  rows.forEach(([n, v, bad], i) => {
+    const y = i * 66;
+    labs.push(div(Cc, `left:0;top:${y + 6}px;width:${X0 - 24}px;text-align:right;font-size:24px;${bad ? 'color:var(--red);font-weight:500' : ''}`, n));
+    bars.push(div(Cc, `left:${X0}px;top:${y}px;width:${Math.max(v * BW, 4)}px;height:44px;background:${bad ? '#9F2F2D' : '#CFCCC5'}`, '', 'bar'));
+    vals.push(div(Cc, `left:${X0 + Math.max(v * BW, 4) + 14}px;top:${y + 6}px;font:500 24px var(--mono);${bad ? 'color:var(--red)' : ''}`, v.toFixed(2)));
+  });
+  div(Cc, `left:${X0}px;top:630px;font:500 15px var(--mono);letter-spacing:.12em;color:var(--mut)`, 'RECALL · SHARE OF PRESENT SPECIES FOUND');
+  show(140.8, labs, { d: .5, x: -20, y: 0, stagger: .45 });
+  grow(141, bars, { d: .9, stagger: .45 });
+  show(141.6, vals, { d: .4, y: 0, stagger: .45 });
+  T.to([bars[2], bars[5], bars[7]], { scaleY: 1.25, duration: .35, yoyo: true, repeat: 3, stagger: .2, ease: 'sine.inOut' }, 146.5);
+  const K = $('s6cards');
+  const cards = [
+    ['Overlap', '<span class="big red" style="font-size:80px">0.16</span>', 'recall when another species calls at the same time'],
+    ['Frogs and rare species', '<span class="big red" style="font-size:80px">0.03</span><span class="serif mut" style="font-size:44px"> / </span><span class="big red" style="font-size:80px">0.06</span>', 'almost never detected'],
+    ['New region · Jharkhand', '<div id="s6fa" style="position:relative;height:82px"></div>', 'false alarms on empty clips']];
+  const cs = cards.map(([t, big, s], i) => {
+    const c = div(K, `left:0;top:${i * 212}px;width:530px;height:206px;padding:16px 28px`, `<span class="tag t-red">${t}</span><div style="margin-top:4px;line-height:1">${big}</div><div class="mut" style="font-size:21px;margin-top:0;line-height:1.3">${s}</div>`, 'card');
+    return c;
+  });
+  const fa = $('s6fa');
+  const faA = div(fa, 'left:0;top:12px;width:' + (.065 * 1200) + 'px;height:26px;background:#CFCCC5', '', 'bar');
+  const faB = div(fa, 'left:0;top:48px;width:' + (.296 * 1200) + 'px;height:26px;background:#9F2F2D', '', 'bar');
+  div(fa, `left:${.065 * 1200 + 12}px;top:10px;font:500 21px var(--mono)`, '6.5% test');
+  div(fa, `left:${.296 * 1200 + 12}px;top:46px;font:500 21px var(--mono);color:var(--red)`, '30% Jharkhand');
+  show(150, cs[0], { d: .7, x: 40, y: 0 });
+  show(157, cs[1], { d: .7, x: 40, y: 0 });
+  show(164, cs[2], { d: .7, x: 40, y: 0 });
+  grow(164.6, [faA, faB], { d: .9, stagger: .4 });
+  show(172, '#s6next', { d: .7, x: -30, y: 0 });
+  T.to('#s6next span', { x: 16, duration: .5, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 173);
+})();
+
+/* ================= 7 · LEARNED FUSION ================= */
+(() => {
+  const [t0, t1] = S.s7; scene('s7', t0, t1);
+  const D = $('s7diag');
+  const P = div(D, 'left:120px;top:20px;width:440px;height:140px;padding:22px 26px;border-color:#9CC5E0', '<span class="tag t-blue">Perch logit P</span><div style="font-size:24px;margin-top:12px">knows birds worldwide</div>', 'card');
+  const H = div(D, 'left:120px;top:210px;width:440px;height:160px;padding:22px 26px;border-color:#E6CF8F', '<span class="tag t-yel">Our head H</span><div style="font-size:21px;margin-top:12px;line-height:1.35">a logistic layer on Perch\'s embedding, trained on our data · knows Indian frogs and local calls</div>', 'card');
+  const sv = el('svg', { width: 1920, height: 400, style: 'position:absolute;left:0;top:0;overflow:visible' }, D);
+  const pA = el('path', { d: 'M562 90 C680 90 690 190 770 190', cls: 'arrow', pathLength: 1, id: 's7pa' }, sv);
+  const pB = el('path', { d: 'M562 290 C680 290 690 190 770 190', cls: 'arrow', pathLength: 1, id: 's7pb' }, sv);
+  const pC = el('path', { d: 'M890 190 H990', cls: 'arrow', pathLength: 1 }, sv);
+  const mix = div(D, 'left:770px;top:130px;width:120px;height:120px;border-radius:50%;background:#2F3437;color:#fff;display:grid;place-items:center;font:400 64px var(--serif)', 'Σ');
+  const wa = div(D, 'left:630px;top:66px;font-size:30px', '<span data-tex="a_j \\ge 0"></span>');
+  const wc = div(D, 'left:630px;top:290px;font-size:30px', '<span data-tex="c_j \\ge 0"></span>');
+  const out = div(D, 'left:1000px;top:150px;width:200px;height:80px;padding:16px 22px;font-size:24px', 'score <span data-tex="s_j"></span><div class="mut" style="font-size:18px">for species j</div>', 'card');
+  const dotA = div(D, 'left:0;top:0;width:14px;height:14px;border-radius:50%;background:#1F6C9F;margin:-7px 0 0 -7px');
+  const dotB = div(D, 'left:0;top:0;width:14px;height:14px;border-radius:50%;background:#956400;margin:-7px 0 0 -7px');
+  show(180.8, P, { d: .7, x: -40, y: 0 }); show(182.6, H, { d: .7, x: -40, y: 0 });
+  draw(185, [pA, pB], .9); show(185.6, mix, { d: .7, s: .3, y: 0, ease: 'back.out(2)' }); show(186.2, [wa, wc], { d: .5, y: 8, stagger: .2 });
+  draw(187, pC, .4); show(187.3, out, { d: .6, x: -20, y: 0 });
+  [[dotA, pA], [dotB, pB]].forEach(([d, p], i) => T.fromTo(d, { autoAlpha: 0 }, { keyframes: [{ autoAlpha: 1, duration: .1 }, { motionPath: { path: p, align: p }, duration: 1.4, ease: 'power1.inOut' }, { autoAlpha: 0, duration: .2 }], repeat: 2 }, 187.5 + i * .3));
+  /* per-species weights (illustration) */
+  const W = div(D, 'left:1260px;top:0;width:540px;height:380px;padding:24px 28px', '<div class="lbl">Weights per species · illustration</div>', 'card');
+  const sps = [['A forest bird', .85, .25], ['A frog', .15, .9], ['A rare bird', .3, .3]];
+  const bars = [];
+  sps.forEach(([n, a, c], i) => {
+    const x = 40 + i * 165;
+    div(W, `left:${x - 20}px;top:330px;width:150px;text-align:center;font-size:19px`, n);
+    const ba = div(W, `left:${x}px;top:${310 - a * 220}px;width:46px;height:${a * 220}px;background:#1F6C9F`, '', 'vbar');
+    const bc = div(W, `left:${x + 54}px;top:${310 - c * 220}px;width:46px;height:${c * 220}px;background:#C9A24A`, '', 'vbar');
+    bars.push(ba, bc);
+  });
+  div(W, 'left:28px;top:58px;font:500 15px var(--mono);color:var(--blue)', '■ a · trust Perch'); div(W, 'left:230px;top:58px;font:500 15px var(--mono);color:var(--yel)', '■ c · trust our head');
+  show(192, W, { d: .7, y: 30 });
+  grow(193.5, bars, { axis: 'y', d: .8, stagger: .15 });
+  /* rare species borrows from the taxon */
+  const rareA = bars[4], rareC = bars[5];
+  const taxon = div(W, 'left:350px;top:' + (310 - .8 * 220) + 'px;width:160px;border-top:2px dashed #1F6C9F', '');
+  const taxL = div(W, 'left:350px;top:' + (310 - .8 * 220 - 26) + 'px;font:500 14px var(--mono);color:var(--blue)', 'birds\' average');
+  show(201.6, [taxon, taxL], { d: .5, y: 0 });
+  T.to(rareA, { height: .74 * 220, top: 310 - .74 * 220, duration: 1.2, ease: 'power2.inOut' }, 202.6);
+  T.to(rareC, { height: .22 * 220, top: 310 - .22 * 220, duration: 1.2, ease: 'power2.inOut' }, 202.6);
+  /* equations */
+  const E = $('s7eq');
+  E.innerHTML = `<div class="lbl">Score</div><div class="eq" style="margin:6px 0 22px" data-tex="s_j = a_j P_j + c_j H_j + b_j"></div>
+    <div class="lbl">Loss</div><div class="eq" style="margin:6px 0 10px" data-tex="\\mathcal{L}_j = \\mathrm{BCE}_w(s_j, y_j) + \\lambda \\,\\lVert (a_j, c_j) - (a, c)_{\\text{taxon}} \\rVert^2"></div>
+    <div class="mut" style="font-size:21px">class-weighted binary cross-entropy, plus a pull toward the taxon's weights: <b style="font-weight:600;color:var(--ink)">rare species borrow</b></div>`;
+  show(195, qa('#s7eq > *').slice(0, 2), { d: .6, y: 14, stagger: .2 });
+  show(196.5, qa('#s7eq > *').slice(2), { d: .6, y: 14, stagger: .25 });
+  tex($('s7'));
+  /* results */
+  const Rz = $('s7res');
+  const card = div(Rz, 'left:0;top:0;width:560px;height:370px;padding:24px 28px', '<div class="lbl">Test · Perch vs learned fusion (LF-1)</div>', 'card');
+  const mets = [['Precision', .78, .88], ['Recall', .31, .49], ['F1', .44, .63]];
+  const rb = [], rv = [];
+  mets.forEach(([n, a, b], i) => {
+    const x = 40 + i * 170, base = 300, SC = 190;
+    rb.push(div(card, `left:${x}px;top:${base - a * SC}px;width:56px;height:${a * SC}px;background:#CFCCC5`, '', 'vbar'));
+    rb.push(div(card, `left:${x + 62}px;top:${base - b * SC}px;width:56px;height:${b * SC}px;background:#346538`, '', 'vbar'));
+    rv.push(div(card, `left:${x - 10}px;top:${base - a * SC - 30}px;width:76px;text-align:center;font:500 19px var(--mono);color:var(--mut)`, a.toFixed(2)));
+    rv.push(div(card, `left:${x + 52}px;top:${base - b * SC - 30}px;width:76px;text-align:center;font:600 19px var(--mono);color:var(--green)`, b.toFixed(2)));
+    div(card, `left:${x}px;top:${base + 12}px;width:118px;text-align:center;font-size:20px`, n);
+  });
+  div(card, 'left:330px;top:58px;font:500 15px var(--mono);color:var(--mut)', '■ Perch'); div(card, 'left:430px;top:58px;font:500 15px var(--mono);color:var(--green)', '■ LF-1');
+  hide(207.2, W, { d: .5, y: -20 });
+  show(208, card, { d: .7, y: 30 });
+  grow(208.6, rb, { axis: 'y', d: .8, stagger: .25 });
+  show(209.2, rv, { d: .4, y: 6, stagger: .25 });
+})();
+
+/* ================= 8 · CLOSE-UPS ================= */
+(() => {
+  const [t0, t1] = S.s8; scene('s8', t0, t1);
+  const M = $('s8main');
+  const big = div(M, 'left:120px;top:0;width:1000px;height:300px;overflow:hidden;border-radius:8px;border:1px solid var(--line)', '<img src="img/v_clip_mel.png" style="width:1000px;height:300px;display:block">');
+  const bl = div(M, 'left:120px;top:312px;font:500 16px var(--mono);letter-spacing:.12em;color:var(--mut)', 'WHOLE 5 S CLIP → PERCH + OUR HEAD');
+  const bsv = el('svg', { width: 1000, height: 300, style: 'position:absolute;left:0;top:0' }, big);
+  show(220.6, [big, bl], { d: .7, y: 30, stagger: .2 });
+  const cards = [];
+  CLIP.boxes.forEach((b, i) => {
+    const r = boxRect(b, 1000, 300);
+    const p = el('path', { d: `M${r.x + 2} ${r.y} h${r.w - 4} v${r.h} h${-(r.w - 4)} Z`, fill: 'none', stroke: BOXC[i], 'stroke-width': 3.5, pathLength: 1 }, bsv);
+    draw(222 + i * .5, p, .7);
+    /* close-up card: same clip, everything outside the call turned down */
+    const cx = 120 + i * 345, cy = 420;
+    const c = div(M, `left:${cx}px;top:${cy}px;width:320px;height:150px;overflow:hidden;border-radius:8px;border:2px solid ${BOXC[i]}`, '');
+    el('img', { src: 'img/v_clip_mel.png', style: 'width:320px;height:96px;display:block;position:absolute;top:0' }, c);
+    const k = 320 / 1000, rr = { x: r.x * k, y: 0, w: r.w * k, h: 96 };   /* timing only: the call's time span stays, the rest is turned down */
+    div(c, `left:0;top:0;width:320px;height:96px;background:rgba(247,246,243,.82);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 ${rr.y}px,${rr.x}px ${rr.y}px,${rr.x}px ${rr.y + rr.h}px,${rr.x + rr.w}px ${rr.y + rr.h}px,${rr.x + rr.w}px ${rr.y}px,0 ${rr.y}px)`);
+    div(c, 'left:0;top:96px;width:320px;height:54px;background:#fff;padding:12px 16px;font-size:20px', `close-up · ${b.name}`);
+    cards.push(c);
+    /* a copy of the box flies from the clip into the card */
+    const fly = div(M, `left:${120 + r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;border:3px solid ${BOXC[i]};border-radius:4px`);
+    T.fromTo(fly, { x: 0, y: 0, autoAlpha: 0 }, { keyframes: [{ autoAlpha: 1, duration: .1 }, { x: cx - (120 + r.x), y: cy - r.y, width: 320, height: 96, duration: 1, ease: 'power2.inOut' }, { autoAlpha: 0, duration: .3 }] }, 224 + i * 1.03);
+    show(224.9 + i * 1.03, c, { d: .5, y: 0, s: .9 });
+  });
+  /* right-hand flow */
+  const fx = 1250;
+  const chips = [['Perch, on each close-up', 0], ['max and mean over calls', 1], ['learned fusion', 2], ['362 species scores', 3]].map(([t, i]) =>
+    div(M, `left:${fx}px;top:${70 + i * 96}px;width:420px;text-align:center`, t, 'chip'));
+  const ar = [0, 1, 2].map(i => arrowSvg(M, fx + 190, 132 + i * 96, 34, { vertical: true }));
+  const at = s => Minv(OFF[2] + s);          /* second s of Reya's recording (DL3 new) → cue time */
+  const ct = [229, 231, 233, at(81.9)];
+  chips.forEach((c, i) => { show(ct[i], c, { d: .6, x: 30, y: 0 }); if (i) draw(ct[i] - .3, ar[i - 1], .4); });
+  const csv = el('svg', { width: 200, height: 460, style: 'position:absolute;left:1110px;top:80px;overflow:visible' }, M);
+  const conn = el('path', { d: 'M30 415 H80 V21 H134 M122 9 L136 21 L122 33', cls: 'arrow', pathLength: 1 }, csv); draw(232.4, conn, .7);
+  /* proof of idea */
+  const pr = div(M, 'left:1250px;top:282px;width:550px;height:206px;padding:22px 28px;border-color:#B5CDB2', '<span class="tag t-green">Calls marked by humans</span><div style="display:flex;align-items:baseline;gap:16px;margin-top:6px"><span class="big green" id="s8g" style="font-size:96px">+0.000</span><span style="font-size:26px">cmAP</span></div><div class="mut" style="font-size:20px">the biggest single gain of the project</div>', 'card');
+  /* why close-ups: louder calls mask quieter ones; then how: the rest turned down by 20 dB */
+  const cap1 = div(M, 'left:120px;top:352px;width:1000px;font-size:24px', 'When species call together, <b style="font-weight:600">louder calls mask the quieter ones</b>.');
+  const cap2 = div(M, 'left:120px;top:352px;width:1000px;font-size:24px', 'Each close-up keeps the call in place and turns the rest of the clip <b style="font-weight:600">down by 20 dB</b>.');
+  show(222.8, cap1, { d: .6, y: 10 }); hide(227.3, cap1, { d: .3, y: -8 }); show(227.6, cap2, { d: .6, y: 10 });
+  /* ---- our two-branch model. Reya: "this model uses two complementary views: the full recording and the individual calls"
+     The clip shrinks into the input, the close-ups into branch B; branch A sends the full clip straight to Perch. ---- */
+  const ink = '#2F3437';
+  const tX = at(83.0);
+  hide(tX, [bl, cap2, ...chips], { d: .4, y: -10 });
+  hide(tX, [...ar, conn], { d: .3, y: 0 });
+  const sub = qa('#s8 .sub')[0];
+  const sub2 = el('div', { cls: 'sub' }, $('s8'), 'Two complementary views of every clip: <b style="font-weight:600;color:var(--ink)">the full recording</b>, and <b style="font-weight:600;color:var(--ink)">each call on its own</b>.');
+  hide(tX, sub, { d: .4, y: -8 }); show(at(83.4), sub2, { d: .7, y: 10 });
+  T.to(big, { x: -360, y: 57, scale: .28, duration: 1.1, ease: 'power3.inOut' }, tX);                  /* → input, 280x84 at (120, 165) */
+  cards.forEach((c, i) => T.to(c, { x: 276 - i * 345, y: -257.5 + i * 83, scale: .5, duration: 1.1, ease: 'power3.inOut' }, at(83.1 + i * .08)));   /* → 160x75 at (476, 200 + 83i) */
+  const idea = div(M, 'left:120px;top:-6px', '<span class="tag t-green">Our original idea</span>');
+  const idea2 = div(M, 'left:120px;top:38px;font:400 40px/1.1 var(--serif);letter-spacing:-.01em;white-space:nowrap', 'A two-branch model');
+  const inL = div(M, 'left:120px;top:262px', 'Input · 5 s clip', 'lbl');
+  show(at(83.9), idea, { d: .6, y: 10 }); show(at(84.1), idea2, { d: .7, y: 12 }); show(at(84.0), inL, { d: .5, y: 8 });
+  const fsv = el('svg', { width: 1600, height: 440, style: 'position:absolute;left:0;top:0;overflow:visible' }, M);
+  const P = (d, dark) => el('path', { d, cls: 'arrow', pathLength: 1, ...(dark ? { style: `stroke:${ink};stroke-width:3` } : {}) }, fsv);
+  const pA = P('M410 207 H440 V80 H826'), hA = P('M814 68 L828 80 L814 92');                              /* branch A: straight to Perch */
+  const pB = P('M440 207 V320 H456'), brB = P('M456 237 V404 M456 237 H468 M456 320 H468 M456 404 H468');   /* branch B: split into calls */
+  const pC = [237.5, 320.5, 403.5].map(y => P(`M646 ${y} C 740 ${y} 740 320 826 320`)), hB = P('M814 308 L828 320 L814 332');
+  const mA = P('M1162 80 H1204 V188 H1238', 1), mB = P('M1162 320 H1204 V226 H1238', 1);
+  const hM = P('M1228 178 L1240 188 L1228 198 M1228 216 L1240 226 L1228 236', 1);
+  const pO = P('M1544 207 H1588 M1576 195 L1590 207 L1576 219', 1);
+  const subS = 'font-size:18px;color:var(--mut);margin-top:2px';
+  const cA = div(M, 'left:840px;top:36px;width:310px;text-align:center', `Perch on the full clip<div style="${subS}">used directly</div>`, 'chip');
+  const cB = div(M, 'left:840px;top:277px;width:310px;text-align:center', `Perch on each close-up<div style="${subS}">then max + mean over calls</div>`, 'chip');
+  const fu = div(M, 'left:1250px;top:163px;width:290px;text-align:center;border-color:#2F3437',`Learned fusion<div style="${subS}">per-species weights</div>`, 'chip');
+  const ou = div(M, 'left:1598px;top:163px;width:202px;text-align:center;white-space:normal;line-height:1.25', '362 species scores', 'chip');
+  const tA = div(M, 'left:500px;top:62px', '<span class="tag t-grey">Branch A · full clip</span>');
+  const tB = div(M, 'left:476px;top:452px', '<span class="tag t-grey">Branch B · one call at a time</span>');
+  const hum = div(M, 'left:876px;top:452px', '<span class="tag t-green">Call boxes drawn by humans</span>');
+  const hum2 = div(M, 'left:876px;top:452px', '<span class="tag t-red">No human boxes at test time</span>');
+  draw(at(84.5), pA, .9); draw(at(85.3), hA, .25);
+  draw(at(84.6), pB, .5); draw(at(85.0), brB, .45);
+  show(at(85.2), tA, { d: .5, y: 8 }); show(at(85.5), tB, { d: .5, y: 8 });
+  show(at(85.8), cA, { d: .6, x: 20, y: 0 });
+  draw(at(86.0), pC, .6, 'power1.inOut', .08); draw(at(86.6), hB, .25);
+  show(at(86.3), cB, { d: .6, x: 20, y: 0 });
+  /* "the full recording" → branch A lights up; "the individual calls" → branch B */
+  T.to([pA, hA], { stroke: ink, strokeWidth: 3, duration: .4 }, at(86.9));
+  T.to(cA, { borderColor: ink, duration: .4 }, at(86.9));
+  T.to([cA, tA], { scale: 1.05, duration: .3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at(86.9));
+  T.to([pB, brB, ...pC, hB], { stroke: ink, strokeWidth: 3, duration: .4 }, at(87.8));
+  T.to(cB, { borderColor: ink, duration: .4 }, at(87.8));
+  T.to([cB, tB], { scale: 1.05, duration: .3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, at(87.8));
+  T.to(cards, { y: '-=8', duration: .3, yoyo: true, repeat: 1, stagger: .1, ease: 'sine.inOut' }, at(87.8));
+  /* both branches meet in the learned fusion */
+  draw(at(88.5), [mA, mB], .6); draw(at(89.0), hM, .25);
+  show(at(88.9), fu, { d: .6, x: 20, y: 0 });
+  draw(at(89.3), pO, .4); show(at(89.5), ou, { d: .6, x: 20, y: 0 });
+  show(at(89.6), hum, { d: .5, y: 8 });                                     /* "using call boxes drawn by humans" */
+  show(at(91.3), pr, { d: .8, y: 20 });                                     /* "this gave +0.063 cmAP, our biggest gain" */
+  counter($('s8g'), .063, 236.4, { dec: 3, pre: '+', d: 1.6 });
+  const catchC = div(M, 'left:120px;top:520px;width:1000px;height:120px;padding:22px 28px;border-color:#E8B9B6', '<span class="tag t-red">The catch</span><div style="font-size:28px;margin-top:10px">At test time there are no human boxes. <b style="font-weight:600">Something has to find the calls.</b></div>', 'card');
+  hide(246, hum, { d: .3, y: -6 }); show(at(105.9), hum2, { d: .5, y: 6 });
+  /* band-limited crops: time and frequency */
+  const band = div(M, 'left:120px;top:520px;width:1000px;height:120px;padding:18px 28px','<span class="tag t-blue">Also promising</span><div style="font-size:23px;margin-top:12px;width:640px;white-space:nowrap">Band-limited crops isolate a call in <b style="font-weight:600">time and frequency</b>.</div>', 'card');
+  const bsv2 = el('svg', { width: 280, height: 90, style: 'position:absolute;right:16px;top:14px' }, band);
+  [[10, 'time'], [160, 'time + frequency']].forEach(([x0, lab], i) => {
+    el('rect', { x: x0, y: 0, width: 110, height: 64, rx: 5, fill: '#EFEEEA' }, bsv2);
+    el('rect', { x: x0 + 38, y: i ? 18 : 0, width: 34, height: i ? 26 : 64, rx: 4, fill: i ? '#1F6C9F' : '#2F3437', opacity: .85 }, bsv2);
+    el('text', { x: x0 + 55, y: 84, 'text-anchor': 'middle', 'font-size': 13, fill: '#787774', 'font-family': 'Geist Mono' }, bsv2, lab);
+  });
+  show(240, band, { d: .7, y: 30 });
+  T.to(pr, { scale: 1.04, duration: .4, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 243);
+  hide(245.5, band, { d: .4, y: -12 });
+  show(246, catchC, { d: .7, y: 30 });
+  const q = div(M, 'left:1150px;top:505px;font:400 120px var(--serif);color:var(--red)', '?');
+  T.fromTo(q, { autoAlpha: 0, y: 40, rotation: -30 }, { autoAlpha: 1, y: 0, rotation: 0, duration: .8, ease: 'back.out(3)' }, 248);
+  T.to(q, { y: -18, duration: .4, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 249);
+})();
+
+/* ================= 9 · DETECTORS ================= */
+(() => {
+  const [t0, t1] = S.s9; scene('s9', t0, t1);
+  const Cc = $('s9chart');
+  const sv = el('svg', { width: 1160, height: 720, style: 'overflow:visible' }, Cc);
+  const X = r => 140 + r * 940, Y = g => 470 - g * 5600;
+  const ax = el('path', { d: `M140 ${Y(-.02)} V40 M140 ${Y(-.02)} H1100`, stroke: '#D8D5CE', 'stroke-width': 2, fill: 'none', pathLength: 1 }, sv);
+  const zero = el('path', { d: `M140 ${Y(0)} H1100`, stroke: '#9A978F', 'stroke-width': 2, 'stroke-dasharray': '7 7', fill: 'none' }, sv);
+  const ticks = el('g', {}, sv);
+  [0, .02, .04, .06].forEach(g => { el('text', { x: 124, y: Y(g) + 7, 'text-anchor': 'end', 'font-size': 19, fill: '#9A978F', 'font-family': 'Geist Mono' }, ticks, g ? '+' + g.toFixed(2) : '0'); if (g) el('line', { x1: 140, x2: 1100, y1: Y(g), y2: Y(g), stroke: '#EFEEEA' }, ticks); });
+  [0, .25, .5, .75, 1].forEach(r => el('text', { x: X(r), y: Y(-.02) + 32, 'text-anchor': 'middle', 'font-size': 19, fill: '#9A978F', 'font-family': 'Geist Mono' }, ticks, r));
+  el('text', { x: 620, y: Y(-.02) + 74, 'text-anchor': 'middle', 'font-size': 22, fill: '#2F3437', 'font-family': 'Geist' }, ticks, 'share of human-labelled calls the detector finds (recall)');
+  el('text', { x: 40, y: 250, 'text-anchor': 'middle', 'font-size': 22, fill: '#2F3437', 'font-family': 'Geist', transform: 'rotate(-90 40 250)' }, ticks, 'gain in cmAP');
+  draw(255.6, ax, 1); T.fromTo([zero, ticks], { autoAlpha: 0 }, { autoAlpha: 1, duration: .6 }, 256.2);
+  const pts = [['RT-DETR', .17, -.003, 0, 34], ['robust CRNN', .31, .007, 0, -26], ['BirdNET', .42, -.004, 0, 36], ['YOLO', .43, .002], ['combiner', .44, .005], ['CRNN + extra data', .45, .005]];
+  const dots = [];
+  pts.forEach(([n, r, g, , ly], i) => {
+    const c = el('circle', { cx: X(r), cy: Y(g), r: 12, fill: '#2F3437', stroke: '#F7F6F3', 'stroke-width': 3 }, sv);
+    dots.push(c);
+    T.fromTo(c, { attr: { cy: Y(g) - 260 }, autoAlpha: 0 }, { attr: { cy: Y(g) }, autoAlpha: 1, duration: .9, ease: 'bounce.out' }, 258 + i * .7);
+    if (ly !== undefined) { const t = el('text', { x: X(r), y: Y(g) + ly, 'text-anchor': 'middle', 'font-size': 19, fill: '#2F3437', 'font-family': 'Geist' }, sv, n); show(258.6 + i * .7, t, { d: .4, y: 6 }); }
+  });
+  const grp = el('text', { x: X(.46) + 22, y: Y(.005) - 12, 'font-size': 19, fill: '#2F3437', 'font-family': 'Geist' }, sv, 'YOLO · combiner · extra data');
+  show(262.4, grp, { d: .4, y: 6 });
+  const span = el('path', { d: `M${X(.17)} ${Y(-.013)} H${X(.45)} M${X(.45) - 12} ${Y(-.013) - 9} L${X(.45)} ${Y(-.013)} L${X(.45) - 12} ${Y(-.013) + 9}`, stroke: '#1F6C9F', 'stroke-width': 3, fill: 'none', pathLength: 1 }, sv);
+  const spanT = el('text', { x: X(.31), y: Y(-.013) + 30, 'text-anchor': 'middle', 'font-size': 20, fill: '#1F6C9F', 'font-family': 'Geist Mono' }, sv, 'recall 0.17 → 0.45');
+  draw(263.5, span, 1.2); show(264.2, spanT, { d: .5, y: 6 });
+  const star = el('circle', { cx: X(1), cy: Y(.063), r: 15, fill: '#346538' }, sv);
+  const starT = el('text', { x: X(1) - 24, y: Y(.063) - 26, 'text-anchor': 'end', 'font-size': 21, fill: '#346538', 'font-weight': 600, 'font-family': 'Geist' }, sv, 'human call boxes · +0.063');
+  T.fromTo(star, { attr: { r: 0 } }, { attr: { r: 15 }, duration: .8, ease: 'elastic.out(1,.5)' }, 268);
+  show(268.3, starT, { d: .5, y: 8 });
+  const gap = el('path', { d: `M${X(.5)} ${Y(.005)} C${X(.7)} ${Y(.005)} ${X(.8)} ${Y(.06)} ${X(1) - 22} ${Y(.062)}`, stroke: '#346538', 'stroke-width': 2.5, 'stroke-dasharray': '6 7', fill: 'none' }, sv);
+  T.fromTo(gap, { autoAlpha: 0 }, { autoAlpha: 1, duration: .8 }, 269.4);
+  /* side */
+  const Sd = $('s9side');
+  const names = ['YOLO', 'CRNN', 'RT-DETR', 'BirdNET', 'learned combination', 'CRNN + extra data'];
+  const ch = names.map((n, i) => div(Sd, `left:${(i % 2) * 236}px;top:${Math.floor(i / 2) * 64}px;width:224px;padding:10px 14px;font-size:20px;text-align:center;white-space:normal`, n, 'chip'));
+  show(256.5, ch, { d: .5, y: 14, stagger: .7 });
+  const job = div(Sd, 'left:0;top:192px;width:470px;font:500 14px var(--mono);letter-spacing:.03em;white-space:nowrap;color:var(--mut)', 'JOB: FIND WHERE CALLS ARE, NOT WHICH SPECIES');
+  show(262.9, job, { d: .5, y: 8 });
+  const g1 = div(Sd, 'left:0;top:230px;width:470px;height:184px;padding:22px 26px', '<span class="tag t-grey">Full-system gain</span><div class="big" style="font-size:84px;margin-top:6px">≈ 0</div><div class="mut" style="font-size:19px">−0.004 to +0.007, none significant</div>', 'card');
+  show(265.5, g1, { d: .7, y: 20 });
+  const concl = div(Sd, 'left:0;top:440px;width:470px;font-size:30px;line-height:1.3', '<b style="font-weight:600">Finding more calls did not help.</b> More calls found did not mean better species classification.');
+  show(275, concl, { d: .8, y: 20 });
+})();
+
+/* ================= 10 · WHY ================= */
+(() => {
+  const [t0, t1] = S.s10; scene('s10', t0, t1);
+  const M = $('s10main');
+  /* illustration: loud vs faint calls */
+  const ill = div(M, 'left:120px;top:0;width:560px;height:500px;padding:24px 28px', '<div class="lbl">Illustration</div>', 'card');
+  const isv = el('svg', { width: 500, height: 440, style: 'position:absolute;left:30px;top:60px' }, ill);
+  const loud = [], faint = [];
+  for (let i = 0; i < 5; i++) loud.push(el('rect', { x: 20 + i * 92, y: 40 + (i % 2) * 22, width: 56, height: 70, rx: 10, fill: '#2F3437' }, isv));
+  for (let i = 0; i < 9; i++) faint.push(el('rect', { x: 14 + i * 52, y: 250 + (i % 3) * 26, width: 46 + (i % 2) * 20, height: 44, rx: 9, fill: ['#1F6C9F', '#9F2F2D', '#956400'][i % 3], opacity: .22 }, isv));
+  const fl = el('text', { x: 0, y: 160, 'font-size': 22, fill: '#2F3437', 'font-family': 'Geist' }, isv, 'found: loud, clear calls');
+  const ml = el('text', { x: 0, y: 400, 'font-size': 22, fill: '#9F2F2D', 'font-family': 'Geist' }, isv, 'missed: faint, overlapping calls');
+  const dsv = [];
+  [0, 1, 2, 3, 4].forEach(i => dsv.push(el('rect', { x: 14 + i * 92, y: 32 + (i % 2) * 22, width: 72, height: 86, rx: 12, fill: 'none', stroke: '#346538', 'stroke-width': 3, 'stroke-dasharray': '7 5' }, isv)));
+  show(285.8, ill, { d: .7, y: 30 });
+  show(286.4, loud, { d: .4, s: .3, y: 0, stagger: .1, ease: 'back.out(2)' });
+  show(287.4, faint, { d: .5, s: .3, y: 0, stagger: .08 });
+  show(288.4, dsv, { d: .4, s: 1.4, y: 0, stagger: .12 });
+  show(289, [fl, ml], { d: .5, y: 8, stagger: .5 });
+  /* diverging bars */
+  const Dg = div(M, 'left:740px;top:0;width:520px;height:500px;padding:24px 28px', '<div class="lbl">cmAP gain from the call branch</div>', 'card');
+  const zy = 330, SC = 4400;
+  div(Dg, `left:30px;top:${zy}px;width:460px;border-top:2px solid #9A978F`);
+  div(Dg, `left:0;top:${zy - 12}px;font:500 16px var(--mono);color:var(--mut)`, '0');
+  const bA = div(Dg, `left:90px;top:${zy}px;width:130px;height:${.008 * SC}px;background:#9F2F2D;transform-origin:center top;border-radius:0 0 4px 4px`);
+  const bB = div(Dg, `left:290px;top:${zy - .046 * SC}px;width:130px;height:${.046 * SC}px;background:#346538`, '', 'vbar');
+  const vA = div(Dg, `left:60px;top:${zy + .008 * SC + 10}px;width:190px;text-align:center;font:400 54px var(--serif);color:var(--red)`, '0');
+  const vB = div(Dg, `left:260px;top:${zy - .046 * SC - 70}px;width:190px;text-align:center;font:400 54px var(--serif);color:var(--green)`, '0');
+  div(Dg, `left:60px;top:${zy + 110}px;width:190px;text-align:center;font-size:20px`, 'calls the detector <b style="font-weight:600">found</b>');
+  div(Dg, `left:260px;top:${zy + 110}px;width:190px;text-align:center;font-size:20px`, 'calls the detector <b style="font-weight:600">missed</b>');
+  show(292, Dg, { d: .7, y: 30 });
+  T.fromTo(bA, { scaleY: 0 }, { scaleY: 1, duration: .8 }, 293); counter(vA, -.008, 293, { dec: 3, d: 1 });
+  grow(295.5, bB, { axis: 'y', d: 1.1 }); counter(vB, .046, 295.5, { dec: 3, pre: '+', d: 1.3 });
+  /* confidence */
+  const Cf = div(M, 'left:1320px;top:0;width:480px;height:500px;padding:24px 28px', '<div class="lbl">Perch\'s confidence before the close-up</div><div class="mut" style="font-size:18px;margin-top:4px">median whole-clip logit for that species</div>', 'card');
+  const c1 = div(Cf, 'left:40px;top:150px;width:180px;text-align:center', '<div class="big" style="font-size:120px">0</div><div style="font-size:21px">found calls</div>');
+  const c2 = div(Cf, 'left:250px;top:150px;width:180px;text-align:center', '<div class="big red" style="font-size:120px">0</div><div style="font-size:21px">missed calls</div>');
+  const m1 = div(Cf, 'left:40px;top:380px;width:400px;height:20px;background:#EFEEEA;border-radius:10px');
+  const m1f = div(m1, 'left:0;top:0;width:400px;height:20px;background:#2F3437;border-radius:10px', '', 'bar');
+  const m2 = div(Cf, 'left:40px;top:420px;width:400px;height:20px;background:#EFEEEA;border-radius:10px');
+  const m2f = div(m2, `left:0;top:0;width:${400 / 5.2}px;height:20px;background:#9F2F2D;border-radius:10px`, '', 'bar');
+  show(301, Cf, { d: .7, y: 30 });
+  counter(c1.firstChild, 5.2, 301.6, { dec: 1, d: 1.4 }); counter(c2.firstChild, 1.0, 302.4, { dec: 1, d: 1.2 });
+  grow(301.6, [m1f, m2f], { d: 1.3, stagger: .8 });
+  const concl = div(M, 'left:120px;top:550px;width:1270px;font-size:34px;line-height:1.35', '<div>Detectors pick <b style="font-weight:600">loud, clear calls</b>, which Perch already gets right.</div><div>The value is in the <b style="font-weight:600" class="green">faint, overlapping calls</b> that detectors skip.</div>');
+  show(309, concl.children[0], { d: .9, y: 30 });
+  show(312, concl.children[1], { d: .9, y: 30 });
+})();
+
+/* ================= 11 · GRID ================= */
+(() => {
+  const [t0, t1] = S.s11; scene('s11', t0, t1);
+  const M = $('s11main');
+  const W = 1080, Hh = 300, X0 = 120;
+  const img = div(M, `left:${X0}px;top:0;width:${W}px;height:${Hh}px;overflow:hidden;border-radius:8px;border:1px solid var(--line)`, `<img src="img/v_clip_mel.png" style="width:${W}px;height:${Hh}px;display:block">`);
+  show(320.6, img, { d: .7, y: 30 });
+  const sweep = div(M, `left:${X0}px;top:0;width:${W / 5}px;height:${Hh}px;border:3px solid #346538;border-radius:6px;background:rgba(52,101,56,.10)`);
+  const pieces = [];
+  for (let k = 0; k < 9; k++) {
+    const x = X0 + k * W / 10, row = k % 2;
+    const p = div(M, `left:${x}px;top:${330 + row * 46}px;width:${W / 5 - 6}px;height:34px;border-radius:6px;background:${row ? '#B5CDB2' : '#346538'};color:${row ? '#2F3437' : '#fff'};font:500 17px var(--mono);display:grid;place-items:center`, `${(k * .5).toFixed(1)}–${(k * .5 + 1).toFixed(1)} s`);
+    pieces.push(p);
+    T.fromTo(sweep, { x: (k - 1) * W / 10 }, { x: k * W / 10, duration: .35, ease: 'power2.inOut', immediateRender: k === 0 }, 323 + k * .75);
+    show(323.2 + k * .75, p, { d: .4, y: -20, s: .8 });
+  }
+  T.fromTo(sweep, { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, 322.8);
+  T.to(sweep, { autoAlpha: 0, duration: .4 }, 330.2);
+  const cnt = div(M, `left:${X0}px;top:440px;font-size:26px`, '<b class="mono" style="font-weight:500;font-size:30px">9</b> pieces per clip · nothing can be skipped · nothing to train');
+  show(330.4, cnt, { d: .6, y: 14 });
+  /* pieces fly into a Perch chip */
+  const perch = div(M, 'left:1330px;top:120px;width:200px;text-align:center', 'Perch', 'chip');
+  const gk = div(M, 'left:1580px;top:120px;width:220px;text-align:center', '<span data-tex="G_{jk},\\; k=1..9"></span>', 'chip');
+  const ag = arrowSvg(M, 1534, 133, 42);
+  show(331.4, perch, { d: .5, x: 20, y: 0 });
+  pieces.forEach((p, k) => {
+    const d = div(M, `left:${X0 + k * W / 10 + 40}px;top:${340 + (k % 2) * 46}px;width:12px;height:12px;border-radius:50%;background:#346538`);
+    T.fromTo(d, { x: 0, y: 0, autoAlpha: 0 }, { keyframes: [{ autoAlpha: 1, duration: .1 }, { x: 1420 - (X0 + k * W / 10 + 40), y: 150 - (340 + (k % 2) * 46), duration: .8, ease: 'power2.in' }, { autoAlpha: 0, duration: .1 }] }, 331.8 + k * .12);
+  });
+  draw(333, ag, .4); show(333.2, gk, { d: .5, x: 20, y: 0 });
+  const mm = div(M, 'left:1330px;top:230px;width:470px;padding:16px 22px;font-size:22px;white-space:normal', 'pool with <b style="font-weight:600">max</b> and <b style="font-weight:600">mean</b> over the 9 pieces, then add <b style="font-weight:600">BirdNET</b>, a bird specialist', 'chip');
+  show(334.5, mm, { d: .6, y: 14 });
+  const eq = div(M, 'left:120px;top:520px;width:1270px', `<div class="lbl">Final score · same learned fusion, same loss</div><div class="eq" style="font-size:38px;margin-top:8px" data-tex="s_j = a P_j + c H_j + d \\max_k G_{jk} + e \\,\\operatorname{mean}_k G_{jk} + f B_j + b"></div><div class="mut" style="font-size:20px;margin-top:6px">P: Perch · H: our head · G: Perch on grid piece k · B: BirdNET · all weights ≥ 0, per species</div>`);
+  show(337.5, eq, { d: .8, y: 24 });
+  tex($('s11'));
+  /* result with CI */
+  const rc = div(M, 'left:1330px;top:230px;width:470px;height:170px;padding:20px 26px;border-color:#B5CDB2', '<span class="tag t-green">Grid vs same system without it</span><div style="display:flex;align-items:baseline;gap:14px"><span class="big green" id="s11g" style="font-size:80px">+0.000</span><span style="font-size:22px">cmAP</span></div>', 'card');
+  const ci = el('svg', { width: 420, height: 40, style: 'position:absolute;left:26px;top:128px;overflow:visible' }, rc);
+  const sc = v => 20 + v / .06 * 330;
+  const ciL = el('path', { d: `M${sc(.011)} 14 H${sc(.045)} M${sc(.011)} 6 V22 M${sc(.045)} 6 V22`, stroke: '#346538', 'stroke-width': 3, fill: 'none', pathLength: 1 }, ci);
+  el('line', { x1: sc(0), x2: sc(0), y1: 0, y2: 28, stroke: '#9A978F', 'stroke-width': 2, 'stroke-dasharray': '4 4' }, ci);
+  el('circle', { cx: sc(.034), cy: 14, r: 7, fill: '#346538' }, ci);
+  const ciT = el('text', { x: sc(.045) + 10, y: 20, 'font-size': 16, fill: '#787774', 'font-family': 'Geist Mono' }, ci, '95% CI');
+  /* move the pool chip up to make room */
+  T.to(mm, { autoAlpha: 0, duration: .4 }, 345);
+  show(345.4, rc, { d: .8, y: 20 });
+  counter($('s11g'), .034, 345.8, { dec: 3, pre: '+', d: 1.4 });
+  draw(347, ciL, .8); show(347.6, ciT, { d: .4, y: 0 });
+})();
+
+/* ================= 12 · RESULTS ================= */
+(() => {
+  const [t0, t1] = S.s12; scene('s12', t0, t1);
+  const M = $('s12main');
+  const cols = ['', 'cmAP', 'Jharkhand cmAP', 'Precision', 'Recall', 'F1'];
+  const widths = [640, 200, 260, 200, 180, 180];
+  const data = [
+    ['Our head alone', '0.398', '0.289', '0.59', '0.41', '0.48'],
+    ['Perch 2.0 alone · benchmark', '0.581', '0.418', '0.78', '0.31', '0.44'],
+    ['+ learned fusion (LF-1)', '0.609', '0.422', '<b>0.88</b>', '0.49', '0.63'],
+    ['Final: + 1 s grid + BirdNET', '<b>0.650</b>', '<b>0.472</b>', '0.86', '<b>0.57</b>', '<b>0.68</b>']];
+  const tbl = div(M, 'left:120px;top:0;width:1680px;height:360px;padding:10px 20px', '', 'card');
+  const row = (cells, y, opt = {}) => {
+    const r = div(tbl, `left:20px;top:${y}px;width:1640px;height:66px;display:flex;align-items:center;border-bottom:1px solid ${opt.last ? 'transparent' : 'var(--line)'};${opt.bg ? 'background:' + opt.bg + ';border-radius:8px' : ''}`);
+    cells.forEach((c, i) => el('div', { style: `width:${widths[i]}px;padding:0 18px;${i ? 'text-align:right;font-family:var(--mono);font-size:27px' : 'font-size:26px'};${opt.head ? 'font:500 16px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)' : ''}` }, r, c));
+    return r;
+  };
+  const rows = [row(cols, 10, { head: true })];
+  data.forEach((d, i) => rows.push(row(d, 80 + i * 68, { last: i === 3, bg: i === 3 ? '#EDF3EC' : (i === 1 ? '#F4F3EF' : '') })));
+  qa('b', tbl).forEach(b => { b.style.fontWeight = 700; b.style.color = '#346538'; });
+  show(360.6, tbl, { d: .6, y: 20 });
+  show(361, rows, { d: .6, x: -30, y: 0, stagger: .9 });
+  T.fromTo(rows[4], { scale: 1 }, { scale: 1.015, duration: .4, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 366);
+  /* three stat tiles */
+  const tiles = [
+    ['cmAP vs Perch', .069, '[+0.027, +0.082]', .027, .082, 'from 0.581 to 0.650'],
+    ['Unseen region vs Perch', .054, '[+0.015, +0.086]', .015, .086, 'Jharkhand: 0.418 to 0.472'],
+  ];
+  tiles.forEach(([lab, v, ciS, lo, hi, sub], i) => {
+    const c = div(M, `left:${120 + i * 420}px;top:400px;width:400px;height:300px;padding:26px 30px`, `<div class="lbl">${lab}</div><div class="big green" style="font-size:110px;margin-top:6px">+0.000</div><div style="font-size:22px">${sub}</div>`, 'card');
+    const sv = el('svg', { width: 340, height: 50, style: 'position:absolute;left:30px;top:226px;overflow:visible' }, c);
+    const sc = x => 10 + x / .1 * 320;
+    el('line', { x1: sc(0), x2: sc(0), y1: 0, y2: 36, stroke: '#9A978F', 'stroke-width': 2, 'stroke-dasharray': '4 4' }, sv);
+    el('text', { x: sc(0), y: 52, 'text-anchor': 'middle', 'font-size': 15, fill: '#9A978F', 'font-family': 'Geist Mono' }, sv, '0');
+    const w = el('path', { d: `M${sc(lo)} 18 H${sc(hi)} M${sc(lo)} 8 V28 M${sc(hi)} 8 V28`, stroke: '#346538', 'stroke-width': 3, fill: 'none', pathLength: 1 }, sv);
+    const dt = el('circle', { cx: sc(v), cy: 18, r: 8, fill: '#346538' }, sv);
+    el('text', { x: sc(lo), y: 50, 'font-size': 16, fill: '#787774', 'font-family': 'Geist Mono' }, sv, '95% CI ' + ciS);
+    const t = 371 + i * 6;
+    show(t, c, { d: .7, y: 30 });
+    counter(c.children[1], v, t + .3, { dec: 3, pre: '+', d: 1.6 });
+    draw(t + 1.4, w, .8); T.fromTo(dt, { attr: { r: 0 } }, { attr: { r: 8 }, duration: .5, ease: 'back.out(3)' }, t + 2);
+  });
+  const rc = div(M, 'left:960px;top:400px;width:430px;height:300px;padding:26px 30px', '<div class="lbl">Species found (recall)</div><div style="display:flex;align-items:baseline;gap:12px;margin-top:6px"><span class="big mut" style="font-size:80px">0.31</span><span class="serif" style="font-size:56px">→</span><span class="big green" id="s12r" style="font-size:110px">0.31</span></div><div style="font-size:22px">nearly double, at higher precision<br>F1: 0.44 → <b style="font-weight:600" class="green">0.68</b></div>', 'card');
+  show(385, rc, { d: .7, y: 30 });
+  counter($('s12r'), .57, 385.6, { from: .31, dec: 2, d: 1.8 });
+})();
+
+/* ================= 13 · SUMMARY ================= */
+(() => {
+  const [t0, t1] = S.s13; scene('s13', t0, t1);
+  const M = $('s13main');
+  const colsD = [
+    ['Worked', 't-green', ['Learned per-species fusion', 'Close-up views of each call', 'A fixed 1 s grid instead of a detector']],
+    ['Tried, not kept', 't-red', ['Six trained call detectors', 'Source separation (MixIT)', 'Mixing augmentation']],
+    ['Next', 't-blue', ['A detector that looks for what Perch is unsure about', 'Labelled data from more sites']]];
+  colsD.forEach(([h, tc, items], i) => {
+    const c = div(M, `left:${i * 575}px;top:0;width:545px;height:420px;padding:28px 32px`, `<span class="tag ${tc}">${h}</span>`, 'card');
+    show(400.4 + i * 1.6, c, { d: .7, y: 30 });
+    items.forEach((it, k) => { const r = el('div', { style: 'font-size:27px;margin-top:22px;padding-bottom:16px;border-bottom:1px solid var(--line)' }, c, it); show(400.9 + i * 1.6 + k * .35, r, { d: .5, x: -16, y: 0 }); });
+  });
+  const rule = div(M, 'left:0;top:460px;width:1270px;font:400 40px/1.25 var(--serif)', 'Every decision rule was written down before its result. <span class="green">Picked on validation, never on test.</span>');
+  show(406.5, rule, { d: .8, y: 20 });
+})();
+(() => {
+  const [t0, t1] = S.s14; T.fromTo('#s14', { autoAlpha: 0 }, { autoAlpha: 1, duration: .5 }, t0);
+  riseIn(413.2, splitChars($('s14t')), { d: 1.3, stagger: .05 });
+  show(414.6, qa('#s14n span'), { d: .7, y: 14, stagger: .15, ease: 'power2.out' });
+  show(415.8, ['#s14g', '#s14c'], { d: .7, y: 10, stagger: .4 });
+})();
+
+/* ================= player ================= */
+T.set({}, {}, DUR);
+const render = new URLSearchParams(location.search).has('render');
+if (render) document.body.classList.add('render');
+/* ================= SUBTITLES ================= */
+/* [clip, start, end, text], seconds into each recording. Edit render/subtitles.json, then run render/subs.py */
+const SUBS = /*SUBS*/[[1, 0.5, 2.2, "Hi, we're Group 33."], [1, 2.5, 5.9, "Our project is PAM India, a passive acoustic monitoring system"], [1, 6.2, 9.6, "that, given a field recording, tells you which species are calling."], [1, 10.0, 12.3, "The input is five seconds of audio."], [1, 12.5, 15.3, "Here's a real clip from our dataset, from Kerala,"], [1, 15.35, 18.6, "as a mel spectrogram: time across, pitch up."], [1, 18.7, 20.2, "Three birds call at once."], [1, 20.3, 24.2, "The output is given as a yes or no for each of the 362 species."], [1, 24.5, 26.8, "We score the ranking with cmAP."], [1, 27.1, 30.6, "Our data comes from the India Ecoacoustics Network:"], [1, 30.8, 34.6, "1,703 ten-minute recordings from 22 different states,"], [1, 34.8, 36.9, "about 36,000 labelled calls"], [1, 37.0, 39.5, "and 67,000 five-second clips."], [1, 40.9, 44.3, "Here are five examples of species that we can expect."], [1, 44.8, 47.1, "And four things make it really, really hard:"], [1, 47.3, 49.7, "46% of the clips are empty,"], [1, 50.0, 53.1, "half of the species have under 20 calls in the dataset,"], [1, 53.4, 55.9, "and one clip in seven has several species."], [1, 56.4, 59.5, "Also, labels can be incomplete in some areas."], [1, 59.8, 61.6, "We split by volunteer"], [1, 61.7, 64.6, "and hold out Jharkhand as an unseen region."], [2, 0.9, 4.6, "Our baseline is the closest state of the art: Google's Perch 2.0."], [2, 4.9, 8.7, "Step by step: five seconds of audio becomes a log-mel spectrogram,"], [2, 8.8, 11.5, "128 frequency bands by 500 time steps."], [2, 11.8, 14.5, "An EfficientNet-B3, about 12 million parameters,"], [2, 14.6, 18.1, "turns that into an embedding of 1,536 numbers."], [2, 18.5, 22.3, "A linear classifier then scores almost 15,000 classes worldwide."], [2, 22.8, 25.3, "It was pre-trained on 1.5 million recordings,"], [2, 25.4, 28.2, "mostly Xeno-canto and iNaturalist."], [2, 28.4, 30.2, "We keep Perch frozen."], [2, 30.8, 32.6, "Perch was trained with three losses."], [2, 32.8, 35.5, "A softmax cross-entropy over species."], [2, 35.8, 39.6, "Self-distillation, where a prototype classifier teaches the linear one."], [2, 39.8, 41.6, "And a self-supervised source loss,"], [2, 41.8, 45.4, "which answers the question: which recording did this clip come from?"], [2, 45.8, 47.5, "Training runs in two phases."], [2, 48.1, 52.1, "Used as it is on our data, Perch scores 0.581 cmAP on test"], [2, 52.2, 54.0, "and 0.418 on Jharkhand."], [2, 54.2, 56.9, "Precision is good, but recall is only 0.31:"], [2, 57.1, 60.0, "out of every 10 species present, it misses about seven."], [2, 60.2, 62.0, "This is the number we have to beat."], [2, 62.7, 64.0, "So where does Perch fail?"], [2, 64.2, 66.5, "We broke its test results into slices."], [2, 66.7, 68.3, "Red marks the weak spots."], [2, 68.6, 72.1, "First, overlap: when another species calls at the same time,"], [2, 72.2, 74.1, "recall falls to 0.16."], [2, 74.3, 76.2, "Second, frogs and rare species:"], [2, 76.4, 80.4, "recall is 0.03 and 0.06, so they're almost never found."], [2, 80.7, 82.4, "Third, the new region:"], [2, 82.5, 85.7, "on Jharkhand, almost a third of empty clips get a false alarm,"], [2, 86.0, 87.9, "against 6.5% on test."], [2, 88.2, 89.6, "Birds and mammals are fine."], [2, 89.9, 92.3, "Our three innovations target these gaps."], [3, 1.0, 2.9, "Our first innovation is learned fusion."], [3, 3.0, 4.6, "Perch knows birds worldwide."], [3, 4.8, 7.36, "Our own head, a small layer trained on our data,"], [3, 7.4, 9.2, "knows Indian frogs and local calls."], [3, 9.4, 13.5, "So for every species, we learn two non-negative weights:"], [3, 13.7, 15.4, "one for how much to trust Perch,"], [3, 15.5, 17.4, "and the other for how much to trust our head."], [3, 17.7, 20.9, "A forest bird leans on Perch, and a frog leans on our head."], [3, 21.1, 24.4, "The final score is a weighted combination of both predictions."], [3, 24.6, 27.2, "We also introduce taxonomic regularisation,"], [3, 27.3, 30.26, "which encourages each species' weights to stay close"], [3, 30.3, 32.2, "to the average of its broader group."], [3, 32.5, 34.5, "This is especially useful for rare species"], [3, 34.6, 36.5, "with few examples to learn from."], [3, 36.6, 39.1, "It doesn't replace Perch;"], [3, 39.2, 42.9, "it complements Perch's general knowledge."], [3, 43.0, 46.7, "Recall goes from 0.31 to 0.49,"], [3, 47.2, 50.4, "and F1 from 0.44 to 0.63,"], [3, 50.6, 51.9, "and precision goes up too."], [3, 52.3, 54.6, "Our second idea goes after overlap directly:"], [3, 54.9, 56.6, "look at each call on its own."], [3, 56.9, 58.7, "When several species call together,"], [3, 58.8, 62.2, "louder calls can dominate the recording and mask the quieter ones."], [3, 62.6, 65.4, "Instead of analysing only the five-second window,"], [3, 65.8, 68.8, "we use individual call boxes to create close-ups."], [3, 69.0, 70.8, "Each call is isolated in time,"], [3, 70.9, 73.4, "with the surrounding audio turned down by 20 dB."], [3, 73.9, 76.1, "Perch then scores each crop separately."], [3, 76.4, 78.1, "We combine these individual predictions"], [3, 78.2, 80.2, "using both maximum and mean scores"], [3, 80.3, 82.2, "and add them to our existing learned fusion."], [3, 82.6, 86.4, "This model uses two complementary views:"], [3, 86.6, 88.5, "the full recording and the individual calls."], [3, 88.6, 91.2, "Using call boxes drawn by humans,"], [3, 91.8, 95.4, "this gave +0.063 cmAP, our biggest gain."], [3, 95.7, 97.9, "We also found that band-limited crops,"], [3, 98.0, 100.4, "which isolate calls in both time and pitch,"], [3, 100.5, 101.9, "are particularly promising."], [3, 102.0, 105.3, "This establishes that individual call classification works."], [3, 105.5, 108.7, "However, human-drawn boxes are not practical at scale."], [3, 108.9, 111.5, "We need an automatic way to locate the calls."], [4, 0.6, 3.3, "So we trained six automatic detector models:"], [4, 3.4, 7.0, "YOLO, CRNN, RT-DETR, BirdNET, a learned combination"], [4, 7.1, 9.6, "and a CRNN with extra datasets."], [4, 10.1, 13.5, "Their job was to locate calls, as opposed to classifying them."], [4, 14.1, 17.3, "Detector recall increased from 0.17 to 0.45,"], [4, 17.4, 19.7, "but the overall gain to the system remained about zero."], [4, 19.9, 21.9, "This showed us that finding more calls"], [4, 21.95, 24.2, "does not necessarily mean improving species classification."], [4, 24.6, 25.6, "And why?"], [4, 25.8, 29.1, "To understand why, we split the calls into"], [4, 29.2, 33.1, "those the detector found and those the detectors missed."], [4, 33.4, 35.7, "The found calls gave −0.008,"], [4, 35.8, 39.1, "while the missed calls gained +0.046."], [4, 39.6, 42.3, "Perch was already more confident about the found calls,"], [4, 42.4, 44.3, "scoring 5.2 compared to 1.0."], [4, 44.5, 47.3, "This suggested the detectors were finding loud, clear calls"], [4, 47.4, 49.1, "that Perch already recognised,"], [4, 49.2, 51.2, "and missing faint, overlapping calls."], [4, 51.7, 53.8, "The problem was simply detection,"], [4, 53.9, 55.9, "because we needed a way to examine the entire recording"], [4, 56.0, 58.7, "without relying on the detector to select the right moments."], [4, 59.0, 62.8, "So all this led to our third innovation: the grid,"], [4, 63.0, 65.16, "in which we split each five-second clip"], [4, 65.2, 68.2, "into one-second segments with a half-second stride."], [4, 68.3, 70.9, "In total, it gives nine overlapping segments."], [4, 71.2, 73.6, "Each segment goes to the same frozen Perch model."], [4, 73.9, 76.3, "This means every part of the recording gets examined."], [4, 76.6, 78.16, "We then pool the nine predictions"], [4, 78.2, 80.3, "and combine them with the full Perch scores,"], [4, 80.5, 83.3, "and then add the BirdNET classifier, which is a bird specialist."], [4, 84.0, 87.1, "Compared with the same system without the grid,"], [4, 87.3, 89.7, "it adds +0.034 cmAP,"], [4, 89.8, 91.9, "with a confidence interval entirely above zero."], [4, 92.0, 93.9, "And this became our final architecture."], [5, 0.6, 2.4, "Here is the final model against the benchmark."], [5, 2.6, 5.8, "cmAP goes from 0.581 to 0.650,"], [5, 6.0, 7.9, "which is +0.069,"], [5, 8.0, 10.1, "with a confidence interval well above zero."], [5, 10.3, 12.6, "On Jharkhand, the region we never trained on,"], [5, 12.7, 14.3, "it gains 0.054."], [5, 14.5, 17.6, "Recall nearly doubles, from 0.31 to 0.57,"], [5, 17.8, 20.4, "and F1 goes from 0.44 to 0.68."], [5, 20.8, 24.2, "The final model is best on every column except precision,"], [5, 24.3, 26.8, "where learned fusion alone is just ahead."], [5, 28.0, 31.2, "To sum up: learned fusion and close-up views worked."], [5, 31.5, 33.9, "Detectors and source separation did not."], [5, 34.1, 37.2, "And we picked on validation, never on test."], [5, 38.0, 40.6, "Thank you for watching. We're happy to take questions."]]/*SUBS*/;
+SUBS.forEach(([c, a, b, txt]) => {
+  const e = el('div', { cls: 'cap' }, $('caps'), `<span>${txt}</span>`);
+  Traw.fromTo(e, { autoAlpha: 0 }, { autoAlpha: 1, duration: .12, ease: 'none' }, OFF[c - 1] + a);
+  Traw.to(e, { autoAlpha: 0, duration: .12, ease: 'none' }, OFF[c - 1] + b);
+});
+
+function fit() {
+  const s = render ? 1 : Math.min(innerWidth / 1920, innerHeight / 1080);
+  $('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function sync() { paint(); $('scrub').value = T.time(); $('tm').textContent = `${fmt(T.time())} / ${fmt(DUR)}`; $('pp').textContent = T.paused() ? 'Play' : 'Pause'; }
+gsap.ticker.add(sync);
+function seek(t) { T.pause(); T.seek(Math.max(0, Math.min(DUR, t)), false); sync(); }
+$('pp').onclick = () => { if (T.time() >= DUR) T.seek(0); T.paused() ? T.play() : T.pause(); sync(); };
+$('scrub').oninput = e => seek(+e.target.value);
+$('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+const starts = Object.values(S).map(v => M(v[0]));
+$('scrub').max = DUR;
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); $('pp').click(); }
+  if (e.key === 'ArrowRight') { const n = starts.find(s => s > T.time() + .5); seek(n ?? DUR); }
+  if (e.key === 'ArrowLeft') { const p = [...starts].reverse().find(s => s < T.time() - 1); seek(p ?? 0); }
+  if (e.key === 'f') $('fs').click();
+  if (e.key === 'c') document.body.classList.toggle('nocam');
+  if (e.key === 's') document.body.classList.toggle('nosubs');
+});
+let idle; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2200); });
+const h = parseFloat(location.hash.slice(1)); seek(isNaN(h) ? 0 : h);
+
+/* frame-capture hooks */
+window.__seek = t => { T.seek(t, false); paint(); };
+window.__dur = DUR;
+window.__ready = Promise.all([document.fonts.ready, ...qa('img').map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))]).then(() => document.fonts.ready);
+</script>
+</body>
+</html>
